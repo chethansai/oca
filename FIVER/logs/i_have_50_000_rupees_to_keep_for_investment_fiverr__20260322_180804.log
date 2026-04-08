@@ -1,0 +1,373 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 18:08:04
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_180804.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [18:08:04.149] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:08:04.149] Max Depth : 4
+  [INFO]  [18:08:04.149] Max Agents: 20
+  [INFO]  [18:08:04.150] Model     : oca/gpt-5.4
+  [INFO]  [18:08:04.150] Started   : 18:08:04.150
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:08:04.150] Model     : oca/gpt-5.4
+  [INFO]  [18:08:04.150] Stream    : True (always)
+  [INFO]  [18:08:04.150] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:08:04.150
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [18:08:06.447] Time taken: 2.30s
+  [INFO]  [18:08:06.448] Chunks    : 29
+  [INFO]  [18:08:06.448] Chars out : 82
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:08:06.449
+······································································
+    1 | The President of India is **Droupadi Murmu**. She took office on **25 July 2022**.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The President of India is **Droupadi Murmu**. She took office on **25 July 2022**.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:08:06.451] Model     : oca/gpt-5.4
+  [INFO]  [18:08:06.451] Stream    : True (always)
+  [INFO]  [18:08:06.451] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:08:06.452
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [18:08:07.424] Time taken: 0.97s
+  [INFO]  [18:08:07.424] Chunks    : 28
+  [INFO]  [18:08:07.424] Chars out : 112
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:08:07.425
+······································································
+    1 | {"thinking":"The JSON contract is respected.","output":"The JSON contract is respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'The JSON contract is respected.', 'output': 'The JSON contract is respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/104973c8-6bdd-48dd-8943-9cf73e3496b6
+SMOKETEST 5: PASS - Google/browser preflight
+SMOKETEST 5 DETAIL: captured pages: 4
+SMOKETEST 6: PASS - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: fiverr evidence captured
+SMOKETEST 7: PASS - Fiverr signed-in detection
+SMOKETEST 7 DETAIL: signed-in session detected
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [18:08:48.310] Smoketest model response: The President of India is **Droupadi Murmu**. She took office on **25 July 2022**.
+  [INFO]  [18:08:48.310] Instantiating agent #1: [Planner] at depth 0
+  [INFO]  [18:08:48.311] Context built from last 4 agent output(s), 4160 chars
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:08:48.312] Role  : Planner
+  [INFO]  [18:08:48.312] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:08:48.312] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:08:48.312] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:08:48.313] Model     : oca/gpt-5.4
+  [INFO]  [18:08:48.313] Stream    : True (always)
+  [INFO]  [18:08:48.313] Chars in  : 6052
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 18:08:48.314
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | [SMOKETEST google_home @ depth -1]: URL: https://www.google.com/
+   27 | Title: Google
+   28 | HTML: logs\smoketestall_runtime\20260322_180807\html\google_home.html
+   29 | Screenshot: logs\smoketestall_runtime\20260322_180807\screenshots\google_home.png
+   30 | Notes: Google smoke test page
+   31 | Text: About
+   32 | Store
+   33 | GmailImages
+   34 | AI Mode
+   35 |  
+   36 | Google offered in: हिन्दी বাংলা తెలుగు मराठी தமிழ் ગુજરાતી ಕನ್ನಡ മലയാളം ਪੰਜਾਬੀ
+   37 | India
+   38 | Advertising
+   39 | Business
+   40 | How Search works
+   41 | Privacy
+   42 | Terms
+   43 | Settings
+   44 | 
+   45 | [SMOKETEST fiverr_home @ depth -1]: URL: https://www.fiverr.com/
+   46 | Title: Fiverr - Freelance Services Marketplace
+   47 | HTML: logs\smoketestall_runtime\20260322_180807\html\fiverr_home.html
+   48 | Screenshot: logs\smoketestall_runtime\20260322_180807\screenshots\fiverr_home.png
+   49 | Notes: Signed in detected: True
+   50 | Text: Skip to main content
+   51 | Enable accessibility for low vision
+   52 | Open the accessibility menu
+   53 | Switch to Selling
+   54 | C
+   55 | Trending 🔥
+   56 | Graphics & Design
+   57 | Programming & Tech
+   58 | Digital Marketing
+   59 | Video & Animation
+   60 | Writing & Translation
+   61 | Music & Audio
+   62 | Business
+   63 | Finance
+   64 | AI Services
+   65 | Personal Growth
+   66 | Consulting
+   67 | Data
+   68 | Photography
+   69 | chethansaikrish
+   70 | Home
+   71 | Inbox
+   72 | Post a project brief
+   73 | Briefs
+   74 | Dashboard
+   75 | Lists
+   76 | Browse categories
+   77 | Explore
+   78 | Answers
+   79 | Guides
+   80 | Community
+   81 | Blog
+   82 | Buying
+   83 | Selling
+   84 | Start Selling
+   85 | General
+   86 | Account settings
+   87 | Billing and payments
+   88 | Sign out
+   89 | English
+   90 | 
+   91 | English
+   92 | 
+   93 | Deutsch
+   94 | 
+   95 | Español
+   96 | 
+   97 | Français
+   98 | 
+   99 | Português
+  100 | 
+  101 | Italiano
+  102 | 
+  103 | Nederlands
+  104 | 
+  105 | ₹ INR
+  106 | 
+  107 | USD - $
+  108 | 
+  109 | EUR - €
+  110 | 
+  111 | GBP - £
+  112 | 
+  113 | AUD - A$
+  114 | 
+  115 | CAD - CA$
+  116 | 
+  117 | ILS - ₪
+  118 | 
+  119 | BRL - R$
+  120 | 
+  121 | HKD - HK$
+  122 | 
+  123 | SEK - SEK
+  124 | 
+  125 | NZD - NZ$
+  126 | 
+  127 | SGD - SGD
+  128 | 
+  129 | CHF - CHF
+  130 | 
+  131 | ZAR - ZAR
+  132 | 
+  133 | CNY - CN¥
+  134 | 
+  135 | INR - ₹
+  136 | 
+  137 | MYR - MYR
+  138 | 
+  139 | MXN - MX$
+  140 | 
+  141 | PKR - PKR
+  142 | 
+  143 | PHP - ₱
+  144 | 
+  145 | TWD - NT$
+  146 | 
+  147 | THB - THB
+  148 | 
+  149 | TRY - TRY
+  150 | 
+  151 | AED - AED
+  152 | 
+  153 | Welcome back, Chethan
+  154 | 
+  155 | RECOMMENDED FOR YOU
+  156 | 
+  157 | Post a project brief
+  158 | 
+  159 | Get tailored offers for your needs.
+  160 | 
+  161 | Get started
+  162 | 
+  163 | PROFILE PROGRESS
+  164 | 
+  165 | You’ve added 35% of your profile
+  166 | 
+  167 | Complete it to get tailored suggestions.
+  168 | 
+  169 | Complete info
+  170 | Based on what you might be looking for
+  171 | Keep exploring
+  172 |  
+  173 | G
+  174 | Giss Moyejah
+  175 | 
+  176 | Vetted Pro
+  177 | 
+  178 | I will be your social media marketing manager
+  179 | 
+  180 | 4.9
+  181 | (1k+)
+  182 | From ₹24,671
+  183 | 
+  184 | Offers video consultations
+  185 | 
+  186 | B
+  187 | Boris A.
+  188 | 
+  189 | Vetted Pro
+  190 | 
+  191 | I will set up facebook and instagram ads for leads and sales
+  192 | 
+  193 | 4.8
+  194 | (1k+)
+  195 | From ₹19,244
+  196 | 
+  197 | Offers video consultations
+  198 | 
+  199 | B
+  200 | Brian And Dee
+  201 | 
+  202 | Vetted Pro
+  203 | 
+  204 | I will promote, manage and grow your instagram page organically
+  205 | 
+  206 | 4.9
+  207 | (1k+)
+  208 | From ₹9,869
+  209 | E
+  210 | Emi
+  211 | 
+  212 | [SMOKETEST fiverr_homepage_task @ depth -1]: URL: https://www.fiverr.com/categories/trending
+  213 | Title: It needs a human touch
+  214 | HTML: logs\smoketestall_runtime\20260322_180807\html\fiverr_homepage_task.html
+  215 | Screenshot: logs\smoketestall_runtime\20260322_180807\screenshots\fiverr_homepage_task.png
+  216 | Notes: First clickable Fiverr task opened from homepage
+  217 | Text: It needs a human touch
+  218 | 
+  219 | Complete the task and we’ll get you right back into Fiverr.
+  220 | 
+  221 | 
+  222 | 
+  223 | 
+  224 | 
+  225 | Quick fixes
+  226 | Disable any browser extensions that could be interfering with the website. This includes Ad blockers, privacy extensions, or VPNs that may modify web traffic.
+  227 | Clear your browser's cache and cookies. Outdated or corrupt cache data can cause issues with how the webpage loads and operates.
+  228 | Make sure Javascript is enabled in your browser and update your browser to the latest version.
+  229 | 
+  230 | ERRCODE PXCR10002539
+  231 | 
+  232 | Request details:
+  233 | 
+  234 | ip: 49.43.231.10
+  235 | traceId: 77407e08d88e4ee080bd2420cc343642
+  236 | 
+  237 | [SMOKETEST fiverr_search_results @ depth -1]: URL: https://www.fiverr.com/search/gigs?query=who%20is%20president%20of%20india%21
+  238 | Title: It needs a human touch
+  239 | HTML: logs\smoketestall_runtime\20260322_180807\html\fiverr_search_results.html
+  240 | Screenshot: logs\smoketestall_runtime\20260322_180807\screenshots\fiverr_search_results.png
+  241 | Notes: Search query: who is president of india!
+  242 | Text: It needs a human touch
+  243 | 
+  244 | Complete the task and we’ll get you right back into Fiverr.
+  245 | 
+  246 | 
+  247 | 
+  248 | 
+  249 | 
+  250 | Quick fixes
+  251 | Disable any browser extensions that could be interfering with the website. This includes Ad blockers, privacy extensions, or VPNs that may modify web traffic.
+  252 | Clear your browser's cache and cookies. Outdated or corrupt cache data can cause issues with how the webpage loads and operates.
+  253 | Make sure Javascript is enabled in your browser and update your browser to the latest version.
+  254 | 
+  255 | ERRCODE PXCR10002539
+  256 | 
+  257 | Request details:
+  258 | 
+  259 | ip: 49.43.231.10
+  260 | traceId: 83a004f157b54c919e2fa06100b52717
+  261 | 
+  262 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+  263 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································

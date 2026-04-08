@@ -1,0 +1,7 @@
+2026/03/22-19:30:27.523 758c Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\WebStorage\7\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/03/22-19:30:27.524 758c Recovering log #3
+2026/03/22-19:30:27.525 758c Reusing old log C:\OCA PROXY\chrome-debug-profile\Default\WebStorage\7\IndexedDB\indexeddb.leveldb/000003.log 
+2026/03/22-19:31:05.285 78fc Level-0 table #5: started
+2026/03/22-19:31:05.299 78fc Level-0 table #5: 19294 bytes OK
+2026/03/22-19:31:05.307 78fc Delete type=0 #3
+2026/03/22-19:31:05.309 78fc Manual compaction at level-0 from (begin) .. (end); will stop at (end)

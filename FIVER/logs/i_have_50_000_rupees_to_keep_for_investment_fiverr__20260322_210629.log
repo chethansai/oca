@@ -1,0 +1,467 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 21:06:29
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_210629.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [21:06:29.392] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [21:06:29.393] Max Depth : 4
+  [INFO]  [21:06:29.394] Max Agents: 20
+  [INFO]  [21:06:29.394] Model     : oca/gpt-5.4
+  [INFO]  [21:06:29.394] Started   : 21:06:29.394
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [21:06:29.397] Model     : oca/gpt-5.4
+  [INFO]  [21:06:29.397] Stream    : True (always)
+  [INFO]  [21:06:29.398] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 21:06:29.399
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [21:06:31.967] Time taken: 2.57s
+  [INFO]  [21:06:31.967] Chunks    : 35
+  [INFO]  [21:06:31.968] Chars out : 95
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 21:06:31.968
+······································································
+    1 | As of 2026, the **President of India is Droupadi Murmu**.
+    2 | 
+    3 | She took office on **25 July 2022**.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: As of 2026, the **President of India is Droupadi Murmu**.
+
+She took office on **25 July 2022**.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [21:06:31.971] Model     : oca/gpt-5.4
+  [INFO]  [21:06:31.971] Stream    : True (always)
+  [INFO]  [21:06:31.971] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 21:06:31.972
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [21:06:33.752] Time taken: 1.78s
+  [INFO]  [21:06:33.752] Chunks    : 24
+  [INFO]  [21:06:33.754] Chars out : 91
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 21:06:33.754
+······································································
+    1 | {"thinking":"The JSON contract is respected.","output":"Confirmed.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'The JSON contract is respected.', 'output': 'Confirmed.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/5a29a9c6-3409-46f5-8f5d-5191f21c00cd
+SMOKETEST 5: PASS - Google/browser preflight
+SMOKETEST 5 DETAIL: captured pages: 4
+SMOKETEST 6: FAIL - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: no task detail page captured
+SMOKETEST 7: PASS - Fiverr signed-in detection
+SMOKETEST 7 DETAIL: signed-in session detected
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [21:07:31.442] Smoketest model response: As of 2026, the **President of India is Droupadi Murmu**.
+
+She took office on **25 July 2022**.
+  [INFO]  [21:07:31.442] Instantiating agent #1: [Planner] at depth 0
+  [INFO]  [21:07:31.443] Context built from last 4 agent output(s), 5041 chars
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [21:07:31.444] Role  : Planner
+  [INFO]  [21:07:31.445] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [21:07:31.445] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [21:07:31.446] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [21:07:31.448] Model     : oca/gpt-5.4
+  [INFO]  [21:07:31.448] Stream    : True (always)
+  [INFO]  [21:07:31.449] Chars in  : 7594
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 21:07:31.449
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |     "browser_actions": [
+   12 |         {"action": "fiverr_search", "query": "affiliate website", "max_results": 5},
+   13 |         ...
+   14 |     ],
+   15 |   "spawn": [
+   16 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   17 |     ...
+   18 |   ],
+   19 |   "done": true or false
+   20 | }
+   21 | 
+   22 | Rules:
+   23 | - Use browser_actions when you need real Fiverr scraping from the already-open remote browser.
+   24 | - If the goal asks for Fiverr evidence, search results, seller names, prices, reviews, delivery time, screenshots, or HTML, you should prefer browser_actions over spawning another evidence-collector role.
+   25 | - Do not say you lack browser access if smoke-test evidence already proves Fiverr access worked in this run.
+   26 | - Spawn only for analysis/ranking when raw evidence already exists; use browser_actions to collect missing evidence first.
+   27 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   28 | - "done" is true only when your specific goal is fully satisfied.
+   29 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   30 | - Do NOT spawn agents for work you can do yourself.
+   31 | - Respond ONLY with the JSON. No extra text before or after.
+   32 | 
+   33 | Context so far:
+   34 | [SMOKETEST google_home @ depth -1]: URL: https://www.google.com/
+   35 | Title: Google
+   36 | HTML: logs\smoketestall_runtime\20260322_210633\html\google_home.html
+   37 | Screenshot: logs\smoketestall_runtime\20260322_210633\screenshots\google_home.png
+   38 | Notes: Google smoke test page
+   39 | Text: About
+   40 | Store
+   41 | GmailImages
+   42 | AI Mode
+   43 |  
+   44 | Google offered in: हिन्दी বাংলা తెలుగు मराठी தமிழ் ગુજરાતી ಕನ್ನಡ മലയാളം ਪੰਜਾਬੀ
+   45 | India
+   46 | Advertising
+   47 | Business
+   48 | How Search works
+   49 | Privacy
+   50 | Terms
+   51 | Settings
+   52 | 
+   53 | [SMOKETEST fiverr_home @ depth -1]: URL: https://www.fiverr.com/
+   54 | Title: Fiverr - Freelance Services Marketplace
+   55 | HTML: logs\smoketestall_runtime\20260322_210633\html\fiverr_home.html
+   56 | Screenshot: logs\smoketestall_runtime\20260322_210633\screenshots\fiverr_home.png
+   57 | Notes: Signed in detected: True
+   58 | Text: Skip to main content
+   59 | Enable accessibility for low vision
+   60 | Open the accessibility menu
+   61 | Orders
+   62 | C
+   63 | Trending 🔥
+   64 | Graphics & Design
+   65 | Programming & Tech
+   66 | Digital Marketing
+   67 | Video & Animation
+   68 | Writing & Translation
+   69 | Music & Audio
+   70 | Business
+   71 | Finance
+   72 | AI Services
+   73 | Personal Growth
+   74 | Consulting
+   75 | Data
+   76 | Photography
+   77 | Welcome back, chethan
+   78 | 
+   79 | RECOMMENDED FOR YOU
+   80 | 
+   81 | Post a project brief
+   82 | 
+   83 | Get tailored offers for your needs.
+   84 | 
+   85 | RECOMMENDED FOR YOU
+   86 | 
+   87 | Download the Fiverr app
+   88 | 
+   89 | Stay productive, anywhere you go.
+   90 | 
+   91 | PROFILE PROGRESS
+   92 | 
+   93 | You’ve added 25% of your profile
+   94 | 
+   95 | Complete it to get tailored suggestions.
+   96 | 
+   97 | Based on what you might be looking for
+   98 | Keep exploring
+   99 |  
+  100 | Product Descriptions
+  101 |  
+  102 | Product Research
+  103 |  
+  104 | Product Image Editing
+  105 |  
+  106 | L
+  107 | Luke
+  108 | 
+  109 | Vetted Pro
+  110 | 
+  111 | I will provide amazon listing optimization to grow your sales
+  112 | 
+  113 | 4.9
+  114 | (710)
+  115 | From ₹9,869
+  116 | A
+  117 | Angel R.
+  118 | 
+  119 | Level 2
+  120 | 
+  121 | I will write product descriptions that sell for amazon etsy shopify
+  122 | 
+  123 | 4.9
+  124 | (1k+)
+  125 | From ₹494
+  126 | F
+  127 | Faria Javed
+  128 | 
+  129 | Level 2
+  130 | 
+  131 | I will set up SEO amazon fba fbm product listings for pl, amazon listing creation
+  132 | 
+  133 | 4.8
+  134 | (34)
+  135 | From ₹4,935
+  136 | G
+  137 | Giss Moyejah
+  138 | 
+  139 | Vetted Pro
+  140 | 
+  141 | I will be your social media marketing manager
+  142 | 
+  143 | 4.9
+  144 | (1k+)
+  145 | From ₹24,671
+  146 | 
+  147 | Offers video consultations
+  148 | 
+  149 | A
+  150 | Alex Vlaston
+  151 | 
+  152 | Top Rated
+  153 | 
+  154 | I will write top amazon listing SEO product descriptions
+  155 | 
+  156 | 4.9
+  157 | (1k+)
+  158 | From ₹2,468
+  159 | 
+  160 | Offers video consultations
+  161 | 
+  162 | C
+  163 | Ciara H
+  164 | 
+  165 | Level 2
+  166 | 
+  167 | I will write and create your amazon a plus content
+  168 | 
+  169 | 4.9
+  170 | (575)
+  171 | From ₹5,921
+  172 | K
+  173 | Kevin
+  174 | 
+  175 | Top Rated
+  176 | 
+  177 | I will write your amazon product listing that sells
+  178 | 
+  179 | 4.9
+  180 | (1k+)
+  181 | From ₹4,441
+  182 | H
+  183 | Hillary
+  184 | 
+  185 | Top Rat
+  186 | 
+  187 | [SMOKETEST fiverr_homepage_task @ depth -1]: URL: https://www.fiverr.com/categories/trending
+  188 | Title: It needs a human touch
+  189 | HTML: logs\smoketestall_runtime\20260322_210633\html\fiverr_homepage_task.html
+  190 | Screenshot: logs\smoketestall_runtime\20260322_210633\screenshots\fiverr_homepage_task.png
+  191 | Notes: First clickable Fiverr task opened from homepage
+  192 | Text: It needs a human touch
+  193 | 
+  194 | Complete the task and we’ll get you right back into Fiverr.
+  195 | 
+  196 | 
+  197 | 
+  198 | 
+  199 | 
+  200 | Quick fixes
+  201 | Disable any browser extensions that could be interfering with the website. This includes Ad blockers, privacy extensions, or VPNs that may modify web traffic.
+  202 | Clear your browser's cache and cookies. Outdated or corrupt cache data can cause issues with how the webpage loads and operates.
+  203 | Make sure Javascript is enabled in your browser and update your browser to the latest version.
+  204 | 
+  205 | ERRCODE PXCR10002539
+  206 | 
+  207 | Request details:
+  208 | 
+  209 | ip: 49.43.231.10
+  210 | traceId: d96da3bb955349b5ab9de2de126249b6
+  211 | 
+  212 | [SMOKETEST fiverr_search_results @ depth -1]: URL: https://www.fiverr.com/search/gigs?query=amazon
+  213 | Title: Fiverr / Search Results for 'amazon'
+  214 | HTML: logs\smoketestall_runtime\20260322_210633\html\fiverr_search_results.html
+  215 | Screenshot: logs\smoketestall_runtime\20260322_210633\screenshots\fiverr_search_results.png
+  216 | Notes: Search query: amazon
+  217 | Text: Skip to main content
+  218 | Enable accessibility for low vision
+  219 | Open the accessibility menu
+  220 | Orders
+  221 | C
+  222 | Trending 🔥
+  223 | Graphics & Design
+  224 | Programming & Tech
+  225 | Digital Marketing
+  226 | Video & Animation
+  227 | Writing & Translation
+  228 | Music & Audio
+  229 | Business
+  230 | Finance
+  231 | AI Services
+  232 | Personal Growth
+  233 | Consulting
+  234 | Data
+  235 | Photography
+  236 | Results for amazon
+  237 | Choose a related category to narrow your search results
+  238 | 
+  239 | Product Descriptions
+  240 | 
+  241 | E-Commerce Product Research
+  242 | 
+  243 | Product Image Editing
+  244 | 
+  245 | View all
+  246 | Category
+  247 | 
+  248 | Service options
+  249 | 
+  250 | Seller details
+  251 | 
+  252 | Budget
+  253 | 
+  254 | Delivery time
+  255 | 
+  256 | Pro services
+  257 | Instant response
+  258 | 
+  259 | 55,000+ results
+  260 | 
+  261 | Sort by:
+  262 | 
+  263 | Relevance
+  264 | 
+  265 | L
+  266 | Luke
+  267 | 
+  268 | Fiverr’s
+  269 | 
+  270 | Choice
+  271 | 
+  272 | I will provide amazon listing optimization to grow your sales
+  273 | 
+  274 | 4.9
+  275 | (710)
+  276 | From ₹9,869
+  277 | P
+  278 | Pro Design
+  279 | 
+  280 | Level 2
+  281 | 
+  282 | I will design amazon a plus content and listing images
+  283 | 
+  284 | 4.9
+  285 | (132)
+  286 | From ₹1,481
+  287 | R
+  288 | Rafy amazonic
+  289 | 
+  290 | Level 2
+  291 | 
+  292 | I will be amazon virtual assistant amazon fba online arbitrage amazon account manager
+  293 | 
+  294 | 5.0
+  295 | (45)
+  296 | From ₹1,481
+  297 | J
+  298 | Jisan
+  299 | 
+  300 | Level 2
+  301 | 
+  302 | I will do amazon listing images, product images, listing picture, amazon ebc design
+  303 | 
+  304 | 5.0
+  305 | (126)
+  306 | From ₹987
+  307 | T
+  308 | Tanya D.
+  309 | 
+  310 | Vetted Pro
+  311 | 
+  312 | I will edit photo for amazon product that sells itself
+  313 | 
+  314 | 4.8
+  315 | (13)
+  316 | From ₹9,869
+  317 | P
+  318 | PrimePulse
+  319 | 
+  320 | Level 2
+  321 | 
+  322 | Our agency will be your amazon account manager, amazon fba expert
+  323 | 
+  324 | 4.9
+  325 | (173)
+  326 | From ₹9,869
+  327 | 
+  328 | Offers video consultations
+  329 | 
+  330 | B
+  331 | Brittni H
+  332 | 
+  333 | Level 2
+  334 | 
+  335 | I will create amazon shoppable videos as your amazon influencer
+  336 | 
+  337 | 5.0
+  338 | (27)
+  339 | From ₹1,974
+  340 | 
+  341 | Offers video consultations
+  342 | 
+  343 | S
+  344 | Stephanie B
+  345 | 
+  346 | Level 2
+  347 | 
+  348 | I will create an amazon influencer shoppable vi
+  349 | 
+  350 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+  351 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································

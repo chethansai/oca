@@ -1,0 +1,1497 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sandbox Monitor</title>
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'><path fill='%23FF9800' d='M11 11H37V37H11z'></path><path fill='%23FF9800' d='M11.272 11.272H36.728V36.728H11.272z' transform='rotate(-45.001 24 24)'></path><path fill='%23FFEB3B' d='M13,24c0,6.077,4.923,11,11,11c6.076,0,11-4.923,11-11s-4.924-11-11-11C17.923,13,13,17.923,13,24'></path></svg>">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .green {
+                background-color: rgb(74 230 127);
+                transition: background-color 0.2s ease;
+            }
+
+            .red {
+                background-color:rgb(237 89 70);
+                transition: background-color 0.2s ease;
+            }
+
+            a {
+                color: unset;
+            }
+
+            td {
+                text-wrap: nowrap;
+            }
+
+            .sc-responsive-table tbody tr:hover {
+                background-color: rgba(155, 240, 125, 0.51);
+            }
+
+            tbody tr.green:hover, tbody tr.green-child:hover {
+                background-color: rgb(157 233 185);
+                transition: background-color 0.2s ease;
+            }
+
+            tbody tr.red:hover, tbody tr.red-child:hover {
+                background-color: rgb(252 112 93 / 88%);
+                transition: background-color 0.2s ease;
+            }
+
+            body {
+                background-color: #f1f4f7;
+                color: #000;
+                font-family: -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+                font-size: 1rem;
+                line-height: 1.3;
+            }
+
+            .wrapper {
+                width: 100%;
+                box-sizing: border-box;
+                position: relative; /* Added for positioning the button */
+            }
+
+            .heading-ribbon {
+                background-color: #23484c;
+                color: white;
+                padding: 12px;
+                background-blend-mode: overlay;
+                background-image: url(/static/images/header-background.png);
+            }
+
+            .sc-responsive-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                text-align: left;
+                font-size: 15px;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0px 1px 10px 0px rgb(0 0 0 / 54%);
+            }
+            
+            .sc-responsive-table thead {
+                background-color: #333;
+                color: #fff;
+            }
+            
+            .sc-responsive-table th,
+            .sc-responsive-table td {
+                padding: 10px 15px;
+                border-bottom: 1px solid rgba(0,0,0,.06);
+            }
+
+            /* Button styles */
+            .refresh-button {
+                position: absolute; /* Positioning it at the top right */
+                top: 25px; /* Adjust as necessary */
+                right: 25px; /* Adjust as necessary */
+                background-color: white; /* Black background */
+                color: rgb(10 10 9); /* White text */
+                border: none; /* No border */
+                padding: 10px; /* Padding for better appearance */
+                cursor: pointer; /* Pointer cursor on hover */
+                align-items: center; /* Center items vertically */
+                border-radius: 5px;
+                font-size: 14px;
+            }
+
+            .refresh-button:disabled {
+                background-color: #6c757d; /* Disabled button color */
+                cursor: not-allowed; /* Not allowed cursor */
+            }
+
+            .refresh-icon {
+                margin-right: 5px; /* Space between icon and text */
+            }
+
+            .breathing-text {
+                animation: breathing-animation 2s infinite; /* Animation lasts 2 seconds and repeats infinitely */
+            }
+
+            @keyframes breathing-animation {
+                0%, 100% {
+                    transform: scale(1); /* Original size */
+                    opacity: 1; /* Fully visible */
+                }
+                5% {
+                    transform: scale(1.05); /* Slightly larger */
+                    opacity: 0.5; /* Slightly transparent */
+                }
+            }
+
+            .tns_entry {
+                background-color: #e8eff5;
+                border-radius: 4px;
+                display: block;
+                font-family: monospace;
+                margin: 10px;
+                width: 69vw;
+                font-size: 13px;
+                padding: 10px;
+                text-wrap: wrap;
+                border: 1px solid rgb(214, 220, 234);
+                line-height: 20px;
+            }
+            
+            footer {
+                text-align: center;
+                padding: 4px 0;
+                font-size: 14px;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            #snackbar {
+                visibility: hidden;
+                min-width: 250px;
+                margin-left: -125px;
+                background-color: #333;
+                color: #fff;
+                text-align: center;
+                border-radius: 2px;
+                padding: 16px;
+                position: fixed;
+                z-index: 1;
+                left: 50%;
+                bottom: 30px;
+            }
+
+            /* Show the snackbar when clicking on a button (class added with JavaScript) */
+            #snackbar.show {
+                visibility: visible;
+                -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+                animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            }
+
+            /* Animations to fade the snackbar in and out */
+            @-webkit-keyframes fadein {
+                from {bottom: 0; opacity: 0;}
+                to {bottom: 30px; opacity: 1;}
+            }
+
+            @keyframes fadein {
+                from {bottom: 0; opacity: 0;}
+                to {bottom: 30px; opacity: 1;}
+            }
+
+            @-webkit-keyframes fadeout {
+                from {bottom: 30px; opacity: 1;}
+                to {bottom: 0; opacity: 0;}
+            }
+
+            @keyframes fadeout {
+                from {bottom: 30px; opacity: 1;}
+                to {bottom: 0; opacity: 0;}
+            }
+
+            .expand_icon {
+                transform: rotate(0deg);
+                transition: 0.3s ease;
+            }
+
+            .env12c {
+                border-radius: 7px;
+                background-color: #242424d4;
+                margin: 0px 10px;
+                color: #ffffff;
+                padding: 3px 6px;
+                font-weight: 600;
+                vertical-align: middle;
+                font-size: 12px;
+                font-family: monospace;
+                border: 3px #ffffffcc solid;
+                user-select: none;
+            }
+
+            .info_box {
+                background-color: #ffe78a;
+                padding: 13px 15px;
+                font-weight: 500;
+                border-radius: 13px;
+                border: 2px solid;
+                display: flex;
+            }
+
+            .checkbox_label {
+                font-weight: 500;
+                vertical-align: middle;
+                margin-top: 15px;
+                display: flex;
+                align-items: center;
+                font-weight: 500;
+                margin-top: 6px;
+            }
+
+            .banner {
+                background-image: url(/static/images/color-strip-finance-2x.webp);
+                height: 7px;
+                background-repeat: repeat-x;
+                width: 100%;
+            }
+
+            .sandbox-details {
+                margin: 10px;
+            }
+
+            .sorted_time_info {
+                float: inline-end;
+                margin-bottom: 5px;
+                font-size: 12px;
+                color: #5f5f5f;
+            }
+            
+            .chart-container {
+                margin: 10px;
+            }
+            rect[class*="crit"] {
+                stroke: #2c8f00 !important;
+                fill: #79ff94 !important;
+            }
+            .section2, .section0 {
+                fill: rgba(172, 169, 255, 0.72) !important;
+            }
+            tspan {
+                font-weight: bolder;
+            }
+            .milestone {
+                fill: #fff !important;
+                stroke: #707070 !important;
+            }
+            .titleText {
+                font-weight: bold;
+            }
+
+            /* Tooltip CSS */
+            .tooltip {
+                position: absolute;
+                visibility: hidden;
+                width: 550px;
+                background-color: #555;
+                color: #fff;
+                text-align: left;
+                padding: 10px;
+                border-radius: 6px;
+
+                /* Position the tooltip */
+                z-index: 1;
+                
+                font-family: -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+                font-size: 14px;
+                font-weight: normal;
+            }
+
+            .fa-info-circle:hover .tooltip {
+                visibility: visible;
+                opacity: 0.8;
+            }
+
+            /* Positioning adjustments */
+            .fa-info-circle {
+                position: relative;
+            }
+
+            .tooltip {
+                top: 50%; /* Vertically center the tooltip */
+                transform: translateY(-50%); /* Adjust for vertical centering */
+                left: 100%; /* Position to the right */
+                margin-left: 5px; /* Add some space between icon and tooltip */
+                
+            }
+
+            .tooltip::after {
+                content: "";
+                position: absolute;
+                top: 50%; /* At the middle of the tooltip */
+                left: 0; /* At the left edge of the tooltip */
+                margin-top: -5px;
+                border-width: 5px;
+                border-style: solid;
+                border-color: transparent #555 transparent transparent;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <div class="heading-ribbon">
+                <button id="refreshButton" class="refresh-button" onclick="refreshPage()">
+                    <i class="fas fa-redo-alt refresh-icon"></i> Refresh
+                </button>
+                
+                <h2 style="font-size: 31px;margin: 0; padding: 5px 0px">Sandbox Monitor</h2>
+                <p style="margin: 5px 0 16px 0px"><b>Last Updated: </b><span class="breathing-text" id="last_updated_time" last_updated_time="March 24 2026, 02:55:00 PM GMT+0530">March 24 2026, 02:55:00 PM GMT+0530</span></p>
+                
+                <!-- <div class="info_box">
+                    <div style="font-size: 28px;align-content: center;margin: 0px 30px;"><i class="fa fa-info"></i></div>
+                    <div>
+                        <p style="margin: 0px;">"@channel we observed major issue, users unable to access any FPH Sandbox tools /env viewer or em console using interim solution (https://confluence.oraclecorp.com/confluence/display/ERPRelEng/FPH+FAaas+Sandbox+Patching+tool+Access++-+Interim+solution). We are working on it and will provide updates  shortly."</p>
+                        <p style="line-height: 0px;font-size: 13px;">Reported - 29th Jan 2025, 10:11 AM IST</p>
+                    </div>
+                </div> -->
+                
+                <div class="checkbox_label">
+                    <input type="checkbox" style="zoom: 1.4; margin-right: 5px;" id="sandboxFilterCheckbox">
+                    <label for="sandboxFilterCheckbox">Show only FPH Sandbox 1-5</label>
+                </div>
+                
+                <div class="checkbox_label">
+                    <input type="checkbox" style="zoom: 1.4; margin-right: 5px;" id="tunnelingViaVMCheckbox">
+                    <label for="tunnelingViaVMCheckbox">Skip Tunneling (<span style="color: #fd6060; font-weight: 700;">*Experimental</span>)</label>
+                    <i aria-hidden="true" class="fa fa-info-circle" style="margin-left: 8px;">
+                        <span class="tooltip">
+                            Enables tunneling through this utility, allowing direct access to the Patching Tool (172.x.x.x) without requiring an SSH tunnel on your local machine.
+                        </span>
+                    </i>
+                </div>
+            </div>
+            <div class="banner"></div>
+
+            <div class="sandbox-details">
+                <span class="sorted_time_info">* table sorted by time to next patch for each sandbox</span>
+                <div style="padding: 0px 8px 8px 8px;">
+                    <table class="sc-responsive-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Pod Name</th>
+                                <th>FA URL</th>
+                                <th>Patching Tool URL</th>
+                                <th>FA REST Status</th>
+                                <th>Patching Status</th>
+                                <th>Bounce/Running</th>
+                                <th>Remaining Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+    <tr class="parent green" id="cptcfilqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCFILQY - 26.01 Ledger Agent Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcfilqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcfilqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.53.189:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.53.189:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptcfilqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: 26.01 Ledger Agent Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: GSI_REL13.2601-20260327</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.01.0_PLATFORMS_251128.1800</p>
+                <p>P4FA Label: PATCHES4FA_11.13.26.01.0PATCH_PLATFORMS_260312.1920.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspvngrw_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspvngrw_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcfilqy/">https://faeops.oraclecorp.com/FALogs/cptcfilqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.53.189:8081/env_viewer.jsp">https://172.18.53.189:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.53.189:11403/em">https://172.18.53.189:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.53.189:11403/console">https://172.18.53.189:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>P4FA &nbsp;and GSI patching on Friday 6 PM IST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcjgeqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCJGEQY - 26.04 Ledger Agent Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcjgeqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcjgeqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.141.242:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.141.242:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptcjgeqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: 26.04 Ledger Agent Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: GSI_REL13.2604-20260327</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.04.0_PLATFORMS_260227.0608</p>
+                <p>P4FA Label: PATCHES4FA_11.13.26.04.0PATCH_PLATFORMS_260312.2322.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspyhkuf_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspyhkuf_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcjgeqy/">https://faeops.oraclecorp.com/FALogs/cptcjgeqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.141.242:8081/env_viewer.jsp">https://172.18.141.242:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.141.242:11403/em">https://172.18.141.242:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.141.242:11403/console">https://172.18.141.242:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>P4FA &nbsp;and GSI patching on Friday 6 PM IST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptbikaqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTBIKAQY - FIN GL Sandbox 26.01GA</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptbikaqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptbikaqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.45.254:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.45.254:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptbikaqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FIN GL Sandbox 26.01GA</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: None</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.01.0_PLATFORMS_251128.1800</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_251031.1431</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00017-y2m1k-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspbaaxl_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00017-y2m1k-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspbaaxl_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptbikaqy/">https://faeops.oraclecorp.com/FALogs/cptbikaqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.45.254:8081/env_viewer.jsp">https://172.18.45.254:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.45.254:11403/em">https://172.18.45.254:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.45.254:11403/console">https://172.18.45.254:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>Monolith</strong>: On request basis</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span></p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcctpqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCCTPQY - FPH 26.01 ARU Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcctpqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcctpqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.19.233:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.19.233:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptcctpqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH 26.01 ARU Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: GSI_REL13.2601-20260327</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.01.0_PLATFORMS_251128.1800</p>
+                <p>P4FA Label: PATCHES4FA_11.13.26.01.0_PLATFORMS_251125.0314</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00018-jm33j-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspripsp_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00018-jm33j-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspripsp_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcctpqy/">https://faeops.oraclecorp.com/FALogs/cptcctpqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.19.233:8081/env_viewer.jsp">https://172.18.19.233:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.19.233:11403/em">https://172.18.19.233:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.19.233:11403/console">https://172.18.19.233:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>Monolith</strong>: Friday 8 PM IST.</p><p><strong>Spectra Patching</strong>: CI/CD pipeline for Manual Dev Testing before merge</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span></p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcjgfqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCJGFQY - FPH 26.04 ARU Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcjgfqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcjgfqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.142.8:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.142.8:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptcjgfqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH 26.04 ARU Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: GSI_REL13.2604-20260327</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.04.0_PLATFORMS_260227.0608</p>
+                <p>P4FA Label: PATCHES4FA_11.13.26.04.0_PLATFORMS_260225.0147</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspuowge_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspuowge_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcjgfqy/">https://faeops.oraclecorp.com/FALogs/cptcjgfqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.142.8:8081/env_viewer.jsp">https://172.18.142.8:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.142.8:11403/em">https://172.18.142.8:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.142.8:11403/console">https://172.18.142.8:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>Monolith</strong>: Friday 8 PM IST.</p><p><strong>Spectra Patching</strong>: CI/CD pipeline for Manual Dev Testing before merge</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span></p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciifqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIIFQY - FPH Agent V2MIB Sandbox 1 SE EXA-IDCS RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciifqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciifqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.70.54:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.70.54:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptciifqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Agent V2MIB Sandbox 1 SE EXA-IDCS RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIB_LINUX.X64_260313.1303.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00041-8xib5-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspcvvdf_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00041-8xib5-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspcvvdf_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciifqy/">https://faeops.oraclecorp.com/FALogs/cptciifqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.70.54:8081/env_viewer.jsp">https://172.18.70.54:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.70.54:11403/em">https://172.18.70.54:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.70.54:11403/console">https://172.18.70.54:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>On request basis</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciigqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIIGQY - FPH Agent V2MIB Sandbox 2 SE EXA-IDCS RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciigqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciigqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.80.116:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.80.116:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptciigqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Agent V2MIB Sandbox 2 SE EXA-IDCS RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIB_LINUX.X64_260313.1303.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspoonty_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspoonty_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciigqy/">https://faeops.oraclecorp.com/FALogs/cptciigqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.80.116:8081/env_viewer.jsp">https://172.18.80.116:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.80.116:11403/em">https://172.18.80.116:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.80.116:11403/console">https://172.18.80.116:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>On Demand(HCM Mergedown/milestone tagging/FPH Mergedown)</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciihqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIIHQY - FPH Agent V2MIB Sandbox 3 SE EXA-IDCS RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciihqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciihqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.84.45:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.84.45:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="00-8,21" id="cptciihqy_timer">11 hrs, 34 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Agent V2MIB Sandbox 3 SE EXA-IDCS RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIB_LINUX.X64_260313.1303.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspeicib_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspeicib_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciihqy/">https://faeops.oraclecorp.com/FALogs/cptciihqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.84.45:8081/env_viewer.jsp">https://172.18.84.45:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.84.45:11403/em">https://172.18.84.45:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.84.45:11403/console">https://172.18.84.45:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>L2L Patching: With V2MIB Milestone label</p><p>Spectra Patching: with milestone FABOM after L2L Patching</p><p>Sandbox Patching Tool Cadence:&nbsp;<br>1:30 - 2:30 PM IST , &nbsp;1 -2 PM PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchieqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHIEQY - FPH B2B Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchieqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchieqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.86.59:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.86.59:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptchieqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH B2B Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260321.1801.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00017-y2m1k-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspjepvn_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00017-y2m1k-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspjepvn_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchieqy/">https://faeops.oraclecorp.com/FALogs/cptchieqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.86.59:8081/env_viewer.jsp">https://172.18.86.59:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.86.59:11403/em">https://172.18.86.59:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.86.59:11403/console">https://172.18.86.59:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Sunday 11:30 AM PT</p><p><strong>Spectra Patching</strong>: After L2L patching from develop branch</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span></p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciaeqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIAEQY - FPH Early Adopter Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciaeqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciaeqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.122.22:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.122.22:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptciaeqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Early Adopter Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260317.1201.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00025-7utm4-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspzvgpu_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00025-7utm4-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspzvgpu_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciaeqy/">https://faeops.oraclecorp.com/FALogs/cptciaeqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.122.22:8081/env_viewer.jsp">https://172.18.122.22:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.122.22:11403/em">https://172.18.122.22:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.122.22:11403/console">https://172.18.122.22:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Wed 4:30 AM PT</p><p><strong>Spectra Patching from develop branch</strong>: <span style="background-color:rgb(255,255,255);color:rgb(22,21,19);">CI/CD pipeline for Manual Dev Testing and after Monolith L2L patching&nbsp;</span></p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>Patching tool is restricted. For any jar patching reach out to admin POCs.&nbsp;</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciacqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIACQY - FPH GL Essbase Deprecation Sandbox SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciacqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciacqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.205.102:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.205.102:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptciacqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH GL Essbase Deprecation Sandbox SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260321.1801.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspsigfv_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspsigfv_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciacqy/">https://faeops.oraclecorp.com/FALogs/cptciacqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.205.102:8081/env_viewer.jsp">https://172.18.205.102:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.205.102:11403/em">https://172.18.205.102:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.205.102:11403/console">https://172.18.205.102:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>Every Sunday at 6:30 AM PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcheeqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHEEQY - FPH Sandbox 1 - SE CICD EXA-IDCS Agent RODS VBCS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcheeqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcheeqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.39.171:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.39.171:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="0-0,4,8,12,16,20" id="cptcheeqy_timer">2 hrs, 34 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 1 - SE CICD EXA-IDCS Agent RODS VBCS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260323.0601.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspwityo_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspwityo_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcheeqy/">https://faeops.oraclecorp.com/FALogs/cptcheeqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.39.171:8081/env_viewer.jsp">https://172.18.39.171:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.39.171:11403/em">https://172.18.39.171:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.39.171:11403/console">https://172.18.39.171:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Mon 4:00 PM PT</p><p><strong>Spectra Patching from develop branch</strong>: <span style="background-color:rgb(255,255,255);color:rgb(22,21,19);">CI/CD pipeline for Manual Dev Testing and after Monolith L2L patching&nbsp;</span></p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>IST Patching window: 1:00-2:00, 5:00-6:00, 9:00-10:00, 13:00-14:00, 17:00-18:00, 21:00-22:00 IST&nbsp;</p><p>CDC Patching window: 3:30-4:30, 7:30-8:30, 11:30-12:30, 15:30-16:30, 19:30-20:30, 23:30-24:30 CST&nbsp;</p><p>HQ Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchfcqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHFCQY - FPH Sandbox 2 - SE CICD EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchfcqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchfcqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.127.176:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.127.176:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-3,6,10,18,21" id="cptchfcqy_timer">1 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 2 - SE CICD EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260318.0006.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usphrjzc_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usphrjzc_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchfcqy/">https://faeops.oraclecorp.com/FALogs/cptchfcqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.127.176:8081/env_viewer.jsp">https://172.18.127.176:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.127.176:11403/em">https://172.18.127.176:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.127.176:11403/console">https://172.18.127.176:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Tuesday 16:00 PT&nbsp;</p><p><strong>Spectra Patching</strong>: <span style="background-color:rgb(255,255,255);color:rgb(22,21,19);">CI/CD pipeline for Manual Dev Testing and after Monolith L2L patching from develop branch&nbsp;</span></p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>IST Patching window: 0:00-1:00, 3:00-4:00, 9:00-10:00, 12:00-13:00, 16:00-17:00, 20:00-21:00 IST&nbsp;</p><p>CDC Patching window: 2:30-3:30, 5:30-6:30, 11:30-12:30, 14:30-15:30, 18:30-19:30, 22:30-23:30 CST&nbsp;</p><p>HQ Patching window: 3:30-4:30, 7:30-8:30, 11:30-12:30, 14:30-15:30, 20:30-21:30, 23:30-24:30 PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchfaqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHFAQY - FPH Sandbox 3 - SE CICD EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchfaqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchfaqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.23.176:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.23.176:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-1,5,9,13,17,21" id="cptchfaqy_timer">0 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 3 - SE CICD EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260320.0004.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usphyejj_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usphyejj_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchfaqy/">https://faeops.oraclecorp.com/FALogs/cptchfaqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.23.176:8081/env_viewer.jsp">https://172.18.23.176:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.23.176:11403/em">https://172.18.23.176:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.23.176:11403/console">https://172.18.23.176:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Wednesday 16:00 PM PT&nbsp;</p><p><strong>Spectra Patching</strong>: CI/CD pipeline for Manual Dev Testing and after Monolith L2L patching from develop branch&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>IST Patching window: 3:00-4:00, 7:00-8:00, 11:00-12:00, 15:00-16:00, 19:00-20:00, 23:00-24:00 IST&nbsp;</p><p>CDC Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 CST&nbsp;</p><p>HQ Patching window: 2:30-3:30, 6:30-7:30, 10:30-11:30, 14:30-15:30, 18:30-19:30, 22:30-23:30 PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchfeqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHFEQY - FPH Sandbox 4 - SE CICD EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchfeqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchfeqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.141.52:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.141.52:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptchfeqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 4 - SE CICD EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260320.1213.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspwdhqd_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00010-tza7h-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspwdhqd_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchfeqy/">https://faeops.oraclecorp.com/FALogs/cptchfeqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.141.52:8081/env_viewer.jsp">https://172.18.141.52:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.141.52:11403/em">https://172.18.141.52:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.141.52:11403/console">https://172.18.141.52:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Thursday 16:00 PT.&nbsp;</p><p><strong>Spectra Patching</strong>: CI/CD pipeline - Manual Dev Testing and after monolith patching from develop branch.</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</p><p>CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</p><p>HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST<span style="background-color:rgb(243,240,240);color:rgb(22,21,19);">&nbsp;</span><br>&nbsp;</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchezqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHEZQY - FPH Sandbox 5 ARM - SE CICD EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchezqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchezqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.129.247:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.129.247:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptchezqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 5 ARM - SE CICD EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260320.0605.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00005-16ogr-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspffiim_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00005-16ogr-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspffiim_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchezqy/">https://faeops.oraclecorp.com/FALogs/cptchezqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.129.247:8081/env_viewer.jsp">https://172.18.129.247:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.129.247:11403/em">https://172.18.129.247:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.129.247:11403/console">https://172.18.129.247:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Friday 16:00 PT.&nbsp;</p><p><strong>Spectra Patching</strong> : CI/CD pipeline - Manual Dev Testing and after monolith patching from develop branch.</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span><span style="background-color:rgb(243,240,240);color:rgb(22,21,19);">&nbsp;</span><br>&nbsp;</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchxoqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHXOQY - FPH Sandbox 6 - SE CICD EXA-IDCS Agent RODS VBCS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchxoqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchxoqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.197.170:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.197.170:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptchxoqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox 6 - SE CICD EXA-IDCS Agent RODS VBCS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260318.0600.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspckvle_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00019-hpm0s-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspckvle_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchxoqy/">https://faeops.oraclecorp.com/FALogs/cptchxoqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.197.170:8081/env_viewer.jsp">https://172.18.197.170:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.197.170:11403/em">https://172.18.197.170:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.197.170:11403/console">https://172.18.197.170:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Wednesday 4:30PM PST</p><p>&nbsp;</p>
+<p><strong>Spectra Patching Patching</strong>: CI/CD pipeline for Manual Dev Testing and after monolith patching from develop branch</p><p>&nbsp;</p>
+<p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p><span style="color:rgb(22,21,19);">IST Patching window: 2:00-3:00, 6:00-7:00, 10:00-11:00, 14:00-15:00, 18:00-19:00, 22:00-23:00 IST</span></p><p><span style="color:rgb(22,21,19);">CDC Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 CST</span></p><p><span style="color:rgb(22,21,19);">HQ Patching window: 1:30-2:30, 5:30-6:30, 9:30-10:30, 13:30-14:30, 17:30-18:30, 21:30-22:30 PST</span></p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciabqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIABQY - FPH Sandbox Alternative 1 SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciabqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciabqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.25.73:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.25.73:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptciabqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox Alternative 1 SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260321.0601.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00023-rpg4u-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnllcz_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00023-rpg4u-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnllcz_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciabqy/">https://faeops.oraclecorp.com/FALogs/cptciabqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.25.73:8081/env_viewer.jsp">https://172.18.25.73:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.25.73:11403/em">https://172.18.25.73:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.25.73:11403/console">https://172.18.25.73:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: &nbsp;Saturday at 1:30 PM PT</p><p><strong>Spectra Patching</strong>: After L2L patching</p><p><strong>Sandbox Patching Tool Window</strong>: &nbsp;On need basis</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptchxpqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCHXPQY - FPH Sandbox Alternative 2 SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptchxpqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptchxpqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.191.110:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.191.110:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptchxpqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox Alternative 2 SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260321.0601.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00003-phrjw-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usplofoq_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00003-phrjw-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usplofoq_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptchxpqy/">https://faeops.oraclecorp.com/FALogs/cptchxpqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.191.110:8081/env_viewer.jsp">https://172.18.191.110:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.191.110:11403/em">https://172.18.191.110:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.191.110:11403/console">https://172.18.191.110:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Saturday at 1:30 PM PT</p><p><strong>Spectra Patching</strong>: After L2L patching</p><p><strong>Sandbox Patching Tool Window</strong>: &nbsp;On need basis</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent red" id="cptcicbqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCICBQY - FPH Sandbox Alternative 4 SE EXA-IDCS Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcicbqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcicbqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.52.196:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.52.196:8081</a></td><td data-label='FA REST Status'>500</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptcicbqy_timer"></td></tr><tr class="content red-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox Alternative 4 SE EXA-IDCS Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260321.1801.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00018-jm33j-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usplcdmh_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00018-jm33j-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usplcdmh_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcicbqy/">https://faeops.oraclecorp.com/FALogs/cptcicbqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.52.196:8081/env_viewer.jsp">https://172.18.52.196:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.52.196:11403/em">https://172.18.52.196:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.52.196:11403/console">https://172.18.52.196:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong>: Sunday 15:30 PT.&nbsp;</p><p><strong>Spectra Patching</strong>: CI/CD pipeline - Manual Dev Testing and after monolith patching from develop branch.</p><p>&nbsp;</p><p><strong>Sandbox Patching Tool Window</strong>: TBD</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcirdqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIRDQY - FPH Sandbox SE ADB Agent RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcirdqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcirdqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.135.200:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.135.200:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="30-0,4,8,12,16,20" id="cptcirdqy_timer">3 hrs, 4 mins, 28 sec.</td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPH Sandbox SE ADB Agent RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260323.0601.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (RETRY_COUNT=20)(RETRY_DELAY=3)(SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-gateway.oraclecorp.com)(PORT = 1521))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.18.135.200)(PORT = 11404))(ADDRESS =(PROTOCOL =tcps)(PORT =1522)(HOST=adb.us-phoenix-1.oraclecloud.com))(CONNECT_DATA=(SERVICE_NAME=gcd500cfc49c6db_uspjxb2r0f_tp.adb.oraclecloud.com))(SECURITY=(SSL_SERVER_DN_MATCH=yes)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (RETRY_COUNT=20)(RETRY_DELAY=3)(SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-gateway.oraclecorp.com)(PORT = 1521))(ADDRESS = (PROTOCOL = TCP)(HOST = 172.18.135.200)(PORT = 11404))(ADDRESS =(PROTOCOL =tcps)(PORT =1522)(HOST=adb.us-phoenix-1.oraclecloud.com))(CONNECT_DATA=(SERVICE_NAME=gcd500cfc49c6db_uspjxb2r0f_tp.adb.oraclecloud.com))(SECURITY=(SSL_SERVER_DN_MATCH=yes)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcirdqy/">https://faeops.oraclecorp.com/FALogs/cptcirdqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.135.200:8081/env_viewer.jsp">https://172.18.135.200:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.135.200:11403/em">https://172.18.135.200:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.135.200:11403/console">https://172.18.135.200:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p><strong>L2L Patching</strong> : Mon 4:00 PM PT</p><p><strong>Spectra Patching</strong>: After monolith patching from develop.</p><p><strong>Sandbox Patching Tool Window</strong>:&nbsp;</p><p>IST Patching window: 1:00-2:00, 5:00-6:00, 9:00-10:00, 13:00-14:00, 17:00-18:00, 21:00-22:00 IST&nbsp;</p><p>CDC Patching window: 3:30-4:30, 7:30-8:30, 11:30-12:30, 15:30-16:30, 19:30-20:30, 23:30-24:30 CST&nbsp;</p><p>HQ Patching window: 0:30-1:30, 4:30-5:30, 8:30-9:30, 12:30-13:30, 16:30-17:30, 20:30-21:30 PST</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptciijqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIIJQY - FPHDEV Premerge validation Sandbox Agent SE V3 RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptciijqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptciijqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.106.18:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.106.18:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptciijqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: FPHDEV Premerge validation Sandbox Agent SE V3 RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBFPHDEV_LINUX.X64_260316.1801.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usppoqve_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00020-rffi2-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=usppoqve_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptciijqy/">https://faeops.oraclecorp.com/FALogs/cptciijqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.106.18:8081/env_viewer.jsp">https://172.18.106.18:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.106.18:11403/em">https://172.18.106.18:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.106.18:11403/console">https://172.18.106.18:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>Monolith Patching: Every Tue, 4 AM PT&nbsp;</p><p>ERP Spectra Patching from develop branch: Followed by Monolith patching</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcijpqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCIJPQY - HCM Silver Sandbox Agent SE V3 RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcijpqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcijpqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.3.74:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.3.74:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptcijpqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: HCM Silver Sandbox Agent SE V3 RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: FUSIONAPPS_PT.V2MIBHCMSILVER_LINUX.X64_260318.1450.S</p>
+                <p>FAInteg Label: FAINTEG_MAIN_PLATFORMS_260130.1807</p>
+                <p>P4FA Label: PATCHES4FA_FMW14.1.2.24_PLATFORMS_260202.1416.1.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00003-phrjw-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnakwi_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00003-phrjw-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnakwi_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcijpqy/">https://faeops.oraclecorp.com/FALogs/cptcijpqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.3.74:8081/env_viewer.jsp">https://172.18.3.74:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.3.74:11403/em">https://172.18.3.74:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.3.74:11403/console">https://172.18.3.74:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>On Demand (Apply stable HCMSILVER code)</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+<tr class="parent green" id="cptcfikqy"><td data-label='Expand' onclick='toggleExpandableRow(this)'><i class="expand_icon fas fa-chevron-right"></i></td><td data-label='Pod Name'>CPTCFIKQY - Old 26.01 Ledger Agent Sandbox SE EXA-IDCS RODS</td><td data-label='FA FuseWelcome URL'><a target='_blank' href='https://cptcfikqy.fusionapps.ocs.oc-test.com/fscmUI/faces/FuseWelcome' class='mantine-Anchor'>cptcfikqy</a></td><td data-label='Patching Tool URL'><a target='_blank' href='https://172.18.47.180:8081/PatchingTool/patching.html' class='mantine-Anchor'>172.18.47.180:8081</a></td><td data-label='FA REST Status'>200</td><td data-label='Patching Status Code'>UP</td><td data-label='Bounce Status'>Running</td><td data-label="Remaining Time Response" cron_value="" id="cptcfikqy_timer"></td></tr><tr class="content green-child" style="display: none; line-height: 12px">
+                <td colspan="12"><div><b>More Pod Details:</b>
+                <br>
+                <p>Environment: Old 26.01 Ledger Agent Sandbox SE EXA-IDCS RODS</p>
+                <p>FMW Version: FMW14C</p>
+                <p>FA Label: GSI_REL13.2601-20260130</p>
+                <p>FAInteg Label: FAINTEG_11.13.26.01.0_PLATFORMS_251128.1800</p>
+                <p>P4FA Label: PATCHES4FA_11.13.26.01.0PATCH_PLATFORMS_260108.1020.S</p>
+                <div style="display: flex;border: 1px solid rgb(214, 220, 234);width: fit-content;margin: 10px 0px;">
+                <div style="font-size: 28px;text-align: center;line-height: 100px;color: #2f9bc0;margin: 0px 20px;">
+                    <i class="fa fa-database"></i></div>
+                        <div>
+                        <p class="tns_entry">jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00023-rpg4u-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnjgxq_f_fb)))
+                        <button onclick="copyToClipboard('jdbc:oracle:thin:@(DESCRIPTION = (SOURCE_ROUTE = YES)(ADDRESS = (PROTOCOL = TCP)(HOST = faeops-oci-cman.oraclecorp.com)(PORT = 1999))(ADDRESS = (PROTOCOL = TCP)(HOST = phx00023-rpg4u-scan.dbfepint.adpdb01phxpint.oraclevcn.com)(PORT = 1521))(CONNECT_DATA = (SERVICE_NAME=uspnjgxq_f_fb)))')" style="margin-left: 20px;color: #258fcf;font-size: 14px;background-color: transparent;background-repeat: no-repeat;border: none;cursor: pointer;overflow: hidden;outline: none;"><i style="margin: 0px 7px;" class="far fa-copy"></i>Copy</button></p> 
+                        <p style="margin: 10px 15px;">fusion_read_only/Fareadonly123</p>
+                        </div>
+                    </div>
+                <p>Log Viewer: <a target='_blank' href="https://faeops.oraclecorp.com/FALogs/cptcfikqy/">https://faeops.oraclecorp.com/FALogs/cptcfikqy/</a></p>
+                <p>Env Viewer: <a target='_blank' href="https://172.18.47.180:8081/env_viewer.jsp">https://172.18.47.180:8081/env_viewer.jsp</a></p>
+                <p>EM Console: <a target='_blank' href="https://172.18.47.180:11403/em">https://172.18.47.180:11403/em</a></p>
+                <p>WLS Console: <a target='_blank' href="https://172.18.47.180:11403/console">https://172.18.47.180:11403/console</a> (weblogic_read_only/Wlsreadonly123)</p>
+                <div>
+                    <h4>Patching Schedules:</h4>
+                    <p>FIN CWB patching on 6 PM IST Wednesday via ARU Scheduler<br>Spectra patching followed by CWB patching.</p>
+                </div>
+                </div>
+                </td>
+                </tr>
+             </tbody>
+                        </table>
+                    </div>
+                    <div id="gantt" class="chart-container">
+                        <pre class="mermaid">
+                        </pre>
+                    </div>
+                    <div id="snackbar">Copied to Clipboard.</div>
+                </div>
+            </div>
+            <footer>
+                <div id="statistics_footer" style="display: none">
+                    <div id="pageviews_stats" style="display: flex;justify-content: center;" >
+                        <p id="tool_pageviews" style="font-weight: 300; font-size: 14px; margin: 0;">Last 24 hrs - 📈 # Unique Views, # Page Views | </p>
+                        <a href="http://mumbai690746.bom2.fusionappsdbom1.oraclevcn.com:3000/public-dashboards/643cda90eafb4f4cb82b4bdf0bf842e7" style="margin-left: 5px;" target="_blank">Sandbox Status</a>
+                    </div>
+                </div>
+                <p style="margin: 5px">Built for Productivity 🚀 | Contact Sreekant (@sresheno), or Priyav (@pkaneria)</a> for queries.</p>
+            </footer>
+            <script>
+                function showSnackbar() {
+                    var x = document.getElementById("snackbar");
+                    x.className = "show";
+                    setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+                }
+
+                function refreshPage() {
+                    const button = document.getElementById('refreshButton');
+                    button.disabled = true; // Disable the button to prevent multiple clicks
+                    button.innerHTML = '<i class="fas fa-redo-alt fa-spin"></i> Refreshing...';
+
+                    // Redirect to the refresh URL
+                    window.location.href += "/refresh";
+                }
+
+                function sortTable() {
+                    const table = document.querySelector("tbody");
+                    const rows = Array.from(table.querySelectorAll("tr.parent")); // Select only main rows
+                    const sortedRows = rows.sort((a, b) => {
+                        const statusA = !isNaN(a.cells[4].textContent) ? parseInt(a.cells[4].textContent) : 1e10; // FA REST Status
+                        const statusB = !isNaN(b.cells[4].textContent) ? parseInt(b.cells[4].textContent) : 1e10;
+
+                        // Compare FA REST Status first
+                        if (statusA !== statusB) {
+                            return statusA - statusB;
+                        }
+
+                        // If FA REST Status is the same, compare Remaining Time
+                        const remainingTimeA = a.cells[7].hasAttribute("time_seconds_remaining") ? a.cells[7].getAttribute("time_seconds_remaining") : 1e10;
+                        const remainingTimeB = b.cells[7].hasAttribute("time_seconds_remaining") ? b.cells[7].getAttribute("time_seconds_remaining") : 1e10;
+
+                        return remainingTimeA - remainingTimeB;
+                    });
+
+                    const newTableContent = [];
+
+                    sortedRows.forEach(row => {
+                        newTableContent.push(row); // Add main row
+                        const detailRow = row.nextElementSibling; // Get the detail row
+                        if (detailRow && detailRow.classList.contains("content")) {
+                            newTableContent.push(detailRow); // Add detail row
+                        }
+                    });
+
+                    // Clear existing table body
+                    table.innerHTML = '';
+
+                    // Append sorted content to the table body
+                    newTableContent.forEach(row => {
+                        table.appendChild(row);
+                    });
+                }
+
+                // Function to update the last updated time
+                function updateLastUpdatedTime() {
+                    const lastUpdatedElement = document.getElementById('last_updated_time');
+
+                    // Get the last updated time from the attribute
+                    const lastUpdatedText = lastUpdatedElement.getAttribute('last_updated_time'); // + " Z"; change to UTC
+                    const lastUpdatedDate = new Date(lastUpdatedText);
+
+                    // Get the current date and time
+                    const now = new Date();
+
+                    // Calculate the difference in milliseconds
+                    const diffInMilliseconds = now - lastUpdatedDate;
+
+                    // Convert milliseconds to hours and minutes
+                    const diffInMinutes = Math.floor(diffInMilliseconds / (1000 * 60));
+                    const hours = Math.floor(diffInMinutes / 60);
+                    let minutes = diffInMinutes % 60;
+
+                    if(minutes < 0) minutes = 0;
+
+                    // Update the <p> element with the new content
+                    if (hours > 0) {
+                        lastUpdatedElement.innerHTML = `${hours} hour(s) and ${minutes} minute(s) ago`;
+                    } else {
+                        lastUpdatedElement.innerHTML = `${minutes} minute(s) ago`;
+                    }
+                }
+
+                const nextPatchingTimeInSeconds = (countdownValue) => {
+                    var patchingHours = countdownValue.split("-")[1].split(",");
+                    patchingHours.sort(function (a, b) {return a - b});
+                    var nextPatchingMin = countdownValue.split("-")[0];
+                    var newDate = new Date();
+                    var UTCHours = newDate.getUTCHours();
+                    var UTCMinutes = newDate.getUTCMinutes();
+                    var UTCSeconds = newDate.getUTCSeconds();
+
+                    var nextPatchingHour = patchingHours[0];
+                    for (var i = 0; i < patchingHours.length; i++) {
+                        if (((patchingHours[i]) * 60 * 60 + parseInt(nextPatchingMin) * 60) >= ((UTCHours) * 60 * 60 + (UTCMinutes) * 60 + UTCSeconds)) {
+                            nextPatchingHour = patchingHours[i];
+                            break;
+                        } else {
+                            nextPatchingHour = patchingHours[(i + 1) % (patchingHours.length)];
+                        }
+                    }
+                    var remainmillsec = UTCHours * 1000 * 60 * 60 + UTCMinutes * 1000 * 60 + UTCSeconds * 1000 + newDate.getUTCMilliseconds();
+                    var oldmillsec = (24 + nextPatchingHour) * 1000 * 60 * 60 + nextPatchingMin * 1000 * 60;
+                    var rmhour = parseInt((oldmillsec - remainmillsec) / (60 * 60 * 1000) % 24);
+                    var rmmin = parseInt((oldmillsec - remainmillsec) / (60 * 1000) % 60);
+                    var rmsec = parseInt((oldmillsec - remainmillsec) / 1000 % 60);
+                    var totalSeconds = (rmhour * 60 * 60) + (rmmin * 60) + rmsec;
+                    return totalSeconds;
+                }
+
+                function setAllTimers() { 
+                    let allIntervalIds = [];
+
+                    document.querySelectorAll('td[cron_value]').forEach(td => {
+                        const countdownValue = td.getAttribute('cron_value');
+                        if(countdownValue.length < 1) return;
+
+                        var totalSeconds = nextPatchingTimeInSeconds(countdownValue);
+
+                        // Function to update the countdown
+                        const updateCountdown = () => {
+                            // Calculate hours, minutes, and seconds for display
+                            let hours = Math.floor(Math.abs(totalSeconds) / 3600);
+                            let minutes = Math.floor((Math.abs(totalSeconds) % 3600) / 60);
+                            let seconds = Math.abs(totalSeconds) % 60;
+
+                            // Update the <td> content with negative sign if totalSeconds is less than zero
+                            td.innerHTML = (totalSeconds < 0 ? '-' : '') + `${hours}h ${minutes}m ${seconds}s`;
+                            td.setAttribute("time_seconds_remaining", `${totalSeconds}`);
+
+                            // Decrement total seconds
+                            totalSeconds--;
+                            if(totalSeconds == 0){
+                                totalSeconds = nextPatchingTimeInSeconds(countdownValue);
+                                sortTable();
+                                document.getElementById('refreshButton').click();
+                            }
+                        };
+
+                        // Initial call to display the countdown immediately
+                        // and Update countdown every second
+                        updateCountdown();
+                        const intervalId = setInterval(updateCountdown, 1000);
+                        allIntervalIds.push(intervalId);
+                    });
+
+                    // Initial call to set the content immediately
+                    // and Update its text every minute
+                    updateLastUpdatedTime();
+                    setInterval(updateLastUpdatedTime, 60000);
+
+                    //Sort table by FA REST Status and then by remaining time
+                    sortTable();
+
+                    return allIntervalIds;
+                }
+                
+                let allIntervalIds = setAllTimers();
+                
+                window.onfocus = () => {
+                    allIntervalIds.map(interval => clearInterval(interval));
+                    allIntervalIds = setAllTimers();
+                };
+
+
+                function toggleExpandableRow(td) {
+                    const row = td.parentNode;
+                    const contentRow = row.nextElementSibling;
+
+                    if (contentRow.style.display === "table-row") {
+                        contentRow.style.display = "none"; // Collapse
+                        td.childNodes[0].style.transform = "rotate(0deg)"
+                    } else {
+                        contentRow.style.display = "table-row"; // Expand
+                        td.childNodes[0].style.transform = "rotate(90deg)"
+                    }
+                }
+
+                async function copyToClipboard(textToCopy) {
+                    // Navigator clipboard api needs a secure context (https)
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(textToCopy);
+                    } else {
+                        // Use the 'out of viewport hidden text area' trick
+                        const textArea = document.createElement("textarea");
+                        textArea.value = textToCopy;
+                            
+                        // Move textarea out of the viewport so it's not visible
+                        textArea.style.position = "absolute";
+                        textArea.style.left = "-999999px";
+                            
+                        document.body.prepend(textArea);
+                        textArea.select();
+
+                        try {
+                            document.execCommand('copy');
+                            showSnackbar()
+                        } catch (error) {
+                            console.error(error);
+                        } finally {
+                            textArea.remove();
+                        }
+                    }
+                }
+
+                const ConfigEnum = {
+                    "filter_sandbox_checkbox_uservalue": "filter_sandbox_checkbox_uservalue",
+                    "enable_tunneling_via_vm": "enable_tunneling_via_vm"
+                }
+
+                function filterSandboxEnvsInTable() {
+                    const checkbox = document.getElementById('sandboxFilterCheckbox');
+                    checkboxValue = checkbox.checked;
+
+                    //Storing user checkbox value in the browser storage
+                    localStorage.setItem(ConfigEnum.filter_sandbox_checkbox_uservalue, checkboxValue);
+                    
+                    const rows = document.querySelectorAll('tr.parent');
+                    const filterSandboxes = ["FPH Sandbox 1", "FPH Sandbox 2", "FPH Sandbox 3", "FPH Sandbox 4", "FPH Sandbox 5"]
+                    rows.forEach(row => {
+                        const podName = row.cells[1].textContent;
+                        if (checkboxValue) {
+                            if (filterSandboxes.reduce((bool, sandbox) => bool || podName.includes(sandbox), false)) {
+                                row.style.display = '';
+                                row.nextElementSibling.style.display = 'none'; // Hide details row
+                            } else {
+                                row.style.display = 'none';
+                                row.nextElementSibling.style.display = 'none'; // Hide details row
+                            }
+                        } else {
+                            row.style.display = '';
+                        }
+                    });
+                }
+
+                document.getElementById('sandboxFilterCheckbox').addEventListener('change', filterSandboxEnvsInTable);
+
+                const toggleTunnelingViaVMCheckbox = () => {
+                    const checkbox = document.getElementById('tunnelingViaVMCheckbox');
+                    checkboxValue = checkbox.checked;
+
+                    //Storing user checkbox value in the browser storage
+                    localStorage.setItem(ConfigEnum.enable_tunneling_via_vm, checkboxValue);
+
+                    const rows = document.querySelectorAll('tr.parent');
+                    let tunnelLink = "http://" + window.location.host + "/tunnel/";
+
+                    rows.forEach(row => {
+                        if (checkboxValue) {
+                            let newPathingToolLink = tunnelLink +  row.cells[3].querySelector('a').href;
+                            row.cells[3].querySelector('a').href = newPathingToolLink;
+                        } else {
+                            row.cells[3].querySelector('a').href = row.cells[3].querySelector('a').href.replace(tunnelLink, '');
+                        }
+                    });
+                };
+                document.getElementById('tunnelingViaVMCheckbox').addEventListener('change', toggleTunnelingViaVMCheckbox);
+                
+                const log_metrics = () => {
+                    let data = {
+                        skip_tunneling_flag: null,
+                        visitor_timezone: null
+                    };
+                    
+                    try {
+                        let tunnelingViaVMCheckboxUserValue = localStorage.getItem(ConfigEnum.enable_tunneling_via_vm);
+                        data["skip_tunneling_flag"] = JSON.parse(tunnelingViaVMCheckboxUserValue);
+                        data["visitor_timezone"] = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    }
+                    catch(err){
+                        console.error(err);
+                    }
+
+                    fetch('/usage_metrics', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    })
+                    .catch(error => {});
+
+                    fetch('/usage_metrics', {
+                        method: 'GET'
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        unique_page_views = data["unique_page_views"]
+                        total_page_views = data["total_page_views"]
+                        document.querySelector('#tool_pageviews').innerText = `Last 24 hrs - 📈 ${unique_page_views} Unique Views, ${total_page_views} Page Views |`
+                        
+                        document.querySelector('#statistics_footer').style.display = '';
+                    })
+                    .catch(error => {});
+                }
+
+                // Initial filter on page load
+                (() => {
+                    localStorage.setItem("app_version", "2.0.0");
+
+                    //Defaulting sandbox filtering checkbox user value from the browser storage
+                    let sandboxFilterCheckboxUserValue = localStorage.getItem(ConfigEnum.filter_sandbox_checkbox_uservalue);
+                    const sandboxFilterCheckbox = document.getElementById('sandboxFilterCheckbox');
+                    if(JSON.parse(sandboxFilterCheckboxUserValue))
+                        sandboxFilterCheckbox.click();
+
+                    //Defaulting tunneling via vm checkbox user value from the browser storage
+                    let tunnelingViaVMCheckboxUserValue = localStorage.getItem(ConfigEnum.enable_tunneling_via_vm);
+                    const tunnelingViaVMCheckbox = document.getElementById('tunnelingViaVMCheckbox');
+                    if(JSON.parse(tunnelingViaVMCheckboxUserValue))
+                        tunnelingViaVMCheckbox.click();
+                    
+                    log_metrics();
+                })();
+            </script>
+            <script type="module">
+                import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+                const config = {
+                    gantt: {
+                        displayMode: "compact",
+                        barGap: 20,
+                        barHeight: 20,
+                        titleTopMargin: 30,
+                        topAxis: true,
+                        leftPadding: 175,
+                        topPadding: 75
+                    },
+                    startOnLoad: true
+                }
+                mermaid.initialize(config);
+                
+                function updateGanttChart() {
+                    const now = new Date();
+                    const currentHour = now.toLocaleString('en-US', { hour: '2-digit', hour12: false});
+                    const currentMinute = now.toLocaleString('en-US', { minute: '2-digit'});
+                    const startHour = parseInt(currentHour) - 1.5;
+                    
+                    const sandboxes = [];
+                    const rows = document.querySelectorAll('tr.parent');
+                    const filterSandboxes = ["FPH Sandbox 1", "FPH Sandbox 2", "FPH Sandbox 3", "FPH Sandbox 4", "FPH Sandbox 5"]
+                    
+                    rows.forEach(row => {
+                        const podName = row.cells[1].textContent;
+                        const podId = row.cells[2].textContent.toUpperCase();
+                        const podCronTime = row.cells[7].getAttribute('cron_value');
+                        
+                        let patchingTimes = [];
+                        let sandboxIndex = filterSandboxes.findIndex(sandbox => podName.includes(sandbox));
+                        if (sandboxIndex != -1) {
+                            try {
+                                const [minutes, hours] = podCronTime.split('-');
+                                hours.split(',').forEach(hour => {
+                                    let hourValue = parseInt(hour);
+                                    let minuteValue = parseInt(minutes);
+
+                                    // Create a UTC date object for the cron time
+                                    let utcDate = new Date();
+                                    utcDate.setUTCHours(hourValue, minuteValue, 0, 0);
+
+                                    // Convert UTC time to browser's local time
+                                    const localDateString = utcDate.toLocaleString('en-US', {
+                                        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                                        hour12: false,
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        second: '2-digit'
+                                    });
+
+                                    const [localHour, localMinute] = localDateString.split(':').map(Number);
+                                    
+                                    // Format IST time as HH:mm
+                                    const patchTimeInTZ = `${localHour.toString().padStart(2, '0')}:${localMinute.toString().padStart(2, '0')}`;
+                                    
+                                    patchingTimes.push(patchTimeInTZ);
+                                });
+                            } catch (e) {
+                                console.error(`Error processing patching schedule for ${podName}: ${e}`);
+                            }
+                            sandboxes.push({
+                                id: podId,
+                                name: filterSandboxes[sandboxIndex],
+                                times: patchingTimes
+                            })
+                        }
+                    });
+                    let ganttChart = ` gantt
+                                       title Patching Window Schedule
+                                       dateFormat HH:mm
+                                       axisFormat %H:%M
+                                       tickInterval 1hour
+                                       todayMarker stroke-width:4px,stroke:#f00,opacity:0.5
+                                    `;
+                    
+                    let nextMilestoneTime = null;
+                    sandboxes.forEach(sandbox => {
+                        sandbox.times.forEach(time => {
+                            const [hour, minute] = time.split(':').map(Number);
+                            const isAfterNow = hour > parseInt(currentHour) || (hour === parseInt(currentHour) && minute > parseInt(currentMinute));
+                            if (isAfterNow && (!nextMilestoneTime || time < nextMilestoneTime)) {
+                                nextMilestoneTime = time;
+                            }
+                        });
+                    });
+                    
+                    sandboxes.forEach(sandbox => {
+                        ganttChart += `
+section ${sandbox.id} - ${sandbox.name}`;
+                        sandbox.times.forEach(time => {
+                            const [hour, minute] = time.split(':').map(Number);
+                            const isAfterNow = hour > parseInt(currentHour) || (hour === parseInt(currentHour) && minute > parseInt(currentMinute));
+                            const isWithinRange = hour >= Math.floor(startHour); // Ensure startHour is an integer
+                            const isCritical = nextMilestoneTime === time;
+                            if (isWithinRange) {
+                                ganttChart += `
+${sandbox.name} : ${isCritical ? 'crit, ' : ''}milestone, ${time}, 0h`;
+                            }
+                        });
+                    });
+                    
+                    document.querySelector('#gantt pre').textContent = ganttChart;
+                    document.querySelector('#gantt pre')?.removeAttribute('data-processed');
+                    mermaid.contentLoaded();
+                }
+
+                updateGanttChart();
+                setInterval(updateGanttChart, 120000); // Update every 2 minutes
+                
+                document.querySelector('#gantt').style.visibility = 'visible';
+            </script>
+        </body>
+    </html>
+    

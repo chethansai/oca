@@ -1,0 +1,16 @@
+======================================================================
+  SELF-HEALING SCRAPER RUNTIME
+  Task      : etsy store setup
+  Run Dir   : logs\scraper_runtime\etsy_store_setup__20260322_173407
+======================================================================
+
+## Task
+etsy store setup
+
+## Runtime Checks
+
+## Chrome CDP Check
+Chrome CDP check failed: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+======================================================================
+  LOG CLOSED : 2026-03-22 17:34:11
+======================================================================

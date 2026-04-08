@@ -1,0 +1,15 @@
+2026/03/23-18:04:27.350 660 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\WebStorage\7\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2026/03/23-18:04:27.352 660 Recovering log #4
+2026/03/23-18:04:27.353 660 Reusing old log C:\OCA PROXY\chrome-debug-profile\Default\WebStorage\7\IndexedDB\indexeddb.leveldb/000004.log 
+2026/03/24-14:56:09.621 7cc0 Level-0 table #8: started
+2026/03/24-14:56:09.641 7cc0 Level-0 table #8: 50197 bytes OK
+2026/03/24-14:56:09.647 7cc0 Delete type=0 #4
+2026/03/24-14:56:09.649 7cc0 Manual compaction at level-0 from (begin) .. (end); will stop at (end)
+2026/03/24-14:56:09.649 7cc0 Manual compaction at level-1 from (begin) .. (end); will stop at '\x00\x02\x01\x1f\x04\x03\x01\x06\x00Q\x00U\x00E\x00U\x00E\x00D\x03\x00\x00\x00\x00\x00\x00L@\x03\x00\xf0e\x8e]\xd1yB\x00\x03\x00\x00\x00\x00\x00\x00\x14@' @ 401 : 1
+2026/03/24-14:56:09.650 7cc0 Compacting 1@1 + 1@2 files
+2026/03/24-14:56:09.660 7cc0 Generated table #9@1: 47 keys, 3860 bytes
+2026/03/24-14:56:09.661 7cc0 Compacted 1@1 + 1@2 files => 3860 bytes
+2026/03/24-14:56:09.665 7cc0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/03/24-14:56:09.666 7cc0 Delete type=2 #5
+2026/03/24-14:56:09.666 7cc0 Delete type=2 #8
+2026/03/24-14:56:09.669 7cc0 Manual compaction at level-1 from '\x00\x02\x01\x1f\x04\x03\x01\x06\x00Q\x00U\x00E\x00U\x00E\x00D\x03\x00\x00\x00\x00\x00\x00L@\x03\x00\xf0e\x8e]\xd1yB\x00\x03\x00\x00\x00\x00\x00\x00\x14@' @ 401 : 1 .. (end); will stop at (end)

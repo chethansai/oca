@@ -1,0 +1,76 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-23 12:16:53
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260323_121653.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [12:16:53.287] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [12:16:53.287] Max Depth : 4
+  [INFO]  [12:16:53.288] Max Agents: 20
+  [INFO]  [12:16:53.288] Model     : oca/gpt-5.4
+  [INFO]  [12:16:53.288] Started   : 12:16:53.288
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [12:16:53.290] Model     : oca/gpt-5.4
+  [INFO]  [12:16:53.291] Stream    : True (always)
+  [INFO]  [12:16:53.291] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 12:16:53.292
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [12:16:56.624] Time taken: 3.33s
+  [INFO]  [12:16:56.624] Chunks    : 32
+  [INFO]  [12:16:56.624] Chars out : 100
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 12:16:56.625
+······································································
+    1 | The current President of India is **Droupadi Murmu**. She has been in office since **25 July 2022**.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The current President of India is **Droupadi Murmu**. She has been in office since **25 July 2022**.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [12:16:56.629] Model     : oca/gpt-5.4
+  [INFO]  [12:16:56.629] Stream    : True (always)
+  [INFO]  [12:16:56.629] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 12:16:56.629
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [12:16:57.874] Time taken: 1.24s
+  [INFO]  [12:16:57.875] Chunks    : 31
+  [INFO]  [12:16:57.875] Chars out : 130
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 12:16:57.876
+······································································
+    1 | {"thinking":"Returning only valid JSON with the required keys.","output":"The JSON contract is respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'Returning only valid JSON with the required keys.', 'output': 'The JSON contract is respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/5a29a9c6-3409-46f5-8f5d-5191f21c00cd

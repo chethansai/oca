@@ -1,0 +1,439 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 18:34:38
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_183438.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [18:34:38.528] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:34:38.528] Max Depth : 4
+  [INFO]  [18:34:38.528] Max Agents: 20
+  [INFO]  [18:34:38.528] Model     : oca/gpt-5.4
+  [INFO]  [18:34:38.528] Started   : 18:34:38.528
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:34:38.529] Model     : oca/gpt-5.4
+  [INFO]  [18:34:38.529] Stream    : True (always)
+  [INFO]  [18:34:38.529] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:34:38.530
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [18:34:40.465] Time taken: 1.94s
+  [INFO]  [18:34:40.465] Chunks    : 15
+  [INFO]  [18:34:40.465] Chars out : 41
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:34:40.465
+······································································
+    1 | The President of India is Droupadi Murmu.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The President of India is Droupadi Murmu.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:34:40.466] Model     : oca/gpt-5.4
+  [INFO]  [18:34:40.466] Stream    : True (always)
+  [INFO]  [18:34:40.466] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:34:40.466
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [18:34:41.946] Time taken: 1.48s
+  [INFO]  [18:34:41.947] Chunks    : 48
+  [INFO]  [18:34:41.947] Chars out : 206
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:34:41.948
+······································································
+    1 | {"thinking":"Returning exactly the requested JSON object with keys thinking, output, spawn, done; spawn is an empty list and done is true.","output":"The JSON contract is respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'Returning exactly the requested JSON object with keys thinking, output, spawn, done; spawn is an empty list and done is true.', 'output': 'The JSON contract is respected.', 'spawn': [], 
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/e894c665-2ec1-4c7e-94b1-4eb37317142c
+SMOKETEST 5: FAIL - Google/browser preflight
+SMOKETEST 5 DETAIL: Traceback (most recent call last):
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_183441\scripts\preflight.py", line 142, in <module>
+    main()
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_183441\scripts\preflight.py", line 109, in main
+    evidence.append(capture_pa
+SMOKETEST 6: FAIL - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: browser preflight did not complete
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [18:35:19.478] Smoketest model response: The President of India is Droupadi Murmu.
+  [INFO]  [18:35:19.479] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:35:19.480] Role  : Planner
+  [INFO]  [18:35:19.480] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:35:19.481] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:35:19.481] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:35:19.482] Model     : oca/gpt-5.4
+  [INFO]  [18:35:19.482] Stream    : True (always)
+  [INFO]  [18:35:19.482] Chars in  : 2133
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 18:35:19.483
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |     "browser_actions": [
+   12 |         {"action": "fiverr_search", "query": "affiliate website", "max_results": 5},
+   13 |         ...
+   14 |     ],
+   15 |   "spawn": [
+   16 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   17 |     ...
+   18 |   ],
+   19 |   "done": true or false
+   20 | }
+   21 | 
+   22 | Rules:
+   23 | - Use browser_actions when you need real Fiverr scraping from the already-open remote browser.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | No prior context.
+   32 | 
+   33 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+   34 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································
+  [INFO]  [18:35:31.620] Time taken: 12.13s
+  [INFO]  [18:35:31.621] Chunks    : 711
+  [INFO]  [18:35:31.622] Chars out : 3232
+······································································
+<< RESPONSE [CALL #3 — Planner @ depth 0]  @ 18:35:31.623
+······································································
+    1 | {
+    2 |   "thinking": "I need plan this using smoke-test evidence first, but no actual smoke-test captures or Fiverr/Google evidence are present in the provided context. So I should not invent findings. The user specifically wants Fiverr scraping as evidence and a recommendation for a low-vigilance, dollar-earning project within ₹50,000. To satisfy that, the next step is to gather live Fiverr evidence and compare suitable business models for fast ROI and low maintenance. I should decompose into narrow sub-tasks: Fiverr scraping for candidates/services, validation of low-vigilance business models, and ROI/budget conversion. Since the instruction says to use browser_actions when real Fiverr scraping is needed, I should request targeted Fiverr searches. Because the evidence has not yet been collected, the task is not fully satisfied, so done should be false.",
+    3 |   "output": "Plan to fulfill the request using evidence-first workflow:\n1. Collect Fiverr evidence for business models that can be launched within ₹50,000 budget and earn in USD.\n2. Prioritize models that are relatively low-vigilance after setup and can start monetizing quickly.\n3. Compare likely options such as automated niche content sites, lead-generation websites, print-on-demand/Etsy store setup, faceless YouTube automation setup, affiliate blog setup, and local-rank-and-rent websites.\n4. After scraping, shortlist specific Fiverr sellers who can build and set up these projects within budget.\n5. Estimate setup cost in INR and expected speed-to-first-dollar / ROI.\n\nAt this moment, no actual smoke-test/Fiverr evidence is available in the context, so I cannot yet name a verified seller or claim a best option without scraping. The most likely high-fit categories to validate first are:\n- rank and rent local lead generation website\n- affiliate niche website with monetized content\n- Etsy/print-on-demand store setup\n- faceless YouTube automation channel setup\n\nThese need live Fiverr evidence before final recommendation.",
+    4 |   "browser_actions": [
+    5 |     {
+    6 |       "action": "fiverr_search",
+    7 |       "query": "rank and rent local lead generation website setup",
+    8 |       "max_results": 5
+    9 |     },
+   10 |     {
+   11 |       "action": "fiverr_search",
+   12 |       "query": "affiliate niche website adsense amazon affiliate setup",
+   13 |       "max_results": 5
+   14 |     },
+   15 |     {
+   16 |       "action": "fiverr_search",
+   17 |       "query": "etsy print on demand store setup complete",
+   18 |       "max_results": 5
+   19 |     },
+   20 |     {
+   21 |       "action": "fiverr_search",
+   22 |       "query": "faceless youtube automation channel setup monetization",
+   23 |       "max_results": 5
+   24 |     }
+   25 |   ],
+   26 |   "spawn": [
+   27 |     {
+   28 |       "role": "Fiverr Evidence Analyst",
+   29 |       "goal": "Scrape and summarize Fiverr sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup, including price, deliverables, ratings, and whether total cost fits within ₹50,000.",
+   30 |       "tools": [
+   31 |         "browser"
+   32 |       ]
+   33 |     },
+   34 |     {
+   35 |       "role": "ROI Comparison Analyst",
+   36 |       "goal": "Compare the scraped project types for low-vigilance operations, speed to first revenue, realistic dollar earnings potential, and suitability for an India-based buyer with ₹50,000 budget.",
+   37 |       "tools": [
+   38 |         "analysis"
+   39 |       ]
+   40 |     }
+   41 |   ],
+   42 |   "done": false
+   43 | }
+······································································
+  [INFO]  [18:35:31.668] Parsing JSON response from Planner...
+  [INFO]  [18:35:31.670] Raw response length: 3232 chars
+  [OK]    [18:35:31.671] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I need plan this using smoke-test evidence first, but no actual smoke-test captures or Fiverr/Google evidence are present in the provided context. So I should not invent findings. The user specifically wants Fiverr scraping as evidence and a recommendation for a low-vigilance, dollar-earning project
+     output   : Plan to fulfill the request using evidence-first workflow:
+1. Collect Fiverr evidence for business models that can be launched within ₹50,000 budget and earn in USD.
+2. Prioritize models that are relatively low-vigilance after setup and can start monetizing quickly.
+3. Compare likely options such as
+     done     : False
+     browser_actions: 4 action(s)
+     spawn    : 2 agent(s)
+
+  [SPAWN] [18:35:31.679] SPAWNING 2 NEW AGENT(S):
+       -> Role : Fiverr Evidence Analyst
+          Goal : Scrape and summarize Fiverr sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup, including price, deliverables, ratings, and whether total cost fits within ₹50,000.
+          Tools: ['browser']
+       -> Role : ROI Comparison Analyst
+          Goal : Compare the scraped project types for low-vigilance operations, speed to first revenue, realistic dollar earnings potential, and suitability for an India-based buyer with ₹50,000 budget.
+          Tools: ['analysis']
+  [INFO]  [18:35:31.683] Executing browser action: fiverr_search | query=rank and rent local lead generation website setup | max_results=5
+  [WARN]  [18:35:31.693] Browser action failed for query 'rank and rent local lead generation website setup': Invalid format specifier ' href, "title": title' for object of type 'str'
+  [INFO]  [18:35:31.693] Executing browser action: fiverr_search | query=affiliate niche website adsense amazon affiliate setup | max_results=5
+  [WARN]  [18:35:31.703] Browser action failed for query 'affiliate niche website adsense amazon affiliate setup': Invalid format specifier ' href, "title": title' for object of type 'str'
+  [INFO]  [18:35:31.704] Executing browser action: fiverr_search | query=etsy print on demand store setup complete | max_results=5
+  [WARN]  [18:35:31.712] Browser action failed for query 'etsy print on demand store setup complete': Invalid format specifier ' href, "title": title' for object of type 'str'
+  [INFO]  [18:35:31.713] Executing browser action: fiverr_search | query=faceless youtube automation channel setup monetization | max_results=5
+  [WARN]  [18:35:31.721] Browser action failed for query 'faceless youtube automation channel setup monetization': Invalid format specifier ' href, "title": title' for object of type 'str'
+  [OK]    [18:35:31.722] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [18:35:31.722] Agent [Planner] requested 2 child agent(s). Processing...
+  [INFO]  [18:35:31.723] Processing spawn 1/2: [Fiverr Evidence Analyst]
+  [INFO]  [18:35:31.723] Instantiating agent #2: [Fiverr Evidence Analyst] at depth 1
+  [INFO]  [18:35:31.724] Context built from last 1 agent output(s), 1141 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Fiverr Evidence Analyst  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:35:31.726] Role  : Fiverr Evidence Analyst
+  [INFO]  [18:35:31.726] Goal  : Scrape and summarize Fiverr sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup, including price, deliverables, ratings, and whether total cost fits within ₹50,000.
+  [INFO]  [18:35:31.727] Tools : ['browser']
+  [INFO]  [18:35:31.727] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Fiverr Evidence Analyst @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:35:31.729] Model     : oca/gpt-5.4
+  [INFO]  [18:35:31.730] Stream    : True (always)
+  [INFO]  [18:35:31.730] Chars in  : 2536
+······································································
+>> PROMPT [CALL #4 — Fiverr Evidence Analyst @ depth 1]  @ 18:35:31.731
+······································································
+    1 | You are a Fiverr Evidence Analyst.
+    2 | Your goal: Scrape and summarize Fiverr sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup, including price, deliverables, ratings, and whether total cost fits within ₹50,000.
+    3 | Available tools (conceptual): browser
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "browser_actions": [
+   10 |         {"action": "fiverr_search", "query": "affiliate website", "max_results": 5},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use browser_actions when you need real Fiverr scraping from the already-open remote browser.
+   22 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   23 | - "done" is true only when your specific goal is fully satisfied.
+   24 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   25 | - Do NOT spawn agents for work you can do yourself.
+   26 | - Respond ONLY with the JSON. No extra text before or after.
+   27 | 
+   28 | Context so far:
+   29 | [Planner @ depth 0]: Plan to fulfill the request using evidence-first workflow:
+   30 | 1. Collect Fiverr evidence for business models that can be launched within ₹50,000 budget and earn in USD.
+   31 | 2. Prioritize models that are relatively low-vigilance after setup and can start monetizing quickly.
+   32 | 3. Compare likely options such as automated niche content sites, lead-generation websites, print-on-demand/Etsy store setup, faceless YouTube automation setup, affiliate blog setup, and local-rank-and-rent websites.
+   33 | 4. After scraping, shortlist specific Fiverr sellers who can build and set up these projects within budget.
+   34 | 5. Estimate setup cost in INR and expected speed-to-first-dollar / ROI.
+   35 | 
+   36 | At this moment, no actual smoke-test/Fiverr evidence is available in the context, so I cannot yet name a verified seller or claim a best option without scraping. The most likely high-fit categories to validate first are:
+   37 | - rank and rent local lead generation website
+   38 | - affiliate niche website with monetized content
+   39 | - Etsy/print-on-demand store setup
+   40 | - faceless YouTube automation channel setup
+   41 | 
+   42 | These need live Fiverr evidence before final recommendation.
+   43 | 
+   44 | Now execute your goal: Scrape and summarize Fiverr sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup, including price, deliverables, ratings, and whether total cost fits within ₹50,000.
+······································································
+  [INFO]  [18:35:38.892] Time taken: 7.15s
+  [INFO]  [18:35:38.893] Chunks    : 523
+  [INFO]  [18:35:38.894] Chars out : 2328
+······································································
+<< RESPONSE [CALL #4 — Fiverr Evidence Analyst @ depth 1]  @ 18:35:38.894
+······································································
+    1 | {"thinking":"I need use browser_actions to request Fiverr searches since no live results are in context. I should issue targeted searches for each category with max 5 results. Since I cannot actually browse here, I will return the intended actions and mark done false because evidence not yet collected.","output":"Need live Fiverr search results to summarize sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup. Once browser returns results, I will extract seller names, prices, deliverables, ratings, and assess whether combined/individual setup fits within ₹50,000 budget.","browser_actions":[{"action":"fiverr_search","query":"rank and rent website local lead generation","max_results":5},{"action":"fiverr_search","query":"affiliate website adsense amazon affiliate blog setup","max_results":5},{"action":"fiverr_search","query":"etsy print on demand store setup","max_results":5},{"action":"fiverr_search","query":"faceless youtube channel setup automation","max_results":5}],"spawn":[],"done":false}
+    2 | {
+    3 |   "thinking": "I need live Fiverr evidence to complete the requested summary. Since no actual seller listings, prices, ratings, or deliverables are present yet, I am issuing targeted Fiverr searches for each required business model. After the browser returns results, I can compare sellers, convert budget fit against ₹50,000, and summarize which options fit.",
+    4 |   "output": "Pending live Fiverr scrape. I have requested Fiverr searches for: rank-and-rent/local lead generation, affiliate website setup, Etsy/POD store setup, and faceless YouTube setup. Once results are available, I will summarize seller name, package price, deliverables, rating/review count, and whether the setup cost fits within ₹50,000.",
+    5 |   "browser_actions": [
+    6 |     {
+    7 |       "action": "fiverr_search",
+    8 |       "query": "rank and rent website local lead generation",
+    9 |       "max_results": 5
+   10 |     },
+   11 |     {
+   12 |       "action": "fiverr_search",
+   13 |       "query": "affiliate website adsense amazon affiliate blog setup",
+   14 |       "max_results": 5
+   15 |     },
+   16 |     {
+   17 |       "action": "fiverr_search",
+   18 |       "query": "etsy print on demand store setup",
+   19 |       "max_results": 5
+   20 |     },
+   21 |     {
+   22 |       "action": "fiverr_search",
+   23 |       "query": "faceless youtube channel setup automation",
+   24 |       "max_results": 5
+   25 |     }
+   26 |   ],
+   27 |   "spawn": [],
+   28 |   "done": false
+   29 | }
+······································································
+  [INFO]  [18:35:38.906] Parsing JSON response from Fiverr Evidence Analyst...
+  [INFO]  [18:35:38.906] Raw response length: 2328 chars
+  [WARN]  [18:35:38.907] Regex JSON parse also failed: Extra data: line 2 column 1 (char 1035)
+  [WARN]  [18:35:38.907] Markdown-stripped parse also failed: Extra data: line 2 column 1 (char 1035)
+  [WARN]  [18:35:38.908] All JSON parse attempts failed. Using raw output as fallback.
+  [WARN]  [18:35:38.908] Raw was: {"thinking":"I need use browser_actions to request Fiverr searches since no live results are in context. I should issue targeted searches for each category with max 5 results. Since I cannot actually browse here, I will return the intended actions and mark done false because evidence not yet collected.","output":"Need live Fiverr search results to summarize sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup. Once browser returns results, I will extract seller names, 
+
+  [PARSED] RESULT for [Fiverr Evidence Analyst]:
+     thinking : JSON parse failed — raw response used
+     output   : {"thinking":"I need use browser_actions to request Fiverr searches since no live results are in context. I should issue targeted searches for each category with max 5 results. Since I cannot actually browse here, I will return the intended actions and mark done false because evidence not yet collect
+     done     : True
+     browser_actions: 0 action(s)
+     spawn    : 0 agent(s)
+  [OK]    [18:35:38.914] Agent #2 [Fiverr Evidence Analyst] completed. Output stored.
+  [INFO]  [18:35:38.914] Agent [Fiverr Evidence Analyst] did not spawn any children.
+  [INFO]  [18:35:38.915] Processing spawn 2/2: [ROI Comparison Analyst]
+  [INFO]  [18:35:38.916] Instantiating agent #3: [ROI Comparison Analyst] at depth 1
+  [INFO]  [18:35:38.917] Context built from last 2 agent output(s), 3508 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: ROI Comparison Analyst  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:35:38.919] Role  : ROI Comparison Analyst
+  [INFO]  [18:35:38.920] Goal  : Compare the scraped project types for low-vigilance operations, speed to first revenue, realistic dollar earnings potential, and suitability for an India-based buyer with ₹50,000 budget.
+  [INFO]  [18:35:38.921] Tools : ['analysis']
+  [INFO]  [18:35:38.921] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — ROI Comparison Analyst @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:35:38.923] Model     : oca/gpt-5.4
+  [INFO]  [18:35:38.924] Stream    : True (always)
+  [INFO]  [18:35:38.924] Chars in  : 4891
+······································································
+>> PROMPT [CALL #5 — ROI Comparison Analyst @ depth 1]  @ 18:35:38.926
+······································································
+    1 | You are a ROI Comparison Analyst.
+    2 | Your goal: Compare the scraped project types for low-vigilance operations, speed to first revenue, realistic dollar earnings potential, and suitability for an India-based buyer with ₹50,000 budget.
+    3 | Available tools (conceptual): analysis
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "browser_actions": [
+   10 |         {"action": "fiverr_search", "query": "affiliate website", "max_results": 5},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use browser_actions when you need real Fiverr scraping from the already-open remote browser.
+   22 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   23 | - "done" is true only when your specific goal is fully satisfied.
+   24 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   25 | - Do NOT spawn agents for work you can do yourself.
+   26 | - Respond ONLY with the JSON. No extra text before or after.
+   27 | 
+   28 | Context so far:
+   29 | [Planner @ depth 0]: Plan to fulfill the request using evidence-first workflow:
+   30 | 1. Collect Fiverr evidence for business models that can be launched within ₹50,000 budget and earn in USD.
+   31 | 2. Prioritize models that are relatively low-vigilance after setup and can start monetizing quickly.
+   32 | 3. Compare likely options such as automated niche content sites, lead-generation websites, print-on-demand/Etsy store setup, faceless YouTube automation setup, affiliate blog setup, and local-rank-and-rent websites.
+   33 | 4. After scraping, shortlist specific Fiverr sellers who can build and set up these projects within budget.
+   34 | 5. Estimate setup cost in INR and expected speed-to-first-dollar / ROI.
+   35 | 
+   36 | At this moment, no actual smoke-test/Fiverr evidence is available in the context, so I cannot yet name a verified seller or claim a best option without scraping. The most likely high-fit categories to validate first are:
+   37 | - rank and rent local lead generation website
+   38 | - affiliate niche website with monetized content
+   39 | - Etsy/print-on-demand store setup
+   40 | - faceless YouTube automation channel setup
+   41 | 
+   42 | These need live Fiverr evidence before final recommendation.
+   43 | 
+   44 | [Fiverr Evidence Analyst @ depth 1]: {"thinking":"I need use browser_actions to request Fiverr searches since no live results are in context. I should issue targeted searches for each category with max 5 results. Since I cannot actually browse here, I will return the intended actions and mark done false because evidence not yet collected.","output":"Need live Fiverr search results to summarize sellers for rank-and-rent, affiliate site, Etsy/POD, and faceless YouTube setup. Once browser returns results, I will extract seller names, prices, deliverables, ratings, and assess whether combined/individual setup fits within ₹50,000 budget.","browser_actions":[{"action":"fiverr_search","query":"rank and rent website local lead generation","max_results":5},{"action":"fiverr_search","query":"affiliate website adsense amazon affiliate blog setup","max_results":5},{"action":"fiverr_search","query":"etsy print on demand store setup","max_results":5},{"action":"fiverr_search","query":"faceless youtube channel setup automation","max_results":5}],"spawn":[],"done":false}
+   45 | {
+   46 |   "thinking": "I need live Fiverr evidence to complete the requested summary. Since no actual seller listings, prices, ratings, or deliverables are present yet, I am issuing targeted Fiverr searches for each required business model. After the browser returns results, I can compare sellers, convert budget fit against ₹50,000, and summarize which options fit.",
+   47 |   "output": "Pending live Fiverr scrape. I have requested Fiverr searches for: rank-and-rent/local lead generation, affiliate website setup, Etsy/POD store setup, and faceless YouTube setup. Once results are available, I will summarize seller name, package price, deliverables, rating/review count, and whether the setup cost fits within ₹50,000.",
+   48 |   "browser_actions": [
+   49 |     {
+   50 |       "action": "fiverr_search",
+   51 |       "query": "rank and rent website local lead generation",
+   52 |       "max_results": 5
+   53 |     },
+   54 |     {
+   55 |       "action": "fiverr_search",
+   56 |       "query": "affiliate website adsense amazon affiliate blog setup",
+   57 |       "max_results": 5
+   58 |     },
+   59 |     {
+   60 |       "action": "fiverr_search",
+   61 |       "query": "etsy print on demand store setup",
+   62 |       "max_results": 5
+   63 |     },
+   64 |     {
+   65 |       "action": "fiverr_search",
+   66 |       "query": "faceless youtube channel setup automation",
+   67 |       "max_results": 5
+   68 |     }
+   69 |   ],
+   70 |   "spawn": [],
+   71 |   "done": false
+   72 | }
+   73 | 
+   74 | Now execute your goal: Compare the scraped project types for low-vigilance operations, speed to first revenue, realistic dollar earnings potential, and suitability for an India-based buyer with ₹50,000 budget.
+······································································

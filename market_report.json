@@ -1,0 +1,666 @@
+{
+  "niche": "personal finance india",
+  "collected": 78,
+  "by_source": {
+    "google_trends": 20,
+    "hackernews": 17,
+    "amazon_bestsellers": 25,
+    "youtube": 2,
+    "github_trending": 14
+  },
+  "signals": [
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "primera división",
+      "traffic": "20000+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "northeast united vs jamshedpur",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "abp ananda",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "deportivo vs barcelona",
+      "traffic": "2000+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "gyanesh kumar",
+      "traffic": "500+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "bodoland lottery result",
+      "traffic": "500+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "slumdog millionaire",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "harish rana case",
+      "traffic": "500+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "கேரளா லாட்டரி ரிசல்ட்",
+      "traffic": "500+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "india",
+      "title": "abrar ahmed",
+      "traffic": "5000+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "eid al fitr 2026",
+      "traffic": "1000+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "deportivo - barcelona",
+      "traffic": "500+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "marco trungelliti",
+      "traffic": "100+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "tanzid hasan",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "u of arizona",
+      "traffic": "100+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "uofa",
+      "traffic": "2000+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "saad masood",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "emily ratajkowski",
+      "traffic": "100+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "mothers day 2026 uk",
+      "traffic": "200+",
+      "snippet": ""
+    },
+    {
+      "source": "google_trends",
+      "region": "global",
+      "title": "drug store",
+      "traffic": "5000+",
+      "snippet": ""
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: how do I start learning about personal finance?",
+      "points": 2,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=6452359"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Basic Personal Finance/Accounting Application",
+      "points": 17,
+      "comments": 11,
+      "url": "https://news.ycombinator.com/item?id=1493467"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Are personal sites/portfolios important and how should you build one?",
+      "points": 10,
+      "comments": 4,
+      "url": "https://news.ycombinator.com/item?id=3949635"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: When to establish an LLC or S-corp for a 1-person startup?",
+      "points": 8,
+      "comments": 6,
+      "url": "https://news.ycombinator.com/item?id=15909737"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Who's using Yodlee?",
+      "points": 3,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=1841915"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: B2C or B2B for my next product?",
+      "points": 1,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=39772657"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: How do you personally measure your financial growth?",
+      "points": 1,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=15204081"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Stressed by Cofounders",
+      "points": 15,
+      "comments": 41,
+      "url": "https://news.ycombinator.com/item?id=29876412"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: What if teachers invested in students instead of charging tuition?",
+      "points": 4,
+      "comments": 26,
+      "url": "https://news.ycombinator.com/item?id=45145641"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN Sole Proprietors and Freelancers: How do you manage your money?",
+      "points": 4,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=1524494"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Has programming become less desirable to you as a job, more as a hobby?",
+      "points": 3,
+      "comments": 6,
+      "url": "https://news.ycombinator.com/item?id=32245568"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Seeking Advice on Choosing the Right Stream for My Son",
+      "points": 3,
+      "comments": 1,
+      "url": "https://news.ycombinator.com/item?id=41356364"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN:Need comments & 2 hackers 4 virtual assit./concierge w/LBS game concept",
+      "points": 2,
+      "comments": 10,
+      "url": "https://news.ycombinator.com/item?id=853480"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Dealing with Almost a Decade of Harassment",
+      "points": 2,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=46151635"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: Any interest in a dev-friendly financial tracker?",
+      "points": 2,
+      "comments": 1,
+      "url": "https://news.ycombinator.com/item?id=45392138"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: What Are the Global Capitals for Specific Industries or Niche Interests?",
+      "points": 1,
+      "comments": 6,
+      "url": "https://news.ycombinator.com/item?id=41402622"
+    },
+    {
+      "source": "hackernews",
+      "title": "Ask HN: How to decide on price for first freelance project?",
+      "points": 1,
+      "comments": 2,
+      "url": "https://news.ycombinator.com/item?id=19366574"
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Delivering to Hyderabad 500055",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Update location",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Hello, sign in",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Account & Lists",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Advanced Search",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "New Releases & Pre-orders",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Best Sellers",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Browse Genres",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Children's & Young Adult",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Exam Central",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "All Indian Languages",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "It's Easy to Be Healthy: Malaika's Guide to Living a Good Life",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.3 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.5 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Atomic Habits: Tiny Changes, Remarkable Results",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.6 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.1 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "The Velveteen Rabbit",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.6 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.6 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Jaun Elia: Ek Ajab Ghazab Shayar",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.5 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "The Psychology of Money",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "4.5 out of 5 stars",
+      "rank": ""
+    },
+    {
+      "source": "amazon_bestsellers",
+      "title": "Ikigai: The Japanese secret to a long and happy life",
+      "rank": ""
+    },
+    {
+      "source": "youtube",
+      "title": "Escaping the Rat Race: What School Failed to Teach You About Money.",
+      "views": "8,781,562 views",
+      "channel": "James Jani",
+      "url": "https://youtube.com/watch?v=9RJpIqD8MGg"
+    },
+    {
+      "source": "youtube",
+      "title": "\"Don't Keep Your Cash In The Bank\": 6 Assets That Are Better & Safer Than Cash",
+      "views": "5,384,496 views",
+      "channel": "Wealth Rebuilds",
+      "url": "https://youtube.com/watch?v=SrQTOhafE4A"
+    },
+    {
+      "source": "github_trending",
+      "name": "666ghj/MiroFish",
+      "desc": "A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物",
+      "stars": "25,392",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "msitarzewski/agency-agents",
+      "desc": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "stars": "45,015",
+      "lang": "Shell"
+    },
+    {
+      "source": "github_trending",
+      "name": "microsoft/BitNet",
+      "desc": "Official inference framework for 1-bit LLMs",
+      "stars": "34,621",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "NousResearch/hermes-agent",
+      "desc": "The agent that grows with you",
+      "stars": "7,266",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "promptfoo/promptfoo",
+      "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, Llama, and more. Simple declarative configs with command line and CI/CD integration.",
+      "stars": "16,124",
+      "lang": "TypeScript"
+    },
+    {
+      "source": "github_trending",
+      "name": "666ghj/BettaFish",
+      "desc": "微舆：人人可用的多Agent舆情分析助手，打破信息茧房，还原舆情原貌，预测未来走向，辅助决策！从0实现，不依赖任何框架。",
+      "stars": "38,770",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "virattt/ai-hedge-fund",
+      "desc": "An AI Hedge Fund Team",
+      "stars": "48,940",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "fishaudio/fish-speech",
+      "desc": "SOTA Open Source TTS",
+      "stars": "27,391",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "volcengine/OpenViking",
+      "desc": "OpenViking is an open-source context database designed specifically for AI Agents(such as openclaw). OpenViking unifies the management of context (memory, resources, and skills) that Agents need through a file system paradigm, enabling hierarchical context delivery and self-evolving.",
+      "stars": "11,348",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "GoogleCloudPlatform/generative-ai",
+      "desc": "Sample code and notebooks for Generative AI on Google Cloud, with Gemini on Vertex AI",
+      "stars": "16,187",
+      "lang": "Jupyter Notebook"
+    },
+    {
+      "source": "github_trending",
+      "name": "bytedance/deer-flow",
+      "desc": "An open-source SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skills and subagents, it handles different levels of tasks that could take minutes to hours.",
+      "stars": "30,710",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "karpathy/nanochat",
+      "desc": "The best ChatGPT that $100 can buy.",
+      "stars": "48,560",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "teng-lin/notebooklm-py",
+      "desc": "Unofficial Python API and agentic skill for Google NotebookLM. Full programmatic access to NotebookLM's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
+      "stars": "5,757",
+      "lang": "Python"
+    },
+    {
+      "source": "github_trending",
+      "name": "AstrBotDevs/AstrBot",
+      "desc": "Agentic IM Chatbot infrastructure that integrates lots of IM platforms, LLMs, plugins and AI feature, and can be your openclaw alternative. ✨",
+      "stars": "24,691",
+      "lang": "Python"
+    }
+  ],
+  "report": {
+    "niche": "personal finance india",
+    "report_date": "2026-03-15",
+    "executive_summary": "The public signals show strong and broad consumer interest in basic money education, wealth building, and alternatives to idle cash, but the dataset is noisy and only a subset is directly relevant to the niche. HackerNews and YouTube provide the clearest demand indicators: people are actively seeking beginner finance education, money management systems, and practical tools, while high-view videos show mass-market appetite for financial literacy content. In India, this suggests a large opportunity for beginner-friendly, trust-first personal finance education localized to Indian salaries, tax rules, savings behavior, and investment products. The most promising angle is simple, actionable guidance for young earners, freelancers, and first-time investors who feel underserved by jargon-heavy finance content.",
+    "market_size_estimate": "Large; likely a multi-million user opportunity in India, with tens of millions of digitally active adults interested in saving, investing, budgeting, and financial independence content",
+    "demand_score": "8/10 - Demand is strong based on repeated beginner-finance questions on HackerNews and very high-view YouTube content around escaping the rat race and where to park cash, though some source data is weakly relevant",
+    "top_pain_points": [
+      {
+        "pain": "Beginners do not know how to start learning personal finance",
+        "evidence": "HackerNews: 'Ask HN: how do I start learning about personal finance?'",
+        "frequency": "high"
+      },
+      {
+        "pain": "Users want simple tools for budgeting, accounting, and money tracking",
+        "evidence": "HackerNews: 'Ask HN: Basic Personal Finance/Accounting Application'",
+        "frequency": "high"
+      },
+      {
+        "pain": "Freelancers and sole proprietors struggle to separate and manage personal vs business money",
+        "evidence": "HackerNews: 'Ask HN Sole Proprietors and Freelancers: How do you manage your money?' and LLC/S-corp question",
+        "frequency": "medium"
+      },
+      {
+        "pain": "People are unsure how to measure financial progress beyond just income",
+        "evidence": "HackerNews: 'How do you personally measure your financial growth?'",
+        "frequency": "medium"
+      },
+      {
+        "pain": "Mass audience fears cash losing value and seeks safer or better alternatives",
+        "evidence": "YouTube: 'Don't Keep Your Cash In The Bank' with 5,384,496 views",
+        "frequency": "high"
+      },
+      {
+        "pain": "Consumers feel traditional education failed to teach money basics",
+        "evidence": "YouTube: 'Escaping the Rat Race: What School Failed to Teach You About Money' with 8,781,562 views",
+        "frequency": "high"
+      },
+      {
+        "pain": "Users lack trusted guidance on account aggregation and financial data visibility",
+        "evidence": "HackerNews: 'Who's using Yodlee?'",
+        "frequency": "low"
+      }
+    ],
+    "trending_topics": [
+      "how to start personal finance",
+      "money education for beginners",
+      "escaping the rat race",
+      "alternatives to keeping cash in the bank",
+      "budgeting and personal finance apps",
+      "financial growth tracking",
+      "money management for freelancers",
+      "personal vs business finance separation",
+      "asset allocation for retail investors",
+      "financial literacy content with simple language"
+    ],
+    "competitor_gaps": [
+      {
+        "gap": "India-specific beginner personal finance education that is simple, non-jargony, and action-oriented",
+        "why_unserved": "Much finance content is either too generic, too advanced, or optimized for views rather than implementation",
+        "opportunity_size": "large"
+      },
+      {
+        "gap": "Freelancer-focused personal finance systems for irregular income in India",
+        "why_unserved": "Most advice targets salaried employees and ignores GST, taxes, emergency buffers, and invoice-cycle cash flow",
+        "opportunity_size": "large"
+      },
+      {
+        "gap": "Lightweight financial growth dashboards tailored to Indian users",
+        "why_unserved": "Existing apps often focus on expense tracking, not net worth progression, goal tracking, or simple wealth scorecards",
+        "opportunity_size": "medium"
+      },
+      {
+        "gap": "Trustworthy explainers on where to hold short-term cash in India",
+        "why_unserved": "Users see sensational content but lack calm comparisons between savings accounts, liquid funds, FDs, sweep accounts, and debt products",
+        "opportunity_size": "large"
+      },
+      {
+        "gap": "Hybrid education-plus-tool product for first-job professionals",
+        "why_unserved": "Courses and tools are usually sold separately, reducing retention and practical adoption",
+        "opportunity_size": "medium"
+      }
+    ],
+    "monetization_opportunities": [
+      {
+        "idea": "Beginner personal finance course for Indian young earners",
+        "type": "info product",
+        "effort": "medium",
+        "income_potential_inr_monthly": "100000-500000",
+        "how_to_start": "Create a 5-lesson outline covering budgeting, emergency fund, insurance basics, debt, and first investments for Indian users"
+      },
+      {
+        "idea": "Freelancer money management toolkit with templates and calculators",
+        "type": "tool",
+        "effort": "medium",
+        "income_potential_inr_monthly": "75000-300000",
+        "how_to_start": "Build a Notion or Google Sheets bundle for variable income planning, tax reserve tracking, and invoice-based cash flow"
+      },
+      {
+        "idea": "YouTube channel on practical personal finance in India",
+        "type": "content",
+        "effort": "medium",
+        "income_potential_inr_monthly": "50000-400000",
+        "how_to_start": "Publish 3 videos answering high-intent topics like how to start personal finance, where to keep emergency cash, and how to track net worth"
+      },
+      {
+        "idea": "1:1 personal finance coaching for first-job professionals and freelancers",
+        "type": "service",
+        "effort": "low",
+        "income_potential_inr_monthly": "50000-250000",
+        "how_to_start": "Offer a 60-minute audit session with a clear outcome: monthly budget, savings target, and 90-day action plan"
+      },
+      {
+        "idea": "Affiliate content comparing savings products, insurance, credit cards, and investment apps",
+        "type": "affiliate",
+        "effort": "low",
+        "income_potential_inr_monthly": "30000-300000",
+        "how_to_start": "Write comparison pages for beginner-safe products and add transparent recommendation criteria"
+      },
+      {
+        "idea": "Net-worth and financial-growth tracker for Indian households",
+        "type": "tool",
+        "effort": "high",
+        "income_potential_inr_monthly": "150000-800000",
+        "how_to_start": "Launch a no-code MVP that tracks assets, liabilities, savings rate, and progress to emergency fund and FI milestones"
+      }
+    ],
+    "best_opportunity": {
+      "idea": "A beginner-friendly personal finance education brand for India paired with a simple financial tracker",
+      "reason": "It directly addresses the clearest signals in the data: users want to learn how to start, how to manage money simply, and how to measure progress. Combining education with a tool increases retention, trust, and monetization through courses, coaching, and affiliate recommendations.",
+      "first_action": "In the next 24 hours, publish a landing page with a free 'Personal Finance Starter Kit for India' lead magnet and collect emails from young earners and freelancers"
+    },
+    "keywords_to_target": [
+      "how to start personal finance",
+      "personal finance for beginners india",
+      "money management india",
+      "budgeting app india",
+      "personal finance accounting app",
+      "financial growth tracker",
+      "net worth tracker india",
+      "where to keep cash india",
+      "alternatives to savings account india",
+      "emergency fund india",
+      "freelancer finance india",
+      "how freelancers manage money",
+      "personal vs business money india",
+      "rat race money lessons",
+      "financial literacy india"
+    ],
+    "platforms_to_focus": [
+      "YouTube",
+      "Reddit",
+      "Quora",
+      "Google Search/SEO",
+      "HackerNews for early-adopter and tool-validation audience"
+    ],
+    "risk_assessment": "The main risks are noisy market signals, heavy competition from finance creators, regulatory sensitivity when giving financial advice in India, and trust barriers with new audiences. Positioning should focus on education, transparency, and systems rather than stock tips or aggressive return claims."
+  }
+}

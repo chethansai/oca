@@ -1,0 +1,258 @@
+{
+  "timestamp": "2026-03-15 16:22:17",
+  "total_signals": 26,
+  "signals": [
+    {
+      "network": "clickbank",
+      "title": "Top Offers",
+      "gravity": "unknown"
+    },
+    {
+      "network": "clickbank",
+      "title": "New Offers",
+      "gravity": "unknown"
+    },
+    {
+      "network": "clickbank",
+      "title": "Saved Offers",
+      "gravity": "unknown"
+    },
+    {
+      "network": "clickbank",
+      "title": "SUBSCRIBE",
+      "gravity": "unknown"
+    },
+    {
+      "network": "clickbank",
+      "title": "AFFILIATED",
+      "gravity": "unknown"
+    },
+    {
+      "network": "clickbank",
+      "title": "CLICKBANK",
+      "gravity": "unknown"
+    },
+    {
+      "network": "reddit",
+      "title": "How many of you people stopped using ChatGPT?",
+      "score": 1484,
+      "flair": "Tools and Technology"
+    },
+    {
+      "network": "reddit",
+      "title": "PE is dumping billions into home care despite 79% caregiver turnover. Heres why.",
+      "score": 286,
+      "flair": "Best Practices"
+    },
+    {
+      "network": "reddit",
+      "title": "How do I price a client who left me for a larger company?",
+      "score": 280,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "How can I train my mind to become more entrepreneurial?",
+      "score": 186,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "A failed acquisition made someone $280M. He wasn’t even trying.",
+      "score": 150,
+      "flair": "Success Story"
+    },
+    {
+      "network": "reddit",
+      "title": "After almost 8 months my app start earning my first internet money for my public toilet locator app after declining $500 offer",
+      "score": 141,
+      "flair": "Success Story"
+    },
+    {
+      "network": "reddit",
+      "title": "stopped spending on ads, focused on being everywhere instead - heres what happened",
+      "score": 121,
+      "flair": "Best Practices"
+    },
+    {
+      "network": "reddit",
+      "title": "Anyone building a business that isn't a 'buy my app' operation?",
+      "score": 122,
+      "flair": "Starting a Business"
+    },
+    {
+      "network": "reddit",
+      "title": "my saas had zero conversions at $9/mo. i raised to $29 and people started paying.",
+      "score": 113,
+      "flair": "Success Story"
+    },
+    {
+      "network": "reddit",
+      "title": "Looking to connect with fellow entrepreneurs",
+      "score": 108,
+      "flair": "Growth and Expansion"
+    },
+    {
+      "network": "reddit",
+      "title": "Friendly reminder that your vibe-coded app needs a backup plan",
+      "score": 81,
+      "flair": "Lessons Learned"
+    },
+    {
+      "network": "reddit",
+      "title": "What’s the wildest marketing growth hack that actually worked for you?",
+      "score": 73,
+      "flair": "Success Story"
+    },
+    {
+      "network": "reddit",
+      "title": "What does an Entrepreneur need?",
+      "score": 39,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "Need some mental clarity and an opinion",
+      "score": 38,
+      "flair": "Young Entrepreneur"
+    },
+    {
+      "network": "reddit",
+      "title": "It’s notice hand in week",
+      "score": 41,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "The most dangerous moment in a side hustle is after the first good month",
+      "score": 36,
+      "flair": "Best Practices"
+    },
+    {
+      "network": "reddit",
+      "title": "I’m officially hitting a wall and I need suggestions.",
+      "score": 34,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "I am stuck doing small gigs - how to land long-term contracts?",
+      "score": 31,
+      "flair": "How Do I?"
+    },
+    {
+      "network": "reddit",
+      "title": "This sub taught me more about my business in one week than I learned in three months of building it",
+      "score": 31,
+      "flair": "Starting a Business"
+    },
+    {
+      "network": "reddit",
+      "title": "Why does AI never really stick in most business workflows?",
+      "score": 28,
+      "flair": "Best Practices"
+    }
+  ],
+  "analysis": {
+    "dominant_niches": [
+      "Entrepreneurship and small business growth",
+      "SaaS and indie app monetization",
+      "Freelancing and client pricing",
+      "AI adoption in business workflows",
+      "Marketing and audience growth",
+      "Side hustles and creator-led businesses"
+    ],
+    "market_trends": [
+      "Strong interest in practical monetization advice over theory, especially pricing, conversions, and first revenue",
+      "Founders are moving away from paid ads and toward distribution-first strategies like community presence, content, and omnichannel visibility",
+      "AI curiosity remains high, but there is growing skepticism about retention, workflow stickiness, and overreliance on AI-built products",
+      "Entrepreneurs want durable businesses, not just generic app launches, indicating demand for operational and service-based business models",
+      "Pricing psychology is a major theme, with evidence that higher pricing can improve perceived value and conversion",
+      "Freelancers and solo founders are seeking ways to move from one-off gigs to longer-term contracts and recurring revenue",
+      "There is meaningful demand for mindset and clarity products, but the strongest commercial intent appears in tactical business execution topics",
+      "Micro-SaaS and niche utility apps still attract attention, especially stories about first revenue and unusual local-use products"
+    ],
+    "underserved_opportunities": [
+      {
+        "niche": "AI workflow adoption for small businesses",
+        "gap": "Step-by-step implementation systems that help small teams integrate AI into daily operations with clear SOPs, fallback plans, and ROI tracking",
+        "reason": "Many people are asking why AI does not stick, showing the market has tools but lacks adoption frameworks tailored to real business workflows"
+      },
+      {
+        "niche": "Freelancer-to-retainer transition",
+        "gap": "Templates and playbooks for converting small project clients into ongoing monthly contracts",
+        "reason": "Multiple signals show freelancers are stuck on small gigs and pricing uncertainty, yet most advice online stays generic and not contract-focused"
+      },
+      {
+        "niche": "Pricing optimization for solo founders",
+        "gap": "Simple calculators, scripts, and testing frameworks for pricing digital products and SaaS offers",
+        "reason": "Posts about raising prices and winning more customers perform well, suggesting high pain and high willingness to pay for actionable pricing help"
+      },
+      {
+        "niche": "Distribution-first growth for bootstrapped founders",
+        "gap": "Practical systems for getting visibility without ads across Reddit, SEO, partnerships, communities, and content repurposing",
+        "reason": "Founders are explicitly discussing stopping ads and focusing on being everywhere, but there are few concise, tactical products for early-stage operators"
+      },
+      {
+        "niche": "Backup and risk planning for AI-built apps",
+        "gap": "Contingency planning kits covering vendor risk, data portability, prompt dependency, and operational resilience",
+        "reason": "The vibe-coded app discussion shows awareness of fragility, but few products address resilience planning for non-technical founders"
+      }
+    ],
+    "product_ideas": [
+      {
+        "title": "From Gigs to Retainers",
+        "format": "template pack",
+        "target_audience": "freelancers, consultants, and solo service providers",
+        "estimated_price_usd": 49,
+        "validation_score": "9",
+        "reason": "Directly addresses visible pain around small gigs, pricing, and landing long-term contracts with immediately usable assets"
+      },
+      {
+        "title": "The Founder Pricing Kit",
+        "format": "calculator + workbook",
+        "target_audience": "indie hackers, SaaS founders, and digital product sellers",
+        "estimated_price_usd": 39,
+        "validation_score": "9",
+        "reason": "Pricing posts are highly engaging and buyers want concrete guidance they can apply quickly to improve conversions and revenue"
+      },
+      {
+        "title": "AI That Sticks",
+        "format": "course",
+        "target_audience": "small business owners and operations managers",
+        "estimated_price_usd": 129,
+        "validation_score": "8",
+        "reason": "There is a clear gap between AI interest and real adoption, making implementation-focused education commercially promising"
+      },
+      {
+        "title": "No-Ads Growth System",
+        "format": "playbook",
+        "target_audience": "bootstrapped founders and solo entrepreneurs",
+        "estimated_price_usd": 59,
+        "validation_score": "8",
+        "reason": "Interest in replacing paid ads with visibility systems suggests strong demand for low-cost customer acquisition methods"
+      },
+      {
+        "title": "Vibe-Coded App Survival Plan",
+        "format": "checklist bundle",
+        "target_audience": "non-technical app founders using AI tools",
+        "estimated_price_usd": 29,
+        "validation_score": "7",
+        "reason": "A newer but growing concern, with demand likely among first-time founders worried about app fragility and business continuity"
+      },
+      {
+        "title": "First Internet Money",
+        "format": "mini course",
+        "target_audience": "new app creators and micro-SaaS builders",
+        "estimated_price_usd": 79,
+        "validation_score": "7",
+        "reason": "Stories about first revenue resonate strongly, and beginner founders often buy products that shorten the path to initial validation"
+      }
+    ],
+    "recommended_first_product": {
+      "title": "From Gigs to Retainers",
+      "format": "template pack",
+      "why_first": "It targets a clear, recurring pain point with strong buying intent, can be produced quickly, does not require heavy trust-building like a course, and offers immediate practical value through proposals, pricing scripts, retainer contracts, scope documents, and client conversion emails."
+    }
+  }
+}

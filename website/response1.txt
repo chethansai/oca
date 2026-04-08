@@ -1,0 +1,31 @@
+{
+  "action": "extract",
+  "businesses": [
+    {
+      "name": "Texas Quality Plumbing",
+      "rating": "4.8",
+      "review_count": "3750",
+      "address": "10814 Woodedge Dr",
+      "phone": "+1 713-385-0349",
+      "website_indicator": "Website"
+    },
+    {
+      "name": "Texas Best Plumbing And Services LLC",
+      "rating": "5.0",
+      "review_count": "338",
+      "address": "105 S Friendswood Dr #107",
+      "phone": "+1 713-429-5454",
+      "website_indicator": "Website"
+    },
+    {
+      "name": "Cathedral Plumbing of Texas LLC",
+      "rating": "4.3",
+      "review_count": "412",
+      "address": "1451 Halsey Way",
+      "phone": "+1 972-446-2500",
+      "website_indicator": ""
+    }
+  ],
+  "has_next": false,
+  "ocr_text": "New Tab plumbers in texas - Google Maps plumbers in texas - Google Maps Ask Gemini google.com/maps/search/plumbers+in+texas/@31.310369,-95.8721252,7z/data=!3m1!4b1?entry=ttu... plumbers in texas Results Share Texas Quality Plumbing 4.8 (3,750) Plumber · 10814 Woodedge Dr Open 24 hours · +1 713-385-0349 On-site services Website Directions Book online Texas Best Plumbing And Services LLC 5.0 (338) Plumber · 105 S Friendswood Dr #107 Open 24 hours · +1 713-429-5454 On-site services · Online estimates Website Directions Cathedral Plumbing of Texas LLC 4.3 (412) Plumber · 1451 Halsey Way Closed · Opens 7 am · +1 972-446-2500 On-site services Rating Hours All filters Texas Plumbing Repair 24/7 Cathedral Plumbing of Texas, LLC Texas Green Plumbing Texas Plumbing Pros Central Texas Plumbing Solutions Texas Quality Plumbing Texas Plumbing Texas Plumbing And Backflow Texas Lone Star Plumbing LLC Google Maps 100 km Update results when map moves"
+}

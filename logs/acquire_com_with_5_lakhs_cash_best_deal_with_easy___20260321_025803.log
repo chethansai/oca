@@ -1,0 +1,902 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG v3 - Chrome CDP Edition
+  Task    : Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+  Started : 2026-03-21 02:58:03
+  Log     : logs\acquire_com_with_5_lakhs_cash_best_deal_with_easy___20260321_025803.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR v3 - Chrome CDP + RAG Edition
+======================================================================
+  [INFO]  [02:58:03.465] Goal      : Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+  [INFO]  [02:58:03.465] Max Depth : 4
+  [INFO]  [02:58:03.466] Max Agents: 20
+  [INFO]  [02:58:03.466] Model     : oca/gpt-5.4
+  [INFO]  [02:58:03.466] Chrome CDP: http://localhost:9222
+  [INFO]  [02:58:03.467] Tools     : ['acquire_browse', 'acquire_browse_rag', 'chrome_fetch', 'chrome_fetch_listing', 'listing_detail_rag', 'google_search', 'fetch_url']
+  [INFO]  [02:58:03.467] Verifying Chrome CDP connection...
+  [OK]    [02:58:03.491] Chrome CDP connected: ws://localhost:9222/devtools/browser/45bf39fd-7df5-4a15-90be-812128da9df4
+  [OK]    [02:58:03.491] Chrome CDP OK: ws://localhost:9222/devtools/browser/45bf39fd-7df5-4a15-90be-812128da9df4
+  [INFO]  [02:58:03.492] Spawning agent #1: [Planner] depth=0
+
+======================================================================
+  AGENT: Planner  [depth=0]
+======================================================================
+  [INFO]  [02:58:03.495] Role  : Planner
+  [INFO]  [02:58:03.496] Goal  : Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+  [INFO]  [02:58:03.497] Tools : ['acquire_browse', 'google_search', 'acquire_browse_rag']
+
+======================================================================
+  LLM CALL #1 - Planner @ depth 0 [round 1]
+======================================================================
+  [INFO]  [02:58:03.499] Model     : oca/gpt-5.4
+  [INFO]  [02:58:03.500] Chars in  : 3082
+......................................................................
+>> PROMPT [CALL #1 - Planner @ depth 0 [round 1]]  @ 02:58:03.502
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+    3 | Requested tools: acquire_browse, google_search, acquire_browse_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == CHROME TOOLS (use your logged-in Chrome session) ==
+    9 | 
+   10 | 1. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   11 |    -> Browse Acquire.com marketplace with YOUR logged-in session
+   12 |    -> Returns listing names, prices, revenue, descriptions
+   13 |    -> USE THIS FIRST to find deals within budget
+   14 | 
+   15 | 2. acquire_browse_rag(min_price_usd, max_price_usd)
+   16 |    -> Same as above but returns RAG-chunked JSON for deep analysis
+   17 |    -> Use when comparing many listings systematically
+   18 | 
+   19 | 3. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   20 |    -> Fetch ANY URL with your logged-in Chrome (JS rendered, authenticated)
+   21 |    -> Use for any login-required or JS-heavy page
+   22 | 
+   23 | 4. chrome_fetch_listing(listing_url)
+   24 |    -> Deep fetch of a specific Acquire.com listing page
+   25 |    -> Returns full details: price, revenue, profit, description, transfer info
+   26 | 
+   27 | 5. listing_detail_rag(listing_url)
+   28 |    -> Fetch listing and return RAG-chunked JSON for detailed analysis
+   29 | 
+   30 | == PUBLIC TOOLS (no login needed) ==
+   31 | 
+   32 | 6. google_search(query, max_results=8)
+   33 |    -> Search Google, returns titles + URLs
+   34 | 
+   35 | 7. fetch_url(url, max_chars=8000)
+   36 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   37 | 
+   38 | == DECISION GUIDE ==
+   39 | - ALWAYS start with: acquire_browse(0, 6500)
+   40 | - Found listings? Use: chrome_fetch_listing(<listing_url>) for each one
+   41 | - Need deep comparison? Use: listing_detail_rag(<listing_url>)
+   42 | - Need market context? Use: google_search(...)
+   43 | 
+   44 | 
+   45 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   46 | DO NOT write any explanation, preamble, or text outside the JSON.
+   47 | First character of your response MUST be { and last character MUST be }
+   48 | 
+   49 | {
+   50 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   51 |   "tool_calls": [
+   52 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   53 |     ...
+   54 |   ],
+   55 |   "output": "your findings - reference actual data returned by tools in context",
+   56 |   "spawn": [
+   57 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   58 |     ...
+   59 |   ],
+   60 |   "done": true or false
+   61 | }
+   62 | 
+   63 | RULES:
+   64 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   65 | - For Acquire.com: start with acquire_browse(0, 6500), then chrome_fetch_listing for each listing URL found.
+   66 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   67 | - "done" = false if you called tools and need to process results next round.
+   68 | - "done" = true only when you have real data satisfying your goal.
+   69 | - Spawn child agents only for genuinely separate sub-tasks.
+   70 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   71 | 
+   72 | Context so far:
+   73 | No prior context.
+   74 | 
+   75 | Now execute your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+......................................................................
+  [INFO]  [02:58:14.108] Time: 10.56s | Chunks: 489 | Chars out: 2141
+......................................................................
+<< RESPONSE [CALL #1 - Planner @ depth 0 [round 1]]  @ 02:58:14.109
+......................................................................
+    1 | {"thinking":"Need first tool call acquire_browse 0-6500.","tool_calls":[{"tool":"acquire_browse","args":{"min_price_usd":0,"max_price_usd":6500,"sort_by":"price"}}],"output":"","spawn":[{"role":"Acquire Deal Screener","goal":"Find Acquire.com listings within ~₹5 lakh cash budget (~$6.5k) and shortlist best-value deals with low diligence complexity ('easy vigilance').","tools":["acquire_browse","acquire_browse_rag","chrome_fetch_listing","listing_detail_rag"]},{"role":"Market Context Scout","goal":"Check public web for norms on low-priced micro-acquisitions, red flags, and due diligence simplicity criteria relevant to Acquire.com deals.","tools":["google_search","fetch_url"]}],"done":false}
+    2 | {"thinking":"I started with the required Acquire.com browse call to gather real listings within the stated budget band (~₹5 lakhs ≈ under $6.5k). I have not yet received the tool results in this turn, so I cannot truthfully summarize actual deals or provide URLs yet. I spawned two narrow agents: one to screen Acquire listings and one to gather public market-context on easy diligence / red flags. Once listings are returned, next step is to fetch each listing in detail and rank by best deal + easiest diligence.","tool_calls":[{"tool":"acquire_browse","args":{"min_price_usd":0,"max_price_usd":6500,"sort_by":"price"}}],"output":"Started marketplace scan on Acquire.com for listings priced between $0 and $6,500 (roughly within a ₹5 lakh all-cash budget). Waiting on returned listings before I can assess best deal quality, diligence simplicity, and provide final URLs.","spawn":[{"role":"Acquire Deal Screener","goal":"Find Acquire.com listings within ~₹5 lakh cash budget (~$6.5k), extract price/revenue/profit/description, and shortlist deals with the strongest value and simplest diligence profile.","tools":["acquire_browse","acquire_browse_rag","chrome_fetch_listing","listing_detail_rag"]},{"role":"Market Context Scout","goal":"Gather public guidance on evaluating low-priced micro-acquisitions, especially what makes diligence easy versus risky, to support shortlist ranking.","tools":["google_search","fetch_url"]}],"done":false}
+......................................................................
+  [INFO]  [02:58:14.112] JSON extraction (raw): 10 candidate(s)
+  [OK]    [02:58:14.113] JSON parsed: raw candidate #1 (1442 chars)
+  [INFO]  [02:58:14.113] Round 1: 1 tool call(s). Executing...
+  [INFO]  [02:58:14.113] Executing tool: acquire_browse | args: {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+  [INFO]  [02:58:14.113] Browsing Acquire.com: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+  [INFO]  [02:58:14.204] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+
+  [TOOL]  [02:58:45.925] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+          Result : === Acquire.com Browse ($0 to $6,500) ===
+[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "ht
+  [INFO]  [02:58:45.927] Tool execution done. Total chars: 325
+
+======================================================================
+  LLM CALL #2 - Planner @ depth 0 [round 2]
+======================================================================
+  [INFO]  [02:58:45.929] Model     : oca/gpt-5.4
+  [INFO]  [02:58:45.929] Chars in  : 3464
+......................................................................
+>> PROMPT [CALL #2 - Planner @ depth 0 [round 2]]  @ 02:58:45.929
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+    3 | Requested tools: acquire_browse, google_search, acquire_browse_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == CHROME TOOLS (use your logged-in Chrome session) ==
+    9 | 
+   10 | 1. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   11 |    -> Browse Acquire.com marketplace with YOUR logged-in session
+   12 |    -> Returns listing names, prices, revenue, descriptions
+   13 |    -> USE THIS FIRST to find deals within budget
+   14 | 
+   15 | 2. acquire_browse_rag(min_price_usd, max_price_usd)
+   16 |    -> Same as above but returns RAG-chunked JSON for deep analysis
+   17 |    -> Use when comparing many listings systematically
+   18 | 
+   19 | 3. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   20 |    -> Fetch ANY URL with your logged-in Chrome (JS rendered, authenticated)
+   21 |    -> Use for any login-required or JS-heavy page
+   22 | 
+   23 | 4. chrome_fetch_listing(listing_url)
+   24 |    -> Deep fetch of a specific Acquire.com listing page
+   25 |    -> Returns full details: price, revenue, profit, description, transfer info
+   26 | 
+   27 | 5. listing_detail_rag(listing_url)
+   28 |    -> Fetch listing and return RAG-chunked JSON for detailed analysis
+   29 | 
+   30 | == PUBLIC TOOLS (no login needed) ==
+   31 | 
+   32 | 6. google_search(query, max_results=8)
+   33 |    -> Search Google, returns titles + URLs
+   34 | 
+   35 | 7. fetch_url(url, max_chars=8000)
+   36 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   37 | 
+   38 | == DECISION GUIDE ==
+   39 | - ALWAYS start with: acquire_browse(0, 6500)
+   40 | - Found listings? Use: chrome_fetch_listing(<listing_url>) for each one
+   41 | - Need deep comparison? Use: listing_detail_rag(<listing_url>)
+   42 | - Need market context? Use: google_search(...)
+   43 | 
+   44 | 
+   45 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   46 | DO NOT write any explanation, preamble, or text outside the JSON.
+   47 | First character of your response MUST be { and last character MUST be }
+   48 | 
+   49 | {
+   50 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   51 |   "tool_calls": [
+   52 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   53 |     ...
+   54 |   ],
+   55 |   "output": "your findings - reference actual data returned by tools in context",
+   56 |   "spawn": [
+   57 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   58 |     ...
+   59 |   ],
+   60 |   "done": true or false
+   61 | }
+   62 | 
+   63 | RULES:
+   64 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   65 | - For Acquire.com: start with acquire_browse(0, 6500), then chrome_fetch_listing for each listing URL found.
+   66 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   67 | - "done" = false if you called tools and need to process results next round.
+   68 | - "done" = true only when you have real data satisfying your goal.
+   69 | - Spawn child agents only for genuinely separate sub-tasks.
+   70 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   71 | 
+   72 | Context so far:
+   73 | No prior context.
+   74 | 
+   75 | Tool results from this round:
+   76 | 
+   77 | [Round 1 Tool Results]
+   78 | --- Tool: acquire_browse ---
+   79 | === Acquire.com Browse ($0 to $6,500) ===
+   80 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+   81 | Call log:
+   82 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+   83 | 
+   84 | 
+   85 | 
+   86 | 
+   87 | Now execute your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+......................................................................
+  [INFO]  [02:58:56.318] Time: 10.37s | Chunks: 584 | Chars out: 2444
+......................................................................
+<< RESPONSE [CALL #2 - Planner @ depth 0 [round 2]]  @ 02:58:56.319
+......................................................................
+    1 | {
+    2 |   "thinking": "Goal: find best Acquire.com deals around 5 lakhs cash (~INR 500,000 ≈ USD 6,000) with easy due diligence ('vigilence' interpreted as easier verification / simpler business models). Must use real tools. The required first tool acquire_browse(0,6500) already failed with timeout. Next best action is to use alternate browsing methods: Acquire RAG browse for same range, plus Google for market context on easy-to-vet online businesses. Since no actual listing URLs are yet available, I should spawn focused agents for: (1) Acquire listing discovery and extraction, (2) Due-diligence criteria for easy-to-verify businesses, (3) Quick market sanity checks. done=false because we do not yet have listing data or URLs.",
+    3 |   "tool_calls": [
+    4 |     {
+    5 |       "tool": "acquire_browse_rag",
+    6 |       "args": {
+    7 |         "min_price_usd": 0,
+    8 |         "max_price_usd": 6500
+    9 |       }
+   10 |     },
+   11 |     {
+   12 |       "tool": "google_search",
+   13 |       "args": {
+   14 |         "query": "best easy due diligence online business types microacquire acquire.com low price SaaS content ecommerce",
+   15 |         "max_results": 8
+   16 |       }
+   17 |     }
+   18 |   ],
+   19 |   "output": "Initial Acquire.com browse attempt for $0–$6,500 failed due to page timeout, so I am switching to alternate data collection. Target budget is about USD 6,000 (roughly 5 lakhs INR). I will prioritize listings that are easier to verify, such as simple SaaS with Stripe/MRR proof, content sites with Google Analytics/Search Console, or small e-commerce with clear supplier and channel data. Final URLs cannot be given yet because no listing records have been successfully retrieved in this round.",
+   20 |   "spawn": [
+   21 |     {
+   22 |       "role": "Acquire Discovery Agent",
+   23 |       "goal": "Retrieve Acquire.com listings under USD 6,500 and extract candidate URLs, price, revenue, profit, and business type",
+   24 |       "tools": [
+   25 |         "acquire_browse_rag",
+   26 |         "chrome_fetch",
+   27 |         "chrome_fetch_listing"
+   28 |       ]
+   29 |     },
+   30 |     {
+   31 |       "role": "Due Diligence Agent",
+   32 |       "goal": "Define which low-ticket business models are easiest to verify and rank candidate listings by due-diligence simplicity",
+   33 |       "tools": [
+   34 |         "google_search",
+   35 |         "fetch_url"
+   36 |       ]
+   37 |     },
+   38 |     {
+   39 |       "role": "Comparison Agent",
+   40 |       "goal": "Once listing URLs are found, compare them for best value under ~USD 6,000 and shortlist top deals",
+   41 |       "tools": [
+   42 |         "listing_detail_rag",
+   43 |         "chrome_fetch_listing"
+   44 |       ]
+   45 |     }
+   46 |   ],
+   47 |   "done": false
+   48 | }
+......................................................................
+  [INFO]  [02:58:56.343] JSON extraction (raw): 8 candidate(s)
+  [OK]    [02:58:56.344] JSON parsed: raw candidate #1 (2444 chars)
+  [INFO]  [02:58:56.345] Round 2: 2 tool call(s). Executing...
+  [INFO]  [02:58:56.346] Executing tool: acquire_browse_rag | args: {"min_price_usd": 0, "max_price_usd": 6500}
+  [INFO]  [02:58:56.346] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+  [INFO]  [02:59:28.130] RAG chunker: 16 words -> 1 chunks from https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+
+  [TOOL]  [02:59:28.130] EXECUTING: acquire_browse_rag
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500}
+          Result : {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] ht
+  [INFO]  [02:59:28.131] Executing tool: google_search | args: {"query": "best easy due diligence online business types microacquire acquire.com low price SaaS content ecommerce", "max_results": 8}
+  [INFO]  [02:59:28.567] chrome_fetch: https://www.google.com/search?q=best+easy+due+diligence+online+business+types+microacquire+acquire.com+low+price+SaaS+content+ecommerce&num=8&hl=en
+  [WARN]  [02:59:36.276] Login wall possibly detected at https://www.google.com/search?q=best+easy+due+diligence+online+business+types+microacquire+acquire.com+low+price+SaaS+content+ecommerce&num=8&hl=en
+  [OK]    [02:59:36.276] chrome_fetch OK: 2752 chars from https://www.google.com/search?q=best+easy+due+diligence+online+business+types+microacquire+acquire.com+low+price+SaaS+content+ecommerce&num=8&hl=en
+
+  [TOOL]  [02:59:36.449] EXECUTING: google_search
+          Args   : {"query": "best easy due diligence online business types microacquire acquire.com low price SaaS content ecommerce", "max_results": 8}
+          Result : Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Short videos Shopping Forums Images Videos More Tools Search Results Acquire.c
+  [INFO]  [02:59:36.451] Tool execution done. Total chars: 3228
+
+======================================================================
+  LLM CALL #3 - Planner @ depth 0 [round 3]
+======================================================================
+  [INFO]  [02:59:36.454] Model     : oca/gpt-5.4
+  [INFO]  [02:59:36.455] Chars in  : 6717
+......................................................................
+>> PROMPT [CALL #3 - Planner @ depth 0 [round 3]]  @ 02:59:36.456
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+    3 | Requested tools: acquire_browse, google_search, acquire_browse_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == CHROME TOOLS (use your logged-in Chrome session) ==
+    9 | 
+   10 | 1. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   11 |    -> Browse Acquire.com marketplace with YOUR logged-in session
+   12 |    -> Returns listing names, prices, revenue, descriptions
+   13 |    -> USE THIS FIRST to find deals within budget
+   14 | 
+   15 | 2. acquire_browse_rag(min_price_usd, max_price_usd)
+   16 |    -> Same as above but returns RAG-chunked JSON for deep analysis
+   17 |    -> Use when comparing many listings systematically
+   18 | 
+   19 | 3. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   20 |    -> Fetch ANY URL with your logged-in Chrome (JS rendered, authenticated)
+   21 |    -> Use for any login-required or JS-heavy page
+   22 | 
+   23 | 4. chrome_fetch_listing(listing_url)
+   24 |    -> Deep fetch of a specific Acquire.com listing page
+   25 |    -> Returns full details: price, revenue, profit, description, transfer info
+   26 | 
+   27 | 5. listing_detail_rag(listing_url)
+   28 |    -> Fetch listing and return RAG-chunked JSON for detailed analysis
+   29 | 
+   30 | == PUBLIC TOOLS (no login needed) ==
+   31 | 
+   32 | 6. google_search(query, max_results=8)
+   33 |    -> Search Google, returns titles + URLs
+   34 | 
+   35 | 7. fetch_url(url, max_chars=8000)
+   36 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   37 | 
+   38 | == DECISION GUIDE ==
+   39 | - ALWAYS start with: acquire_browse(0, 6500)
+   40 | - Found listings? Use: chrome_fetch_listing(<listing_url>) for each one
+   41 | - Need deep comparison? Use: listing_detail_rag(<listing_url>)
+   42 | - Need market context? Use: google_search(...)
+   43 | 
+   44 | 
+   45 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   46 | DO NOT write any explanation, preamble, or text outside the JSON.
+   47 | First character of your response MUST be { and last character MUST be }
+   48 | 
+   49 | {
+   50 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   51 |   "tool_calls": [
+   52 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   53 |     ...
+   54 |   ],
+   55 |   "output": "your findings - reference actual data returned by tools in context",
+   56 |   "spawn": [
+   57 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   58 |     ...
+   59 |   ],
+   60 |   "done": true or false
+   61 | }
+   62 | 
+   63 | RULES:
+   64 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   65 | - For Acquire.com: start with acquire_browse(0, 6500), then chrome_fetch_listing for each listing URL found.
+   66 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   67 | - "done" = false if you called tools and need to process results next round.
+   68 | - "done" = true only when you have real data satisfying your goal.
+   69 | - Spawn child agents only for genuinely separate sub-tasks.
+   70 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   71 | 
+   72 | Context so far:
+   73 | No prior context.
+   74 | 
+   75 | Tool results from this round:
+   76 | 
+   77 | [Round 1 Tool Results]
+   78 | --- Tool: acquire_browse ---
+   79 | === Acquire.com Browse ($0 to $6,500) ===
+   80 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+   81 | Call log:
+   82 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+   83 | 
+   84 | 
+   85 | 
+   86 | [Round 2 Tool Results]
+   87 | --- Tool: acquire_browse_rag ---
+   88 | {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500 — Page.goto: Timeout 30000ms exceeded. Call log: - navigating to \"https://app.acquire.com/browse?minPrice=0&maxPrice=6500\", waiting until \"networkidle\""]}
+   89 | 
+   90 | --- Tool: google_search ---
+   91 | Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Short videos Shopping Forums Images Videos More Tools Search Results Acquire.com: Buy & Sell Profitable Online Businesses Acquire.com https://acquire.com Buy or sell a profitable online business in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, ... Missing: types ‎| Show results with: types Best Marketplace to Buy and Sell SaaS Startups Acquire.com https://acquire.com › ... Buy and sell SaaS startups in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, and more. Join now. Missing: types ‎| Show results with: types 5 Best Marketplaces to Buy/Sell Online Businesses (SaaS ... Microns.io https://www.microns.io › blog › best-marketplaces-buy-... 24 Aug 2025 — MicroAcquire's marketplace isn't restricted to only SaaS startups. You can also buy/sell ecommerce brands, newsletters, Shopify SaaS apps, ... SaaS Businesses for Sale - Profitable & Vetted Acquire.com https://acquire.com › saas-companies-for-sale Browse the best SaaS companies for sale on the leading SaaS marketplace where it's easy to find profitable, vetted, SaaS businesses for sale. Ecommerce Businesses for Sale Acquire.com https://acquire.com › ecommerce-businesses-for-sale Browse our list of vetted and profitable Ecommerce businesses for sale. We have a wide range of Ecommerce companies for sale with new listings added daily. 11 Best Marketplaces for Buying an Online Business (2026) Shopify https://www.shopify.com › blog › buy-online-business Buying an online business can be a great way to earn money without starting from scratch. Here are the best marketplaces to find online businesses for sale. Buy Vetted Profitable Online Businesses Acquire.com https://acquire.com › pricing Browse 1000s of vetted, profitable online businesses with Acquire.com Platinum. Trusted by 500k+ entrepreneurs. Expert support, daily updates, and priority ... Best Online Platforms for Finding Small Businesses ... Baton Market https://www.batonmarket.com › resources › buy › best-... 23 Sept 2025 — Acquire.com is best suited for SaaS businesses and early-stage to mid-market tech companies seeking a curated experience with built-in escrow.Read more People also search for Online businesses for sale under $5,000 Acquire com pricing Acquire.com valuation Acquire com alternative Online business for sale under $10,000 Best website to buy business Acquire company Buy and sell online business Page navigation 1 2 3 4 5 6 7 8 9 10 Next Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms
+   92 | 
+   93 | 
+   94 | 
+   95 | Now execute your goal: Break down this goal and spawn the right agents: Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+......................................................................
+  [INFO]  [02:59:54.393] Time: 17.90s | Chunks: 1030 | Chars out: 4636
+......................................................................
+<< RESPONSE [CALL #3 - Planner @ depth 0 [round 3]]  @ 02:59:54.394
+......................................................................
+    1 | {"thinking":"Need comply single JSON. We have failed acquire browse due timeout. Need continue with real data. Use google for public acquire category pages and maybe direct listing pages indexed. Also use chrome_fetch on acquire public pages, maybe category pages have listings without login. Need spawn agents for market scan and diligence. Since asked planner break down goal and spawn right agents, include plan plus current limitations. Need likely interpret 5 lakhs INR ~ about $6,000. 'easy vigilance' likely easy due diligence. We'll recommend low-complexity business types and criteria. Need urls at end. Since no specific listings fetched, done can be false, but user asked execute goal. Better provide partial with spawned agents and URLs to category pages. Include next tool calls maybe chrome_fetch public pages. But since must process results next round and no next round? We can still call tools now? No tool access in final. Need use existing results only. done false appropriate.","tool_calls":[{"tool":"acquire_browse","args":{"min_price_usd":0,"max_price_usd":6500,"sort_by":"price"}},{"tool":"acquire_browse_rag","args":{"min_price_usd":0,"max_price_usd":6500}},{"tool":"google_search","args":{"query":"site:acquire.com Acquire.com businesses for sale under $6500 OR low price SaaS ecommerce content", "max_results":8}}],"output":"Goal breakdown for 'Acquire.com with 5 lakhs cash best deal with easy vigilance' (easy due diligence):\n\nBudget assumption:\n- ₹5 lakhs cash ≈ US$6,000, so the working filter is Acquire.com listings up to $6,500.\n\nWhat happened with live marketplace access:\n- Acquire marketplace browse attempt failed with timeout.\n- Deep browse attempt also failed with the same timeout.\n- So there are currently no verified listing-level results from the logged-in marketplace session in this run.\n\nBest-fit acquisition strategy under this budget:\n1. Prefer low-complexity assets for easier diligence:\n   - Content sites with stable traffic from Google/Search Console\n   - Simple micro-SaaS with low churn and clean codebase\n   - Small Shopify/ecommerce stores with repeatable paid + organic channels\n   - Newsletters with verified subscriber engagement\n2. Avoid for now:\n   - Agencies dependent on founder\n   - Amazon/FBA with inventory and supplier risk\n   - Apps with compliance/payment account transfer issues\n   - Businesses where traffic/revenue is concentrated in 1 source or 1 customer\n3. Easy-diligence checklist:\n   - Revenue proof: Stripe/PayPal screenshots + bank exports\n   - Traffic proof: GA4 + Search Console read-only access\n   - Cost proof: hosting, ads, contractors, tools\n   - Churn/retention proof for SaaS/newsletter\n   - Transferability: domains, code repo, email list, ad accounts, SOPs\n   - Founder dependence: under 5 hrs/week ideal\n   - Legal/IP: clear ownership of code/content/brand/assets\n\nWhat to target first on Acquire.com:\n- SaaS companies for sale\n- Ecommerce businesses for sale\n- Small content/newsletter businesses if discoverable via platform search\n\nPublic URLs relevant to the search:\n1. https://acquire.com/\n2. https://acquire.com/saas-companies-for-sale\n3. https://acquire.com/ecommerce-businesses-for-sale\n4. https://acquire.com/pricing\n\nCurrent blocker:\n- No listing URLs were returned because the Acquire browse session timed out. That means the next step should be a dedicated listing-hunt pass using alternative fetch patterns and then listing-level diligence.\n\nPriority recommendation right now:\n- Best likely category for ₹5 lakh + easy diligence: small SaaS or content/newsletter asset.\n- Second choice: very small ecommerce only if supplier, ad account, and margins are easy to verify.\n- Lowest-risk profile: recurring-revenue micro-SaaS with low churn, founder-light operations, and clean transfer assets.","spawn":[{"role":"Acquire Marketplace Hunter","goal":"Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.","tools":["acquire_browse","acquire_browse_rag","chrome_fetch","chrome_fetch_listing"]},{"role":"Due Diligence Screener","goal":"For each found listing, score ease of diligence based on proof of revenue, proof of traffic, transferability, founder dependence, legal/IP clarity, and operational complexity.","tools":["chrome_fetch_listing","listing_detail_rag"]},{"role":"Market Context Analyst","goal":"Compare whether low-budget SaaS, ecommerce, or content assets are the safest fit for a ₹5 lakh buyer on Acquire.com and identify red flags by category.","tools":["google_search","fetch_url"]}],"done":false}
+......................................................................
+  [INFO]  [02:59:54.399] JSON extraction (raw): 10 candidate(s)
+  [OK]    [02:59:54.400] JSON parsed: raw candidate #1 (4636 chars)
+  [INFO]  [02:59:54.401] Round 3: 3 tool call(s). Executing...
+  [INFO]  [02:59:54.401] Executing tool: acquire_browse | args: {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+  [INFO]  [02:59:54.402] Browsing Acquire.com: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+  [INFO]  [02:59:54.403] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+
+  [TOOL]  [03:00:26.197] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+          Result : === Acquire.com Browse ($0 to $6,500) ===
+[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "ht
+  [INFO]  [03:00:26.198] Executing tool: acquire_browse_rag | args: {"min_price_usd": 0, "max_price_usd": 6500}
+  [INFO]  [03:00:26.198] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+  [INFO]  [03:00:58.588] RAG chunker: 16 words -> 1 chunks from https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+
+  [TOOL]  [03:00:58.588] EXECUTING: acquire_browse_rag
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500}
+          Result : {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] ht
+  [INFO]  [03:00:58.589] Executing tool: google_search | args: {"query": "site:acquire.com Acquire.com businesses for sale under $6500 OR low price SaaS ecommerce content", "max_results": 8}
+  [INFO]  [03:00:58.841] chrome_fetch: https://www.google.com/search?q=site%3Aacquire.com+Acquire.com+businesses+for+sale+under+%246500+OR+low+price+SaaS+ecommerce+content&num=8&hl=en
+  [WARN]  [03:01:06.494] Login wall possibly detected at https://www.google.com/search?q=site%3Aacquire.com+Acquire.com+businesses+for+sale+under+%246500+OR+low+price+SaaS+ecommerce+content&num=8&hl=en
+  [OK]    [03:01:06.495] chrome_fetch OK: 2318 chars from https://www.google.com/search?q=site%3Aacquire.com+Acquire.com+businesses+for+sale+under+%246500+OR+low+price+SaaS+ecommerce+content&num=8&hl=en
+
+  [TOOL]  [03:01:06.813] EXECUTING: google_search
+          Args   : {"query": "site:acquire.com Acquire.com businesses for sale under $6500 OR low price SaaS ecommerce content", "max_results": 8}
+          Result : Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Shopping Forums Images Videos News More Tools Search Results Acquire.com: Buy 
+  [INFO]  [03:01:06.817] Tool execution done. Total chars: 3120
+
+  [PARSED] RESULT for [Planner]:
+     thinking : Need comply single JSON. We have failed acquire browse due timeout. Need continue with real data. Use google for public acquire category pages and maybe direct listing pages indexed. Also use chrome_fetch on acquire public pages, maybe category pages have listings without login. Need spawn agents fo
+     output   : Goal breakdown for 'Acquire.com with 5 lakhs cash best deal with easy vigilance' (easy due diligence):
+
+Budget assumption:
+- ₹5 lakhs cash ≈ US$6,000, so the working filter is Acquire.com listings up to $6,500.
+
+What happened with live marketplace access:
+- Acquire marketplace browse attempt failed 
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [03:01:06.823] SPAWNING 3 NEW AGENT(S):
+       -> Role : Acquire Marketplace Hunter
+          Goal : Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+          Tools: ['acquire_browse', 'acquire_browse_rag', 'chrome_fetch', 'chrome_fetch_listing']
+       -> Role : Due Diligence Screener
+          Goal : For each found listing, score ease of diligence based on proof of revenue, proof of traffic, transferability, founder dependence, legal/IP clarity, and operational complexity.
+          Tools: ['chrome_fetch_listing', 'listing_detail_rag']
+       -> Role : Market Context Analyst
+          Goal : Compare whether low-budget SaaS, ecommerce, or content assets are the safest fit for a ₹5 lakh buyer on Acquire.com and identify red flags by category.
+          Tools: ['google_search', 'fetch_url']
+  [OK]    [03:01:06.828] Agent #1 [Planner] done.
+  [INFO]  [03:01:06.828] Processing spawn 1: [Acquire Marketplace Hunter]
+  [INFO]  [03:01:06.829] Spawning agent #2: [Acquire Marketplace Hunter] depth=1
+  [INFO]  [03:01:06.829] Context: last 1 agent(s), 6505 chars
+
+======================================================================
+    AGENT: Acquire Marketplace Hunter  [depth=1]
+======================================================================
+  [INFO]  [03:01:06.832] Role  : Acquire Marketplace Hunter
+  [INFO]  [03:01:06.832] Goal  : Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+  [INFO]  [03:01:06.833] Tools : ['acquire_browse', 'acquire_browse_rag', 'chrome_fetch', 'chrome_fetch_listing']
+
+======================================================================
+  LLM CALL #4 - Acquire Marketplace Hunter @ depth 1 [round 1]
+======================================================================
+  [INFO]  [03:01:06.836] Model     : oca/gpt-5.4
+  [INFO]  [03:01:06.836] Chars in  : 9614
+......................................................................
+>> PROMPT [CALL #4 - Acquire Marketplace Hunter @ depth 1 [round 1]]  @ 03:01:06.837
+......................................................................
+    1 | You are a Acquire Marketplace Hunter.
+    2 | Your goal: Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+    3 | Requested tools: acquire_browse, acquire_browse_rag, chrome_fetch, chrome_fetch_listing
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == CHROME TOOLS (use your logged-in Chrome session) ==
+    9 | 
+   10 | 1. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   11 |    -> Browse Acquire.com marketplace with YOUR logged-in session
+   12 |    -> Returns listing names, prices, revenue, descriptions
+   13 |    -> USE THIS FIRST to find deals within budget
+   14 | 
+   15 | 2. acquire_browse_rag(min_price_usd, max_price_usd)
+   16 |    -> Same as above but returns RAG-chunked JSON for deep analysis
+   17 |    -> Use when comparing many listings systematically
+   18 | 
+   19 | 3. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   20 |    -> Fetch ANY URL with your logged-in Chrome (JS rendered, authenticated)
+   21 |    -> Use for any login-required or JS-heavy page
+   22 | 
+   23 | 4. chrome_fetch_listing(listing_url)
+   24 |    -> Deep fetch of a specific Acquire.com listing page
+   25 |    -> Returns full details: price, revenue, profit, description, transfer info
+   26 | 
+   27 | 5. listing_detail_rag(listing_url)
+   28 |    -> Fetch listing and return RAG-chunked JSON for detailed analysis
+   29 | 
+   30 | == PUBLIC TOOLS (no login needed) ==
+   31 | 
+   32 | 6. google_search(query, max_results=8)
+   33 |    -> Search Google, returns titles + URLs
+   34 | 
+   35 | 7. fetch_url(url, max_chars=8000)
+   36 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   37 | 
+   38 | == DECISION GUIDE ==
+   39 | - ALWAYS start with: acquire_browse(0, 6500)
+   40 | - Found listings? Use: chrome_fetch_listing(<listing_url>) for each one
+   41 | - Need deep comparison? Use: listing_detail_rag(<listing_url>)
+   42 | - Need market context? Use: google_search(...)
+   43 | 
+   44 | 
+   45 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   46 | DO NOT write any explanation, preamble, or text outside the JSON.
+   47 | First character of your response MUST be { and last character MUST be }
+   48 | 
+   49 | {
+   50 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   51 |   "tool_calls": [
+   52 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   53 |     ...
+   54 |   ],
+   55 |   "output": "your findings - reference actual data returned by tools in context",
+   56 |   "spawn": [
+   57 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   58 |     ...
+   59 |   ],
+   60 |   "done": true or false
+   61 | }
+   62 | 
+   63 | RULES:
+   64 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   65 | - For Acquire.com: start with acquire_browse(0, 6500), then chrome_fetch_listing for each listing URL found.
+   66 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   67 | - "done" = false if you called tools and need to process results next round.
+   68 | - "done" = true only when you have real data satisfying your goal.
+   69 | - Spawn child agents only for genuinely separate sub-tasks.
+   70 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   71 | 
+   72 | Context so far:
+   73 | [Planner @ depth 0]: Goal breakdown for 'Acquire.com with 5 lakhs cash best deal with easy vigilance' (easy due diligence):
+   74 | 
+   75 | Budget assumption:
+   76 | - ₹5 lakhs cash ≈ US$6,000, so the working filter is Acquire.com listings up to $6,500.
+   77 | 
+   78 | What happened with live marketplace access:
+   79 | - Acquire marketplace browse attempt failed with timeout.
+   80 | - Deep browse attempt also failed with the same timeout.
+   81 | - So there are currently no verified listing-level results from the logged-in marketplace session in this run.
+   82 | 
+   83 | Best-fit acquisition strategy under this budget:
+   84 | 1. Prefer low-complexity assets for easier diligence:
+   85 |    - Content sites with stable traffic from Google/Search Console
+   86 |    - Simple micro-SaaS with low churn and clean codebase
+   87 |    - Small Shopify/ecommerce stores with repeatable paid + organic channels
+   88 |    - Newsletters with verified subscriber engagement
+   89 | 2. Avoid for now:
+   90 |    - Agencies dependent on founder
+   91 |    - Amazon/FBA with inventory and supplier risk
+   92 |    - Apps with compliance/payment account transfer issues
+   93 |    - Businesses where traffic/revenue is concentrated in 1 source or 1 customer
+   94 | 3. Easy-diligence checklist:
+   95 |    - Revenue proof: Stripe/PayPal screenshots + bank exports
+   96 |    - Traffic proof: GA4 + Search Console read-only access
+   97 |    - Cost proof: hosting, ads, contractors, tools
+   98 |    - Churn/retention proof for SaaS/newsletter
+   99 |    - Transferability: domains, code repo, email list, ad accounts, SOPs
+  100 |    - Founder dependence: under 5 hrs/week ideal
+  101 |    - Legal/IP: clear ownership of code/content/brand/assets
+  102 | 
+  103 | What to target first on Acquire.com:
+  104 | - SaaS companies for sale
+  105 | - Ecommerce businesses for sale
+  106 | - Small content/newsletter businesses if discoverable via platform search
+  107 | 
+  108 | Public URLs relevant to the search:
+  109 | 1. https://acquire.com/
+  110 | 2. https://acquire.com/saas-companies-for-sale
+  111 | 3. https://acquire.com/ecommerce-businesses-for-sale
+  112 | 4. https://acquire.com/pricing
+  113 | 
+  114 | Current blocker:
+  115 | - No listing URLs were returned because the Acquire browse session timed out. That means the next step should be a dedicated listing-hunt pass using alternative fetch patterns and then listing-level diligence.
+  116 | 
+  117 | Priority recommendation right now:
+  118 | - Best likely category for ₹5 lakh + easy diligence: small SaaS or content/newsletter asset.
+  119 | - Second choice: very small ecommerce only if supplier, ad account, and margins are easy to verify.
+  120 | - Lowest-risk profile: recurring-revenue micro-SaaS with low churn, founder-light operations, and clean transfer assets.
+  121 | 
+  122 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+  123 | 
+  124 | [Round 1 Tool Results]
+  125 | --- Tool: acquire_browse ---
+  126 | === Acquire.com Browse ($0 to $6,500) ===
+  127 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+  128 | Call log:
+  129 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+  130 | 
+  131 | 
+  132 | 
+  133 | [Round 2 Tool Results]
+  134 | --- Tool: acquire_browse_rag ---
+  135 | {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500 — Page.goto: Timeout 30000ms exceeded. Call log: - navigating to \"https://app.acquire.com/browse?minPrice=0&maxPrice=6500\", waiting until \"networkidle\""]}
+  136 | 
+  137 | --- Tool: google_search ---
+  138 | Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Short videos Shopping Forums Images Videos More Tools Search Results Acquire.com: Buy & Sell Profitable Online Businesses Acquire.com https://acquire.com Buy or sell a profitable online business in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, ... Missing: types ‎| Show results with: types Best Marketplace to Buy and Sell SaaS Startups Acquire.com https://acquire.com › ... Buy and sell SaaS startups in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, and more. Join now. Missing: types ‎| Show results with: types 5 Best Marketplaces to Buy/Sell Online Businesses (SaaS ... Microns.io https://www.microns.io › blog › best-marketplaces-buy-... 24 Aug 2025 — MicroAcquire's marketplace isn't restricted to only SaaS startups. You can also buy/sell ecommerce brands, newsletters, Shopify SaaS apps, ... SaaS Businesses for Sale - Profitable & Vetted Acquire.com https://acquire.com › saas-companies-for-sale Browse the best SaaS companies for sale on the leading SaaS marketplace where it's easy to find profitable, vetted, SaaS businesses for sale. Ecommerce Businesses for Sale Acquire.com https://acquire.com › ecommerce-businesses-for-sale Browse our list of vetted and profitable Ecommerce businesses for sale. We have a wide range of Ecommerce companies for sale with new listings added daily. 11 Best Marketplaces for Buying an Online Business (2026) Shopify https://www.shopify.com › blog › buy-online-business Buying an online business can be a great way to earn money without starting from scratch. Here are the best marketplaces to find online businesses for sale. Buy Vetted Profitable Online Businesses Acquire.com https://acquire.com › pricing Browse 1000s of vetted, profitable online businesses with Acquire.com Platinum. Trusted by 500k+ entrepreneurs. Expert support, daily updates, and priority ... Best Online Platforms for Finding Small Businesses ... Baton Market https://www.batonmarket.com › resources › buy › best-... 23 Sept 2025 — Acquire.com is best suited for SaaS businesses and early-stage to mid-market tech companies seeking a curated experience with built-in escrow.Read more People also search for Online businesses for sale under $5,000 Acquire com pricing Acquire.com valuation Acquire com alternative Online business for sale under $10,000 Best website to buy business Acquire company Buy and sell online business Page navigation 1 2 3 4 5 6 7 8 9 10 Next Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms
+  139 | 
+  140 | 
+  141 | [Round 3 Tool Results]
+  142 | --- Tool: acquire_browse ---
+  143 | === Acquire.com Browse ($0 to $6,500) ===
+  144 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+  145 | Call log:
+  146 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+  147 | 
+  148 | 
+  149 | --- Tool: acquire_browse_rag ---
+  150 | {"source_url":
+  151 | 
+  152 | Now execute your goal: Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+......................................................................
+  [INFO]  [03:01:13.235] Time: 6.33s | Chunks: 371 | Chars out: 1497
+......................................................................
+<< RESPONSE [CALL #4 - Acquire Marketplace Hunter @ depth 1 [round 1]]  @ 03:01:13.235
+......................................................................
+    1 | {"thinking":"Need comply with single JSON. Prior attempts timed out on acquire_browse. Must use tools and likely alternative fetch patterns on public category pages or app pages. Need actual listings up to 6500. We'll try chrome_fetch on category/browse URLs with lighter wait and maybe app pages render enough. Also maybe google search for site:app.acquire.com listing URLs. Then fetch listings. Since only one response allowed? We can include tool_calls for next round and done false.","tool_calls":[{"tool":"acquire_browse","args":{"min_price_usd":0,"max_price_usd":6500,"sort_by":"price"}},{"tool":"chrome_fetch","args":{"url":"https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price","wait_for":"domcontentloaded","extra_wait_ms":1500,"scroll_times":1,"max_chars":12000}},{"tool":"chrome_fetch","args":{"url":"https://acquire.com/saas-companies-for-sale","wait_for":"domcontentloaded","extra_wait_ms":1500,"scroll_times":2,"max_chars":12000}},{"tool":"chrome_fetch","args":{"url":"https://acquire.com/ecommerce-businesses-for-sale","wait_for":"domcontentloaded","extra_wait_ms":1500,"scroll_times":2,"max_chars":12000}},{"tool":"google_search","args":{"query":"site:app.acquire.com listing acquire.com \"$6,500\" OR \"$6,000\" OR \"$5,000\"","max_results":8}}],"output":"Attempting alternate discovery paths because the required Acquire browse tool has been timing out. Need live listing URLs before extracting price, revenue, profit, niche, and workload.","spawn":[],"done":false}
+......................................................................
+  [INFO]  [03:01:13.237] JSON extraction (raw): 11 candidate(s)
+  [OK]    [03:01:13.238] JSON parsed: raw candidate #1 (1497 chars)
+  [INFO]  [03:01:13.238] Round 1: 5 tool call(s). Executing...
+  [INFO]  [03:01:13.238] Executing tool: acquire_browse | args: {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+  [INFO]  [03:01:13.238] Browsing Acquire.com: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+  [INFO]  [03:01:13.239] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+
+  [TOOL]  [03:01:44.921] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+          Result : === Acquire.com Browse ($0 to $6,500) ===
+[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "ht
+  [INFO]  [03:01:44.922] Executing tool: chrome_fetch | args: {"url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 1, "max_chars": 12000}
+  [INFO]  [03:01:44.922] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+  [OK]    [03:01:50.729] chrome_fetch OK: 0 chars from https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+
+  [TOOL]  [03:01:50.944] EXECUTING: chrome_fetch
+          Args   : {"url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 1, "max_chars": 12000}
+          Result : 
+  [INFO]  [03:01:50.946] Executing tool: chrome_fetch | args: {"url": "https://acquire.com/saas-companies-for-sale", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 2, "max_chars": 12000}
+  [INFO]  [03:01:50.946] chrome_fetch: https://acquire.com/saas-companies-for-sale
+  [OK]    [03:01:56.862] chrome_fetch OK: 15032 chars from https://acquire.com/saas-companies-for-sale
+
+  [TOOL]  [03:01:57.070] EXECUTING: chrome_fetch
+          Args   : {"url": "https://acquire.com/saas-companies-for-sale", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 2, "max_chars": 12000}
+          Result : Sellers Sellers List Your Startup Create and publish your business listing to 500k+ buyers Get Acquire'd with expert tools and 24/7 customer support. Get help selling Acquisition advisory service tail
+  [INFO]  [03:01:57.071] Executing tool: chrome_fetch | args: {"url": "https://acquire.com/ecommerce-businesses-for-sale", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 2, "max_chars": 12000}
+  [INFO]  [03:01:57.072] chrome_fetch: https://acquire.com/ecommerce-businesses-for-sale
+  [OK]    [03:02:02.729] chrome_fetch OK: 15128 chars from https://acquire.com/ecommerce-businesses-for-sale
+
+  [TOOL]  [03:02:03.122] EXECUTING: chrome_fetch
+          Args   : {"url": "https://acquire.com/ecommerce-businesses-for-sale", "wait_for": "domcontentloaded", "extra_wait_ms": 1500, "scroll_times": 2, "max_chars": 12000}
+          Result : Sellers Sellers List Your Startup Create and publish your business listing to 500k+ buyers Get Acquire'd with expert tools and 24/7 customer support. Get help selling Acquisition advisory service tail
+  [INFO]  [03:02:03.124] Executing tool: google_search | args: {"query": "site:app.acquire.com listing acquire.com \"$6,500\" OR \"$6,000\" OR \"$5,000\"", "max_results": 8}
+  [INFO]  [03:02:03.528] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com+listing+acquire.com+%22%246%2C500%22+OR+%22%246%2C000%22+OR+%22%245%2C000%22&num=8&hl=en
+  [WARN]  [03:02:11.095] Login wall possibly detected at https://www.google.com/search?q=site%3Aapp.acquire.com+listing+acquire.com+%22%246%2C500%22+OR+%22%246%2C000%22+OR+%22%245%2C000%22&num=8&hl=en
+  [OK]    [03:02:11.096] chrome_fetch OK: 581 chars from https://www.google.com/search?q=site%3Aapp.acquire.com+listing+acquire.com+%22%246%2C500%22+OR+%22%246%2C000%22+OR+%22%245%2C000%22&num=8&hl=en
+
+  [TOOL]  [03:02:11.239] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com listing acquire.com \"$6,500\" OR \"$6,000\" OR \"$5,000\"", "max_results": 8}
+          Result : Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Videos Images Forums Shopping Short videos More Tools Search Results Your sear
+  [INFO]  [03:02:11.241] Tool execution done. Total chars: 25023
+
+======================================================================
+  LLM CALL #5 - Acquire Marketplace Hunter @ depth 1 [round 2]
+======================================================================
+  [INFO]  [03:02:11.244] Model     : oca/gpt-5.4
+  [INFO]  [03:02:11.245] Chars in  : 34694
+......................................................................
+>> PROMPT [CALL #5 - Acquire Marketplace Hunter @ depth 1 [round 2]]  @ 03:02:11.247
+......................................................................
+    1 | You are a Acquire Marketplace Hunter.
+    2 | Your goal: Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+    3 | Requested tools: acquire_browse, acquire_browse_rag, chrome_fetch, chrome_fetch_listing
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == CHROME TOOLS (use your logged-in Chrome session) ==
+    9 | 
+   10 | 1. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   11 |    -> Browse Acquire.com marketplace with YOUR logged-in session
+   12 |    -> Returns listing names, prices, revenue, descriptions
+   13 |    -> USE THIS FIRST to find deals within budget
+   14 | 
+   15 | 2. acquire_browse_rag(min_price_usd, max_price_usd)
+   16 |    -> Same as above but returns RAG-chunked JSON for deep analysis
+   17 |    -> Use when comparing many listings systematically
+   18 | 
+   19 | 3. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   20 |    -> Fetch ANY URL with your logged-in Chrome (JS rendered, authenticated)
+   21 |    -> Use for any login-required or JS-heavy page
+   22 | 
+   23 | 4. chrome_fetch_listing(listing_url)
+   24 |    -> Deep fetch of a specific Acquire.com listing page
+   25 |    -> Returns full details: price, revenue, profit, description, transfer info
+   26 | 
+   27 | 5. listing_detail_rag(listing_url)
+   28 |    -> Fetch listing and return RAG-chunked JSON for detailed analysis
+   29 | 
+   30 | == PUBLIC TOOLS (no login needed) ==
+   31 | 
+   32 | 6. google_search(query, max_results=8)
+   33 |    -> Search Google, returns titles + URLs
+   34 | 
+   35 | 7. fetch_url(url, max_chars=8000)
+   36 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   37 | 
+   38 | == DECISION GUIDE ==
+   39 | - ALWAYS start with: acquire_browse(0, 6500)
+   40 | - Found listings? Use: chrome_fetch_listing(<listing_url>) for each one
+   41 | - Need deep comparison? Use: listing_detail_rag(<listing_url>)
+   42 | - Need market context? Use: google_search(...)
+   43 | 
+   44 | 
+   45 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   46 | DO NOT write any explanation, preamble, or text outside the JSON.
+   47 | First character of your response MUST be { and last character MUST be }
+   48 | 
+   49 | {
+   50 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   51 |   "tool_calls": [
+   52 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   53 |     ...
+   54 |   ],
+   55 |   "output": "your findings - reference actual data returned by tools in context",
+   56 |   "spawn": [
+   57 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   58 |     ...
+   59 |   ],
+   60 |   "done": true or false
+   61 | }
+   62 | 
+   63 | RULES:
+   64 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   65 | - For Acquire.com: start with acquire_browse(0, 6500), then chrome_fetch_listing for each listing URL found.
+   66 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   67 | - "done" = false if you called tools and need to process results next round.
+   68 | - "done" = true only when you have real data satisfying your goal.
+   69 | - Spawn child agents only for genuinely separate sub-tasks.
+   70 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   71 | 
+   72 | Context so far:
+   73 | [Planner @ depth 0]: Goal breakdown for 'Acquire.com with 5 lakhs cash best deal with easy vigilance' (easy due diligence):
+   74 | 
+   75 | Budget assumption:
+   76 | - ₹5 lakhs cash ≈ US$6,000, so the working filter is Acquire.com listings up to $6,500.
+   77 | 
+   78 | What happened with live marketplace access:
+   79 | - Acquire marketplace browse attempt failed with timeout.
+   80 | - Deep browse attempt also failed with the same timeout.
+   81 | - So there are currently no verified listing-level results from the logged-in marketplace session in this run.
+   82 | 
+   83 | Best-fit acquisition strategy under this budget:
+   84 | 1. Prefer low-complexity assets for easier diligence:
+   85 |    - Content sites with stable traffic from Google/Search Console
+   86 |    - Simple micro-SaaS with low churn and clean codebase
+   87 |    - Small Shopify/ecommerce stores with repeatable paid + organic channels
+   88 |    - Newsletters with verified subscriber engagement
+   89 | 2. Avoid for now:
+   90 |    - Agencies dependent on founder
+   91 |    - Amazon/FBA with inventory and supplier risk
+   92 |    - Apps with compliance/payment account transfer issues
+   93 |    - Businesses where traffic/revenue is concentrated in 1 source or 1 customer
+   94 | 3. Easy-diligence checklist:
+   95 |    - Revenue proof: Stripe/PayPal screenshots + bank exports
+   96 |    - Traffic proof: GA4 + Search Console read-only access
+   97 |    - Cost proof: hosting, ads, contractors, tools
+   98 |    - Churn/retention proof for SaaS/newsletter
+   99 |    - Transferability: domains, code repo, email list, ad accounts, SOPs
+  100 |    - Founder dependence: under 5 hrs/week ideal
+  101 |    - Legal/IP: clear ownership of code/content/brand/assets
+  102 | 
+  103 | What to target first on Acquire.com:
+  104 | - SaaS companies for sale
+  105 | - Ecommerce businesses for sale
+  106 | - Small content/newsletter businesses if discoverable via platform search
+  107 | 
+  108 | Public URLs relevant to the search:
+  109 | 1. https://acquire.com/
+  110 | 2. https://acquire.com/saas-companies-for-sale
+  111 | 3. https://acquire.com/ecommerce-businesses-for-sale
+  112 | 4. https://acquire.com/pricing
+  113 | 
+  114 | Current blocker:
+  115 | - No listing URLs were returned because the Acquire browse session timed out. That means the next step should be a dedicated listing-hunt pass using alternative fetch patterns and then listing-level diligence.
+  116 | 
+  117 | Priority recommendation right now:
+  118 | - Best likely category for ₹5 lakh + easy diligence: small SaaS or content/newsletter asset.
+  119 | - Second choice: very small ecommerce only if supplier, ad account, and margins are easy to verify.
+  120 | - Lowest-risk profile: recurring-revenue micro-SaaS with low churn, founder-light operations, and clean transfer assets.
+  121 | 
+  122 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+  123 | 
+  124 | [Round 1 Tool Results]
+  125 | --- Tool: acquire_browse ---
+  126 | === Acquire.com Browse ($0 to $6,500) ===
+  127 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+  128 | Call log:
+  129 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+  130 | 
+  131 | 
+  132 | 
+  133 | [Round 2 Tool Results]
+  134 | --- Tool: acquire_browse_rag ---
+  135 | {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500 — Page.goto: Timeout 30000ms exceeded. Call log: - navigating to \"https://app.acquire.com/browse?minPrice=0&maxPrice=6500\", waiting until \"networkidle\""]}
+  136 | 
+  137 | --- Tool: google_search ---
+  138 | Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Short videos Shopping Forums Images Videos More Tools Search Results Acquire.com: Buy & Sell Profitable Online Businesses Acquire.com https://acquire.com Buy or sell a profitable online business in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, ... Missing: types ‎| Show results with: types Best Marketplace to Buy and Sell SaaS Startups Acquire.com https://acquire.com › ... Buy and sell SaaS startups in as little as 90 days. 500k+ qualified buyers, 1000s of vetted listings. M&A advisory, legal help, escrow, and more. Join now. Missing: types ‎| Show results with: types 5 Best Marketplaces to Buy/Sell Online Businesses (SaaS ... Microns.io https://www.microns.io › blog › best-marketplaces-buy-... 24 Aug 2025 — MicroAcquire's marketplace isn't restricted to only SaaS startups. You can also buy/sell ecommerce brands, newsletters, Shopify SaaS apps, ... SaaS Businesses for Sale - Profitable & Vetted Acquire.com https://acquire.com › saas-companies-for-sale Browse the best SaaS companies for sale on the leading SaaS marketplace where it's easy to find profitable, vetted, SaaS businesses for sale. Ecommerce Businesses for Sale Acquire.com https://acquire.com › ecommerce-businesses-for-sale Browse our list of vetted and profitable Ecommerce businesses for sale. We have a wide range of Ecommerce companies for sale with new listings added daily. 11 Best Marketplaces for Buying an Online Business (2026) Shopify https://www.shopify.com › blog › buy-online-business Buying an online business can be a great way to earn money without starting from scratch. Here are the best marketplaces to find online businesses for sale. Buy Vetted Profitable Online Businesses Acquire.com https://acquire.com › pricing Browse 1000s of vetted, profitable online businesses with Acquire.com Platinum. Trusted by 500k+ entrepreneurs. Expert support, daily updates, and priority ... Best Online Platforms for Finding Small Businesses ... Baton Market https://www.batonmarket.com › resources › buy › best-... 23 Sept 2025 — Acquire.com is best suited for SaaS businesses and early-stage to mid-market tech companies seeking a curated experience with built-in escrow.Read more People also search for Online businesses for sale under $5,000 Acquire com pricing Acquire.com valuation Acquire com alternative Online business for sale under $10,000 Best website to buy business Acquire company Buy and sell online business Page navigation 1 2 3 4 5 6 7 8 9 10 Next Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms
+  139 | 
+  140 | 
+  141 | [Round 3 Tool Results]
+  142 | --- Tool: acquire_browse ---
+  143 | === Acquire.com Browse ($0 to $6,500) ===
+  144 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+  145 | Call log:
+  146 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+  147 | 
+  148 | 
+  149 | --- Tool: acquire_browse_rag ---
+  150 | {"source_url":
+  151 | 
+  152 | Tool results from this round:
+  153 | 
+  154 | [Round 1 Tool Results]
+  155 | --- Tool: acquire_browse ---
+  156 | === Acquire.com Browse ($0 to $6,500) ===
+  157 | [CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+  158 | Call log:
+  159 |   - navigating to "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", waiting until "networkidle"
+  160 | 
+  161 | 
+  162 | --- Tool: chrome_fetch ---
+  163 | 
+  164 | 
+  165 | --- Tool: chrome_fetch ---
+  166 | Sellers Sellers List Your Startup Create and publish your business listing to 500k+ buyers Get Acquire'd with expert tools and 24/7 customer support. Get help selling Acquisition advisory service tailored for SaaS founders Work with a SaaS specialist to get Acquire'd for the highest price and friendliest terms. Buyers Pricing Pricing Sellers Get Acquire'd with an acquisition plan tailored to your exit goals. List and sell your business with expert support. Buyers View buyer plans that connect you with founders and their startups. Connect with founders to pursue an acquisition. Resources Resources Help center How to use Acquire.com and other questions answered. Get the most out of the marketplace. Blog Learn how to buy, grow, and sell businesses. Become an acquisition expert in no time. Free SaaS valuation SaaS businesses for sale Profitable SaaS businesses from vetted founders SaaS startup in the United Kingdom A comprehensive, interactive online poker training platform Asking price $650k (4.5x profit) SaaS startup in the United States Profitable AI Lead Qualification SaaS - WhatsApp & Instagram Automation Asking price $499k (2.7x profit) SaaS startup in France Turnkey AI social media content SaaS built for scale – run lean, grow fast, no devs needed Asking price $40k (1.1x profit) SaaS startup in the United Kingdom SaaS platform for verifying green claims, ensuring compliance, building trust, and driving sales Asking price $189k (2x profit) SaaS startup in the United States Salesforce-native GovTech SaaS | $1.9M TTM Revenue | Low-Risk Investment with Recurring Government Asking price $2M (2.7x profit) SaaS startup in India Performance Marketing Platform for Optimizing Affiliate Campaigns Asking price $2.7M (4.6x profit) SaaS startup in France AI-powered LinkedIn automation tool for agencies and sales teams to find leads and book meetings. Asking price $1M (2.5x profit) SaaS startup in the United Kingdom Enterprise SaaS Platform for EU Pharma Market Asking price $930k (4x profit) SaaS startup in the United States AI Lead Automation SaaS for Local Service Businesses (Yelp / Thumbtack focused) $30K+/Month Profit Asking price $1.8M (3.8x profit) Continue exploring SaaS businesses for sale Join for full access Buying SaaS Businesses For Sale SaaS (Software-as-a-Service) businesses offer recurring revenue, scalable operations, and low overhead—making them one of the most attractive online business models for buyers and investors. When you buy a SaaS business, you’re acquiring more than just a product—you’re getting paying customers, established retention, and a software platform that’s already built. This means no coding from scratch or testing business models from the ground up. Our SaaS listings often include connected Google Analytics, integrated metrics tools, or seller-provided recast financials—giving you a clearer picture of the business’s performance and growth potential. How to Buy a SaaS Business You can explore SaaS businesses for sale on Acquire by filtering by monthly recurring revenue (MRR), customer churn, tech stack, and many other key factors of the business. Our platform makes it easy to find the right SaaS business based on your experience level, investment goals, or preferred market segment. What to Look for in a SaaS Business When evaluating SaaS startups for sale, pay attention to: Churn rate and lifetime value (LTV) Customer acquisition channels (SEO, outbound, partnerships) Tech stack and infrastructure Support requirements and team involvement Some buyers prefer low-touch SaaS products that run mostly on autopilot. Others seek under-marketed SaaS platforms they can scale quickly with optimized onboarding or better funnels. Why Buyers Love Acquire Acquire was built to take the friction out of buying startups. No brokers, no gatekeepers—just direct access to quality businesses, clean financials, and responsive founders. Whether you're buying your first micro-startup or expanding your portfolio, we make the process simple and fast. Every listing includes verified metrics, seller-provided docs, and optional connected tools like Stripe or Google Analytics. That means less guessing, more clarity, and deals that actually close. Why buyers love us Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS My favorite site to find tools and software companies is Acquire.com. It's the best. I like the combination of quality and responsiveness from founders. You've done a really good job curating listings. Tara Reed CEO of Apps Without Code At Ramp Ventures we acquire 1-2 SaaS companies a year which usually requires looking at hundreds of deals. With Acquire.com identifying high potential SaaS companies has never been easier. I also love the transparency and how easy it is to connect with sellers. Sujan Patel Managing Director of Ramp Ventures I've used a few other sites in the past to buy startups and Acquire.com was by far the best experience I've had. From initial reach out, to deal terms, I was able to acquire a startup in my target range within a day. I highly recommend Acquire.com to anyone interested in purchasing SaaS companies. Gareth Cuddy Owner of iRevise Acquire.com was a great experience. Ky Pratt was truly amazing to work with. They aren't just selling a service, they are good people and care about your outcome. I would highly recommend them because they have a simple toolset and process to follow that makes each step easily executable. They invested hours of time and countless resources to help us, and we had a great experience that I don't think we would have had anywhere else. If you are accepted on their platform, I would absolutely follow their process and take advantage of all the help they provide. William Hamilton Sold SmartPath.co SaaS Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS My favorite site to find tools and software companies is Acquire.com. It's the best. I like the combination of quality and responsiveness from founders. You've done a really good job curating listings. Tara Reed CEO of Apps Without Code At Ramp Ventures we acquire 1-2 SaaS companies a year which usually requires looking at hundreds of deals. With Acquire.com identifying high potential SaaS companies has never been easier. I also love the transparency and how easy it is to connect with sellers. Sujan Patel Managing Director of Ramp Ventures I've used a few other sites in the past to buy startups and Acquire.com was by far the best experience I've had. From initial reach out, to deal terms, I was able to acquire a startup in my target range within a day. I highly recommend Acquire.com to anyone interested in purchasing SaaS companies. Gareth Cuddy Owner of iRevise Acquire.com was a great experience. Ky Pratt was truly amazing to work with. They aren't just selling a service, they are good people and care about your outcome. I would highly recommend them because they have a simple toolset and process to follow that makes each step easily executable. They invested hours of time and countless resources to help us, and we had a great experience that I don't think we would have had anywhere else. If you are accepted on their platform, I would absolutely follow their process and take advantage of all the help they provide. William Hamilton Sold SmartPath.co SaaS Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS “Favorite site to find tools and software companies” CEO of Apps Without Code “Love the transparency” Managing Director of Ramp Ventures “By far the best experience I've had.” Owner of iRevise “They aren't just selling a service, they are good people and care about your outcome.” Sold SmartPath.co “Acquire was instrumental in selling my SaaS business.” Sold TalkHiring We know SaaS acquisitions better than anyone 20+ years acquisition experience 2k+ closed acquisitions $500M+ in closed deal volume 500k+ entrepreneurs trust us rating Join now Get the best startup listings delivered to your inbox Discover new and exciting startups for sale with our weekly roundup of the best listings. FAQs How much does a SaaS company sell for? SaaS companies typically sell for a multiple of their revenue or profit. To determine the multiple, you must take account of the company’s financial performance, intellectual property, years of operation, customer demographics and concentration, competitive landscape, market conditions, and more. If SaaS startups are selling for 3x revenue on average, you would adjust that multiple up or down based on these factors. Is SaaS a good investment? SaaS companies are a good investment because of their low overheads and subscription-based business models. Being online businesses, they don’t need to buy and store stock or operate retail outlets to sell their products. SaaS businesses charge recurring fees for access to software, which makes financial performance easier to predict and manage. Equally, since SaaS businesses share similar business models, it’s much easier to spot the strong opportunities from the weaker ones, minimizing risk. Is SaaS still profitable? Generally, SaaS is very profitable. If you’re technically-minded, you can start a SaaS business with little to no investment. Your overheads are equally low. If you were capable of building the SaaS product yourself, your only costs are a domain and hosting provider. As your SaaS business grows, your overheads don’t increase at the same rate or by as much. Having a predictable revenue stream means you can hire people only when you need to and invest profits into marketing and customer support. How much does a SaaS business cost? A SaaS business can cost from a few thousand to millions of dollars. Many factors influence the cost of a SaaS business, including its financial performance, customer numbers, intellectual property, brand, and more. SaaS companies that dominate thei
+  167 | 
+  168 | --- Tool: chrome_fetch ---
+  169 | Sellers Sellers List Your Startup Create and publish your business listing to 500k+ buyers Get Acquire'd with expert tools and 24/7 customer support. Get help selling Acquisition advisory service tailored for SaaS founders Work with a SaaS specialist to get Acquire'd for the highest price and friendliest terms. Buyers Pricing Pricing Sellers Get Acquire'd with an acquisition plan tailored to your exit goals. List and sell your business with expert support. Buyers View buyer plans that connect you with founders and their startups. Connect with founders to pursue an acquisition. Resources Resources Help center How to use Acquire.com and other questions answered. Get the most out of the marketplace. Blog Learn how to buy, grow, and sell businesses. Become an acquisition expert in no time. Free SaaS valuation Ecommerce businesses for sale Profitable ecommerce businesses from vetted founders Ecommerce startup in the United States Women's Outdoor Fashion Apparel Asking price $950k (4.1x profit) Ecommerce startup in the United States Transform Existing Countertops with Pro-Grade DIY Epoxy Kits and Step-by-Step Training Asking price $474k (3.4x profit) Ecommerce startup in Canada Automotive lighting accessories marketplace with products designed to enhance vehicle visibility Asking price $850k (3.4x profit) Ecommerce startup in the United States $7M TikTok Shop Gold Star Supplement Brand - Amazon FBA - Established Creator Network - Turnkey Asking price $1.6M (1.9x profit) Ecommerce startup in the United States A fast-growing DTC brand selling viral, character-inspired heels. Asking price $150k (1.8x profit) Ecommerce startup in the United States Vintage-Style Camera Accessories DTC — $2.8M TTM Revenue, $310K Profit, Hybrid Fulfillment Asking price $500k (1.6x profit) Ecommerce startup in Taiwan Exclusive Online Distributor of German Crystal Glassware — 50–55% Margins, 5K+ Customers Asking price $499k (4.2x profit) Ecommerce startup in the United States Handcrafted 925 Sterling Silver D2C Brand — $600k TTM Revenue, $180k Profit, 20% Growth Asking price $600k (3.3x profit) Ecommerce startup in Turkey Smart inventory system using QR stickers and AI-driven app to track storage without opening boxes. Asking price $108k (2.4x profit) Continue exploring ecommerce businesses for sale Join for full access Buying Ecommerce Businesses For Sale Ecommerce businesses sell physical or digital goods through online storefronts. With tools like Shopify and WooCommerce, they can be lean, profitable, and easily scaled. When you buy an ecommerce business, you take over the brand, website, suppliers, and existing customer base—saving time on sourcing and testing. How to Buy an ecommerce Business Buying an ecommerce business on Acquire starts with browsing listings that match your interests—whether you're looking for a fast-moving consumer brand or a long-tail niche product line. What to Look for in an ecommerce Business Review product margins, fulfillment logistics, and customer acquisition costs. Check whether traffic is driven by ads, SEO, or email—and what retention tactics are in place. Some buyers want brands with automated logistics. Others look for high-traffic stores with conversion potential. Why Buying on Acquire Just Feels Better Acquire listings aren’t just startups—they’re ready-to-run businesses with real traction. You’ll find performance dashboards, seller insights, and data transparency baked into every deal. And when you're ready to make a move? You message the founder directly. That simplicity, combined with real-time deal activity, makes Acquire feel less like a marketplace—and more like an unfair advantage. Why buyers love us Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS My favorite site to find tools and software companies is Acquire.com. It's the best. I like the combination of quality and responsiveness from founders. You've done a really good job curating listings. Tara Reed CEO of Apps Without Code At Ramp Ventures we acquire 1-2 SaaS companies a year which usually requires looking at hundreds of deals. With Acquire.com identifying high potential SaaS companies has never been easier. I also love the transparency and how easy it is to connect with sellers. Sujan Patel Managing Director of Ramp Ventures I've used a few other sites in the past to buy startups and Acquire.com was by far the best experience I've had. From initial reach out, to deal terms, I was able to acquire a startup in my target range within a day. I highly recommend Acquire.com to anyone interested in purchasing SaaS companies. Gareth Cuddy Owner of iRevise Acquire.com was a great experience. Ky Pratt was truly amazing to work with. They aren't just selling a service, they are good people and care about your outcome. I would highly recommend them because they have a simple toolset and process to follow that makes each step easily executable. They invested hours of time and countless resources to help us, and we had a great experience that I don't think we would have had anywhere else. If you are accepted on their platform, I would absolutely follow their process and take advantage of all the help they provide. William Hamilton Sold SmartPath.co SaaS Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS My favorite site to find tools and software companies is Acquire.com. It's the best. I like the combination of quality and responsiveness from founders. You've done a really good job curating listings. Tara Reed CEO of Apps Without Code At Ramp Ventures we acquire 1-2 SaaS companies a year which usually requires looking at hundreds of deals. With Acquire.com identifying high potential SaaS companies has never been easier. I also love the transparency and how easy it is to connect with sellers. Sujan Patel Managing Director of Ramp Ventures I've used a few other sites in the past to buy startups and Acquire.com was by far the best experience I've had. From initial reach out, to deal terms, I was able to acquire a startup in my target range within a day. I highly recommend Acquire.com to anyone interested in purchasing SaaS companies. Gareth Cuddy Owner of iRevise Acquire.com was a great experience. Ky Pratt was truly amazing to work with. They aren't just selling a service, they are good people and care about your outcome. I would highly recommend them because they have a simple toolset and process to follow that makes each step easily executable. They invested hours of time and countless resources to help us, and we had a great experience that I don't think we would have had anywhere else. If you are accepted on their platform, I would absolutely follow their process and take advantage of all the help they provide. William Hamilton Sold SmartPath.co SaaS Acquire was instrumental in selling my SaaS business. I went out on my own at first to try to get offers without a broker, and I received 1 LOI. When I posted the business on Acquire, I got 6 LOIs, and I accepted an offer over asking. Selling a business is not easy, but if you are running a profitable, small SaaS business, there is no better place to sell it than Acquire. I had never sold a business before, and Emiley, one of their advisors, met with me at least 5 or 6 times through the process to advise me and support me to sell the business. They do a great job of getting the right eyeballs on your listing, crafting a process to build FOMO and drive up offers/offer price, and help you land the ship with a successful sale. Harris Osserman Sold TalkHiring SaaS “Favorite site to find tools and software companies” CEO of Apps Without Code “Love the transparency” Managing Director of Ramp Ventures “By far the best experience I've had.” Owner of iRevise “They aren't just selling a service, they are good people and care about your outcome.” Sold SmartPath.co “Acquire was instrumental in selling my SaaS business.” Sold TalkHiring We know ecommerce acquisitions better than anyone 20+ years acquisition experience 2k+ closed acquisitions $500M+ in closed deal volume 500k+ entrepreneurs trust us rating Join now Get the best startup listings delivered to your inbox Discover new and exciting startups for sale with our weekly roundup of the best listings. FAQs Is it worth it to buy an ecommerce business? Yes, buying an ecommerce business can be a rewarding venture. Like all acquisitions, it’s critical to examine each ecommerce business for sale carefully, paying particular attention to things like inventory management, brand, operating expenses, traffic, accounting practices, persistency of revenue, and profit. Ecommerce businesses that do well typically have strong, defensible brands, quality products, and an efficient order fulfilment process. Acquiring an ecommerce business with these attributes can be easier and faster than building one from scratch. When deciding whether to buy an ecommerce business, keep an eye out for high sales volume with minimal seasonal fluctuations to make money from day one. How much do ecommerce businesses sell for? Ecommerce businesses typically sell for 1-2x revenue or 3x profit according to our multiples report for ecommerce businesses sold in the second half of 2022. However, to determine an accurate valuation for an ecommerce business, you need to account for many different factors, including financial performance, total addressable market (TAM), brand, traffic, operating expenses, competition, and more. Ecommerce businesses that check all the right boxes may sell for above-average multiples and those with poorer performance or weaker business attributes may sell for below-average multiples. How much can you realistically make with ecommerce? Ecommerce is a booming industry expected to be worth over $4 trillion globally. As more people eschew high street stores in favor of online shopping, the opportunities in ecommerce increase. How much you can realistically make with an ecommerce business will depend on many factors including your chosen industry, competition, and your skills and available resources. Niche products may be easier to sell due to fewer competitors, but the total addressable market (TAM) is likely smaller, which will impact your sales volume. On the other hand, popular products will have a larger TAM and potential for higher sales volume, but you’ll be up against more competition. Many entrepreneurs choose to acquire an existing ecommerce business instead of building one from scratch to start making money from day one. Can I sell my ecommerce website? Yes, you can sell your ecommerce website on Acquire.com. 
+  170 | 
+  171 | --- Tool: google_search ---
+  172 | Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Videos Images Forums Shopping Short videos More Tools Search Results Your search did not match any documents Need help? Take a look at other tips for searching on Google. You can also try these searches: new songs weather today today gold rate restaurants nearby english to tamil dictionary meaning guitar price 3d hd wallpapers love quotes Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms
+  173 | 
+  174 | 
+  175 | 
+  176 | Now execute your goal: Find actual Acquire.com listings priced up to US$6,500 and extract listing URLs, asking price, revenue, profit, niche, and workload.
+......................................................................
+  [INFO]  [03:02:18.096] Time: 6.60s | Chunks: 307 | Chars out: 1270
+......................................................................
+<< RESPONSE [CALL #5 - Acquire Marketplace Hunter @ depth 1 [round 2]]  @ 03:02:18.097
+......................................................................
+    1 | {"thinking":"I need return a single JSON object. The required first step acquire_browse(0,6500) was already attempted in context and failed repeatedly. Current available tool results only show category pages with listings far above budget and no URLs for sub-$6.5k listings. Since the instruction says use tool_calls to get real data and continue if needed, I should make another attempt using the specified tools, likely acquire_browse and then fallback to chrome_fetch on filtered browse URL if needed. I do not yet have actual listings up to $6,500, so done should be false.","tool_calls":[{"tool":"acquire_browse","args":{"min_price_usd":0,"max_price_usd":6500,"sort_by":"price"}},{"tool":"acquire_browse_rag","args":{"min_price_usd":0,"max_price_usd":6500}},{"tool":"chrome_fetch","args":{"url":"https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price","wait_for":"domcontentloaded","extra_wait_ms":5000,"scroll_times":5,"max_chars":12000}}],"output":"No verified Acquire.com listings priced at or below $6,500 have been extracted yet in this run. Prior attempts timed out, and the visible category pages only exposed listings priced far above the budget. A fresh browse pass is needed to obtain actual listing URLs and details.","spawn":[],"done":false}
+......................................................................
+  [INFO]  [03:02:18.099] JSON extraction (raw): 7 candidate(s)
+  [OK]    [03:02:18.099] JSON parsed: raw candidate #1 (1270 chars)
+  [INFO]  [03:02:18.099] Round 2: 3 tool call(s). Executing...
+  [INFO]  [03:02:18.100] Executing tool: acquire_browse | args: {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+  [INFO]  [03:02:18.100] Browsing Acquire.com: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+  [INFO]  [03:02:18.101] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price
+
+  [TOOL]  [03:02:49.904] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500, "sort_by": "price"}
+          Result : === Acquire.com Browse ($0 to $6,500) ===
+[CHROME_FETCH_ERROR] https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price — Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "ht
+  [INFO]  [03:02:49.905] Executing tool: acquire_browse_rag | args: {"min_price_usd": 0, "max_price_usd": 6500}
+  [INFO]  [03:02:49.906] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+  [INFO]  [03:03:21.945] RAG chunker: 16 words -> 1 chunks from https://app.acquire.com/browse?minPrice=0&maxPrice=6500
+
+  [TOOL]  [03:03:21.946] EXECUTING: acquire_browse_rag
+          Args   : {"min_price_usd": 0, "max_price_usd": 6500}
+          Result : {"source_url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500", "total_chars": 231, "total_words": 16, "chunk_count": 1, "chunk_size": 400, "overlap": 50, "chunks": ["[CHROME_FETCH_ERROR] ht
+  [INFO]  [03:03:21.947] Executing tool: chrome_fetch | args: {"url": "https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price", "wait_for": "domcontentloaded", "extra_wait_ms": 5000, "scroll_times": 5, "max_chars": 12000}
+  [INFO]  [03:03:21.948] chrome_fetch: https://app.acquire.com/browse?minPrice=0&maxPrice=6500&sort=price

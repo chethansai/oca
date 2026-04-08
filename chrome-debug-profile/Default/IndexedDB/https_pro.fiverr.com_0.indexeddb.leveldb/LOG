@@ -1,0 +1,9 @@
+2026/03/22-18:39:35.622 5f20 Creating DB C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\https_pro.fiverr.com_0.indexeddb.leveldb since it was missing.
+2026/03/22-18:39:35.633 5f20 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\https_pro.fiverr.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/22-18:39:35.812 5f20 Manual compaction at level-0 from '\x00\x02\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x03\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/22-18:39:35.846 37b0 Manual compaction at level-0 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/22-18:40:15.018 7e90 Level-0 table #5: started
+2026/03/22-18:40:15.049 7e90 Level-0 table #5: 66739 bytes OK
+2026/03/22-18:40:15.054 7e90 Delete type=0 #3
+2026/03/22-18:40:15.054 7e90 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/22-18:40:15.088 7e90 Manual compaction at level-0 from '\x00\x09\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0a\x00\x00\x00' @ 0 : 0; will stop at (end)

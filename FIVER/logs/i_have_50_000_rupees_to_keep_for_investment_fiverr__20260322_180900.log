@@ -1,0 +1,284 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 18:09:00
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_180900.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [18:09:00.856] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:09:00.856] Max Depth : 4
+  [INFO]  [18:09:00.857] Max Agents: 20
+  [INFO]  [18:09:00.857] Model     : oca/gpt-5.4
+  [INFO]  [18:09:00.857] Started   : 18:09:00.857
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:09:00.857] Model     : oca/gpt-5.4
+  [INFO]  [18:09:00.857] Stream    : True (always)
+  [INFO]  [18:09:00.858] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:09:00.858
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [18:09:02.790] Time taken: 1.93s
+  [INFO]  [18:09:02.791] Chunks    : 15
+  [INFO]  [18:09:02.791] Chars out : 41
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:09:02.792
+······································································
+    1 | The President of India is Droupadi Murmu.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The President of India is Droupadi Murmu.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:09:02.795] Model     : oca/gpt-5.4
+  [INFO]  [18:09:02.795] Stream    : True (always)
+  [INFO]  [18:09:02.795] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:09:02.796
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [18:09:03.981] Time taken: 1.19s
+  [INFO]  [18:09:03.981] Chunks    : 40
+  [INFO]  [18:09:03.982] Chars out : 153
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:09:03.983
+······································································
+    1 | {"thinking":"The JSON contract is respected: output is a string, spawn is an empty list, and done is true.","output":"Confirmed.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'The JSON contract is respected: output is a string, spawn is an empty list, and done is true.', 'output': 'Confirmed.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/104973c8-6bdd-48dd-8943-9cf73e3496b6
+SMOKETEST 5: FAIL - Google/browser preflight
+SMOKETEST 5 DETAIL: Traceback (most recent call last):
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_180903\scripts\preflight.py", line 121, in <module>
+    main()
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_180903\scripts\preflight.py", line 75, in main
+    evidence.append(capture_pag
+SMOKETEST 6: FAIL - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: browser preflight did not complete
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [18:09:18.167] Smoketest model response: The President of India is Droupadi Murmu.
+  [INFO]  [18:09:18.167] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:09:18.168] Role  : Planner
+  [INFO]  [18:09:18.168] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:09:18.168] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:09:18.168] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:09:18.169] Model     : oca/gpt-5.4
+  [INFO]  [18:09:18.169] Stream    : True (always)
+  [INFO]  [18:09:18.169] Chars in  : 1909
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 18:09:18.169
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | No prior context.
+   27 | 
+   28 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+   29 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································
+  [INFO]  [18:09:34.517] Time taken: 16.34s
+  [INFO]  [18:09:34.518] Chunks    : 912
+  [INFO]  [18:09:34.518] Chars out : 4222
+······································································
+<< RESPONSE [CALL #3 — Planner @ depth 0]  @ 18:09:34.519
+······································································
+    1 | {
+    2 |   "thinking": "I should act as a planner only. The user wants a Fiverr-based opportunity search using smoke-test evidence first, including Google/Fiverr captures if available, to find a freelancer who can build a low-vigilance, dollar-earning project within ₹50,000 with fast ROI and day-1 earning potential. I do not have the actual smoke-test captures embedded in the prompt, so I should decompose the work into focused evidence-gathering and evaluation tasks. The key subproblems are: identify candidate business models that are low-maintenance and can earn in USD quickly; scrape Fiverr for freelancers who can deliver those within budget; optionally validate with Google evidence on demand/ROI; and synthesize the best recommendation. Since the instruction emphasizes using smoke-test evidence first, I should spawn agents specifically to collect and analyze Fiverr/Google capture evidence rather than speculate. I should not claim completion because the actual evidence has not yet been presented here.",
+    3 |   "output": "Plan to satisfy the request using smoke-test evidence first:\n\n1. Define constraints from the user:\n- Budget: ₹50,000 total investment.\n- Must be possible to outsource on Fiverr.\n- Prefer low-vigilance / low-maintenance project.\n- Goal: earn in USD.\n- Priority: faster ROI, greater ROI, ideally money from day 1.\n- Should make sense for someone based in India, where even small USD income has value.\n\n2. Best research path:\n- First inspect existing smoke-test outputs and any Google/Fiverr captures.\n- Extract candidate project types that can plausibly earn from day 1 or near day 1 with minimal oversight.\n- For each candidate, find Fiverr sellers who can deliver the setup within ₹50,000.\n- Compare by setup cost, time to launch, maintenance burden, monetization speed, and realistic ROI.\n- Recommend the top option plus 1–2 backups.\n\n3. What evidence is needed:\n- Fiverr gig captures/scrapes showing sellers, pricing, delivery, reviews, and what they will build/manage.\n- Google/search captures indicating demand and monetization feasibility for the chosen model.\n- Prefer models such as lead-gen websites, faceless short-form content pipelines, print-on-demand/Etsy setup, affiliate niche sites, rank-and-rent microsites, or digital product funnels — but only after evidence confirms fit.\n\n4. Decision criteria for final recommendation:\n- Total upfront cost <= ₹50,000.\n- Can be launched quickly.\n- Requires minimal daily involvement.\n- Can earn in dollars.\n- Faster monetization than SEO-only long-tail projects unless evidence proves otherwise.\n- Lower risk of needing constant management.\n\nAt this stage, the work is not fully satisfied because the Fiverr/Google smoke-test evidence has not yet been assembled in this conversation. The next step is to spawn narrow agents to gather and evaluate that evidence.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Evidence Research Agent",
+    7 |       "goal": "Use smoke-test outputs and Fiverr captures/scraping evidence to identify freelancers/gigs under ₹50,000 total that can build low-maintenance USD-earning projects, and extract seller name, gig URL, price, delivery time, reviews, and exact deliverables.",
+    8 |       "tools": ["task_decomposition", "agent_spawning"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Business Model Screening Agent",
+   12 |       "goal": "From smoke-test evidence first, shortlist 3-5 project types that plausibly offer fast ROI, low vigilance, and day-1 or near day-1 USD earning potential within a ₹50,000 setup budget.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "Google Demand Validation Agent",
+   17 |       "goal": "Use available Google/search captures from the smoke test to validate external demand and monetization feasibility for the shortlisted project types, focusing on faster ROI and low maintenance.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     },
+   20 |     {
+   21 |       "role": "ROI Comparison Agent",
+   22 |       "goal": "Compare the shortlisted Fiverr-deliverable business models on upfront cost, launch speed, maintenance burden, time-to-first-dollar, and expected ROI, then rank the best option for the user in India earning in USD.",
+   23 |       "tools": ["task_decomposition"]
+   24 |     }
+   25 |   ],
+   26 |   "done": false
+   27 | }
+······································································
+  [INFO]  [18:09:34.525] Parsing JSON response from Planner...
+  [INFO]  [18:09:34.525] Raw response length: 4222 chars
+  [OK]    [18:09:34.526] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I should act as a planner only. The user wants a Fiverr-based opportunity search using smoke-test evidence first, including Google/Fiverr captures if available, to find a freelancer who can build a low-vigilance, dollar-earning project within ₹50,000 with fast ROI and day-1 earning potential. I do n
+     output   : Plan to satisfy the request using smoke-test evidence first:
+
+1. Define constraints from the user:
+- Budget: ₹50,000 total investment.
+- Must be possible to outsource on Fiverr.
+- Prefer low-vigilance / low-maintenance project.
+- Goal: earn in USD.
+- Priority: faster ROI, greater ROI, ideally money 
+     done     : False
+     spawn    : 4 agent(s)
+
+  [SPAWN] [18:09:34.527] SPAWNING 4 NEW AGENT(S):
+       -> Role : Fiverr Evidence Research Agent
+          Goal : Use smoke-test outputs and Fiverr captures/scraping evidence to identify freelancers/gigs under ₹50,000 total that can build low-maintenance USD-earning projects, and extract seller name, gig URL, price, delivery time, reviews, and exact deliverables.
+          Tools: ['task_decomposition', 'agent_spawning']
+       -> Role : Business Model Screening Agent
+          Goal : From smoke-test evidence first, shortlist 3-5 project types that plausibly offer fast ROI, low vigilance, and day-1 or near day-1 USD earning potential within a ₹50,000 setup budget.
+          Tools: ['task_decomposition']
+       -> Role : Google Demand Validation Agent
+          Goal : Use available Google/search captures from the smoke test to validate external demand and monetization feasibility for the shortlisted project types, focusing on faster ROI and low maintenance.
+          Tools: ['task_decomposition']
+       -> Role : ROI Comparison Agent
+          Goal : Compare the shortlisted Fiverr-deliverable business models on upfront cost, launch speed, maintenance burden, time-to-first-dollar, and expected ROI, then rank the best option for the user in India earning in USD.
+          Tools: ['task_decomposition']
+  [OK]    [18:09:34.528] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [18:09:34.528] Agent [Planner] requested 4 child agent(s). Processing...
+  [INFO]  [18:09:34.528] Processing spawn 1/4: [Fiverr Evidence Research Agent]
+  [INFO]  [18:09:34.528] Instantiating agent #2: [Fiverr Evidence Research Agent] at depth 1
+  [INFO]  [18:09:34.528] Context built from last 1 agent output(s), 1836 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Fiverr Evidence Research Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:09:34.529] Role  : Fiverr Evidence Research Agent
+  [INFO]  [18:09:34.529] Goal  : Use smoke-test outputs and Fiverr captures/scraping evidence to identify freelancers/gigs under ₹50,000 total that can build low-maintenance USD-earning projects, and extract seller name, gig URL, price, delivery time, reviews, and exact deliverables.
+  [INFO]  [18:09:34.529] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:09:34.529] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Fiverr Evidence Research Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:09:34.529] Model     : oca/gpt-5.4
+  [INFO]  [18:09:34.529] Stream    : True (always)
+  [INFO]  [18:09:34.529] Chars in  : 3159
+······································································
+>> PROMPT [CALL #4 — Fiverr Evidence Research Agent @ depth 1]  @ 18:09:34.530
+······································································
+    1 | You are a Fiverr Evidence Research Agent.
+    2 | Your goal: Use smoke-test outputs and Fiverr captures/scraping evidence to identify freelancers/gigs under ₹50,000 total that can build low-maintenance USD-earning projects, and extract seller name, gig URL, price, delivery time, reviews, and exact deliverables.
+    3 | Available tools (conceptual): task_decomposition, agent_spawning
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the request using smoke-test evidence first:
+   25 | 
+   26 | 1. Define constraints from the user:
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Must be possible to outsource on Fiverr.
+   29 | - Prefer low-vigilance / low-maintenance project.
+   30 | - Goal: earn in USD.
+   31 | - Priority: faster ROI, greater ROI, ideally money from day 1.
+   32 | - Should make sense for someone based in India, where even small USD income has value.
+   33 | 
+   34 | 2. Best research path:
+   35 | - First inspect existing smoke-test outputs and any Google/Fiverr captures.
+   36 | - Extract candidate project types that can plausibly earn from day 1 or near day 1 with minimal oversight.
+   37 | - For each candidate, find Fiverr sellers who can deliver the setup within ₹50,000.
+   38 | - Compare by setup cost, time to launch, maintenance burden, monetization speed, and realistic ROI.
+   39 | - Recommend the top option plus 1–2 backups.
+   40 | 
+   41 | 3. What evidence is needed:
+   42 | - Fiverr gig captures/scrapes showing sellers, pricing, delivery, reviews, and what they will build/manage.
+   43 | - Google/search captures indicating demand and monetization feasibility for the chosen model.
+   44 | - Prefer models such as lead-gen websites, faceless short-form content pipelines, print-on-demand/Etsy setup, affiliate niche sites, rank-and-rent microsites, or digital product funnels — but only after evidence confirms fit.
+   45 | 
+   46 | 4. Decision criteria for final recommendation:
+   47 | - Total upfront cost <= ₹50,000.
+   48 | - Can be launched quickly.
+   49 | - Requires minimal daily involvement.
+   50 | - Can earn in dollars.
+   51 | - Faster monetization than SEO-only long-tail projects unless evidence proves otherwise.
+   52 | - Lower risk of needing constant management.
+   53 | 
+   54 | At this stage, the work is not fully satisfied because the Fiverr/Google smoke-test evidence has not yet been assembled in this conversation. The next step is to spawn narrow agents to gather and evaluate that evidence.
+   55 | 
+   56 | Now execute your goal: Use smoke-test outputs and Fiverr captures/scraping evidence to identify freelancers/gigs under ₹50,000 total that can build low-maintenance USD-earning projects, and extract seller name, gig URL, price, delivery time, reviews, and exact deliverables.
+······································································

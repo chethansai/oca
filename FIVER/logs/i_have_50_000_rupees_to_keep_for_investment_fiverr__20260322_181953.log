@@ -1,0 +1,3161 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 18:19:53
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_181953.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [18:19:53.314] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:19:53.314] Max Depth : 4
+  [INFO]  [18:19:53.314] Max Agents: 20
+  [INFO]  [18:19:53.315] Model     : oca/gpt-5.4
+  [INFO]  [18:19:53.315] Started   : 18:19:53.315
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:19:53.315] Model     : oca/gpt-5.4
+  [INFO]  [18:19:53.315] Stream    : True (always)
+  [INFO]  [18:19:53.315] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:19:53.316
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [18:19:55.291] Time taken: 1.98s
+  [INFO]  [18:19:55.292] Chunks    : 16
+  [INFO]  [18:19:55.292] Chars out : 49
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:19:55.293
+······································································
+    1 | The current President of India is Droupadi Murmu.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The current President of India is Droupadi Murmu.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:19:55.296] Model     : oca/gpt-5.4
+  [INFO]  [18:19:55.296] Stream    : True (always)
+  [INFO]  [18:19:55.297] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:19:55.297
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [18:19:56.541] Time taken: 1.24s
+  [INFO]  [18:19:56.542] Chunks    : 31
+  [INFO]  [18:19:56.542] Chars out : 130
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:19:56.543
+······································································
+    1 | {"thinking":"Returning only valid JSON with the required keys.","output":"The JSON contract is respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'Returning only valid JSON with the required keys.', 'output': 'The JSON contract is respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/8f6be7d8-a26d-4ba2-99e8-2b70b0e440c2
+SMOKETEST 5: FAIL - Google/browser preflight
+SMOKETEST 5 DETAIL: Traceback (most recent call last):
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_181956\scripts\preflight.py", line 142, in <module>
+    main()
+  File "C:\OCA PROXY\FIVER\logs\smoketestall_runtime\20260322_181956\scripts\preflight.py", line 109, in main
+    evidence.append(capture_pa
+SMOKETEST 6: FAIL - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: browser preflight did not complete
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [18:20:36.238] Smoketest model response: The current President of India is Droupadi Murmu.
+  [INFO]  [18:20:36.238] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:20:36.239] Role  : Planner
+  [INFO]  [18:20:36.239] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:20:36.240] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:20:36.240] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:20:36.242] Model     : oca/gpt-5.4
+  [INFO]  [18:20:36.242] Stream    : True (always)
+  [INFO]  [18:20:36.243] Chars in  : 1909
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 18:20:36.243
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | No prior context.
+   27 | 
+   28 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+   29 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································
+  [INFO]  [18:20:53.441] Time taken: 17.19s
+  [INFO]  [18:20:53.442] Chunks    : 981
+  [INFO]  [18:20:53.443] Chars out : 4514
+······································································
+<< RESPONSE [CALL #3 — Planner @ depth 0]  @ 18:20:53.444
+······································································
+    1 | {
+    2 |   "thinking": "I need act as a planner only, not fabricate Fiverr/Google evidence. The user explicitly wants smoke-test evidence first, including Google/Fiverr captures if available. I do not have actual captures in the provided context, only a statement that Smoketestall has run. Therefore I should decompose the request into evidence collection and evaluation tasks, prioritizing smoke-test artifacts. I should spawn narrow agents to: (1) extract smoke-test evidence and identify any Fiverr/Google captures, (2) scrape Fiverr for freelancers offering low-maintenance monetization projects within ₹50,000 budget, (3) evaluate ROI/day-1 revenue plausibility and shortlist options suited for earning in USD from India with low vigilance, and optionally (4) verify risks/feasibility. Since the required finding depends on external evidence not present here, I cannot mark done true.",
+    3 |   "output": "Plan to satisfy the goal using smoke-test evidence first:\n\n1. Establish constraints from the request\n- Budget: ₹50,000 total investment.\n- Need: A freelancer on Fiverr who can build/setup a low-vigilance project.\n- Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.\n- Currency preference: Revenue in USD.\n- Geographic logic: Even small USD returns may be meaningful in India.\n- Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.\n\n2. Sub-tasks required\n- Locate and review smoke-test artifacts already produced.\n- Extract any Google/Fiverr screenshots/captures and scraped listings.\n- Identify business models that plausibly require minimal ongoing vigilance.\n- Filter Fiverr providers whose pricing fits within ₹50,000.\n- Assess whether their offering can realistically start generating revenue from day 1 or near day 1.\n- Rank by likely ROI speed, maintenance burden, and USD earning suitability.\n\n3. Key evaluation criteria for the eventual shortlist\n- Total upfront cost <= ₹50,000.\n- Low ongoing management after setup.\n- Revenue path in USD.\n- Faster time-to-first-dollar.\n- Low reliance on constant ad spend or daily operations.\n- Not obviously saturated or dependent on unrealistic promises.\n\n4. Most likely candidate categories to investigate on Fiverr\n- Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.\n- Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.\n- Affiliate niche website with SEO content + program integration.\n- Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.\n- Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.\n- Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.\n- Lead generation website/rank-and-rent can have high ROI but generally not day-1.\n\n5. Expected deliverable after evidence collection\n- A table of Fiverr sellers with:\n  - gig title\n  - price in INR/USD\n  - delivery scope\n  - proof from captures/scraping\n  - whether budget fits\n  - maintenance level\n  - realistic time to first revenue\n  - ROI/risk notes\n- Final recommendation of the best low-vigilance USD-earning project under ₹50,000.\n\nCurrent status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Smoke-Test Evidence Extractor",
+    7 |       "goal": "Review Smoketestall outputs and extract all relevant evidence, prioritizing Google and Fiverr captures/screenshots, scraped listings, URLs, prices, and any notes related to low-maintenance online income projects.",
+    8 |       "tools": ["task_decomposition"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Fiverr Scraping Analyst",
+   12 |       "goal": "From available Fiverr captures/scrapes, identify freelancers offering setup of low-vigilance USD-earning projects within a total budget of ₹50,000, and compile structured evidence: seller name, gig title, pricing, deliverables, links, and screenshots/capture references.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "ROI Feasibility Evaluator",
+   17 |       "goal": "Assess the scraped Fiverr project types for realistic day-1 or fastest possible ROI, low maintenance, and suitability for earning in USD from India; rank options and flag unrealistic claims.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     }
+   20 |   ],
+   21 |   "done": false
+   22 | }
+······································································
+  [INFO]  [18:20:53.464] Parsing JSON response from Planner...
+  [INFO]  [18:20:53.464] Raw response length: 4514 chars
+  [OK]    [18:20:53.465] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I need act as a planner only, not fabricate Fiverr/Google evidence. The user explicitly wants smoke-test evidence first, including Google/Fiverr captures if available. I do not have actual captures in the provided context, only a statement that Smoketestall has run. Therefore I should decompose the 
+     output   : Plan to satisfy the goal using smoke-test evidence first:
+
+1. Establish constraints from the request
+- Budget: ₹50,000 total investment.
+- Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+- Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+- Curre
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [18:20:53.469] SPAWNING 3 NEW AGENT(S):
+       -> Role : Smoke-Test Evidence Extractor
+          Goal : Review Smoketestall outputs and extract all relevant evidence, prioritizing Google and Fiverr captures/screenshots, scraped listings, URLs, prices, and any notes related to low-maintenance online income projects.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Scraping Analyst
+          Goal : From available Fiverr captures/scrapes, identify freelancers offering setup of low-vigilance USD-earning projects within a total budget of ₹50,000, and compile structured evidence: seller name, gig title, pricing, deliverables, links, and screenshots/capture references.
+          Tools: ['task_decomposition']
+       -> Role : ROI Feasibility Evaluator
+          Goal : Assess the scraped Fiverr project types for realistic day-1 or fastest possible ROI, low maintenance, and suitability for earning in USD from India; rank options and flag unrealistic claims.
+          Tools: ['task_decomposition']
+  [OK]    [18:20:53.473] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [18:20:53.473] Agent [Planner] requested 3 child agent(s). Processing...
+  [INFO]  [18:20:53.473] Processing spawn 1/3: [Smoke-Test Evidence Extractor]
+  [INFO]  [18:20:53.474] Instantiating agent #2: [Smoke-Test Evidence Extractor] at depth 1
+  [INFO]  [18:20:53.475] Context built from last 1 agent output(s), 2542 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Smoke-Test Evidence Extractor  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:20:53.482] Role  : Smoke-Test Evidence Extractor
+  [INFO]  [18:20:53.482] Goal  : Review Smoketestall outputs and extract all relevant evidence, prioritizing Google and Fiverr captures/screenshots, scraped listings, URLs, prices, and any notes related to low-maintenance online income projects.
+  [INFO]  [18:20:53.483] Tools : ['task_decomposition']
+  [INFO]  [18:20:53.484] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Smoke-Test Evidence Extractor @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:20:53.487] Model     : oca/gpt-5.4
+  [INFO]  [18:20:53.487] Stream    : True (always)
+  [INFO]  [18:20:53.489] Chars in  : 3770
+······································································
+>> PROMPT [CALL #4 — Smoke-Test Evidence Extractor @ depth 1]  @ 18:20:53.490
+······································································
+    1 | You are a Smoke-Test Evidence Extractor.
+    2 | Your goal: Review Smoketestall outputs and extract all relevant evidence, prioritizing Google and Fiverr captures/screenshots, scraped listings, URLs, prices, and any notes related to low-maintenance online income projects.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Establish constraints from the request
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+   29 | - Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+   30 | - Currency preference: Revenue in USD.
+   31 | - Geographic logic: Even small USD returns may be meaningful in India.
+   32 | - Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.
+   33 | 
+   34 | 2. Sub-tasks required
+   35 | - Locate and review smoke-test artifacts already produced.
+   36 | - Extract any Google/Fiverr screenshots/captures and scraped listings.
+   37 | - Identify business models that plausibly require minimal ongoing vigilance.
+   38 | - Filter Fiverr providers whose pricing fits within ₹50,000.
+   39 | - Assess whether their offering can realistically start generating revenue from day 1 or near day 1.
+   40 | - Rank by likely ROI speed, maintenance burden, and USD earning suitability.
+   41 | 
+   42 | 3. Key evaluation criteria for the eventual shortlist
+   43 | - Total upfront cost <= ₹50,000.
+   44 | - Low ongoing management after setup.
+   45 | - Revenue path in USD.
+   46 | - Faster time-to-first-dollar.
+   47 | - Low reliance on constant ad spend or daily operations.
+   48 | - Not obviously saturated or dependent on unrealistic promises.
+   49 | 
+   50 | 4. Most likely candidate categories to investigate on Fiverr
+   51 | - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.
+   52 | - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.
+   53 | - Affiliate niche website with SEO content + program integration.
+   54 | - Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.
+   55 | - Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.
+   56 | - Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.
+   57 | - Lead generation website/rank-and-rent can have high ROI but generally not day-1.
+   58 | 
+   59 | 5. Expected deliverable after evidence collection
+   60 | - A table of Fiverr sellers with:
+   61 |   - gig title
+   62 |   - price in INR/USD
+   63 |   - delivery scope
+   64 |   - proof from captures/scraping
+   65 |   - whether budget fits
+   66 |   - maintenance level
+   67 |   - realistic time to first revenue
+   68 |   - ROI/risk notes
+   69 | - Final recommendation of the best low-vigilance USD-earning project under ₹50,000.
+   70 | 
+   71 | Current status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.
+   72 | 
+   73 | Now execute your goal: Review Smoketestall outputs and extract all relevant evidence, prioritizing Google and Fiverr captures/screenshots, scraped listings, URLs, prices, and any notes related to low-maintenance online income projects.
+······································································
+  [INFO]  [18:21:08.992] Time taken: 15.48s
+  [INFO]  [18:21:08.992] Chunks    : 938
+  [INFO]  [18:21:08.993] Chars out : 4367
+······································································
+<< RESPONSE [CALL #4 — Smoke-Test Evidence Extractor @ depth 1]  @ 18:21:08.993
+······································································
+    1 | {
+    2 |   "thinking": "I need to extract evidence from Smoketestall outputs, but the current context only includes the planner summary and no actual smoketest artifacts, screenshots, scraped listings, URLs, or captured outputs. Since I cannot invent evidence, I must report that no direct smoke-test evidence is present in the provided context and request targeted retrieval through narrowly scoped agents. I should prioritize Google and Fiverr capture retrieval and any scraped listing extraction relevant to low-maintenance online income projects.",
+    3 |   "output": "Smoke-test evidence extraction status:\n\n1. Evidence available in current context\n- No actual Smoketestall outputs were provided.\n- No Google screenshots/captures were included.\n- No Fiverr screenshots/captures were included.\n- No scraped listings, seller profiles, gig URLs, or pricing rows were included.\n- No artifact filenames, OCR text, or image references were provided.\n\n2. What can be extracted from the current context only\n- Budget constraint mentioned: ₹50,000 total investment.\n- Platform preference: Fiverr freelancer to build/setup a low-vigilance project.\n- Revenue preference: USD-denominated earnings.\n- Desired business traits:\n  - low ongoing maintenance\n  - faster ROI / faster time-to-first-dollar\n  - preferably capable of earning from day 1 if possible\n- Candidate project categories noted in planning context:\n  - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings\n  - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad\n  - Affiliate niche website with SEO content + affiliate integration\n  - Amazon KDP setup\n- Categories flagged as weaker fit:\n  - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance\n  - Dropshipping: usually not low-vigilance, often requires ad/order monitoring\n  - Lead generation / rank-and-rent: potentially high ROI but generally not day-1\n\n3. Missing evidence that still needs extraction from Smoketestall\nPriority 1:\n- Google search captures/screenshots showing market demand, project ideas, or service queries\n- Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages\n\nPriority 2:\n- Scraped Fiverr listing rows\n- Gig URLs and seller profile URLs\n- Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)\n- Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing\n\nPriority 3:\n- Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs\n- Any comparison data across categories under the ₹50,000 budget\n\n4. Current extractable findings relevant to low-maintenance online income projects\nBecause no actual smoke-test outputs are present, there are no verified findings yet for:\n- Fiverr seller identities\n- Exact gig prices\n- Exact URLs\n- Actual screenshots/captures\n- Scraped listing evidence\n- Verified low-maintenance notes from artifacts\n\n5. Extraction conclusion\n- No direct smoke-test evidence could be extracted from the supplied context.\n- To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.\n- Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Smoke-Test Artifact Locator",
+    7 |       "goal": "Find and enumerate all Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files related to Google and Fiverr.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     },
+   12 |     {
+   13 |       "role": "Fiverr Evidence Extractor",
+   14 |       "goal": "Review all Smoketestall Fiverr captures and scraped listings; extract seller names, gig titles, prices, package details, delivery times, ratings, URLs, and notes about low-maintenance online income setups under ₹50,000.",
+   15 |       "tools": [
+   16 |         "task_decomposition"
+   17 |       ]
+   18 |     },
+   19 |     {
+   20 |       "role": "Google Capture Extractor",
+   21 |       "goal": "Review all Smoketestall Google search captures and extract search queries, visible result titles, snippets, URLs, and any evidence relevant to low-maintenance USD-earning online business ideas.",
+   22 |       "tools": [
+   23 |         "task_decomposition"
+   24 |       ]
+   25 |     }
+   26 |   ],
+   27 |   "done": false
+   28 | }
+······································································
+  [INFO]  [18:21:08.996] Parsing JSON response from Smoke-Test Evidence Extractor...
+  [INFO]  [18:21:08.996] Raw response length: 4367 chars
+  [OK]    [18:21:08.996] JSON parsed directly
+
+  [PARSED] RESULT for [Smoke-Test Evidence Extractor]:
+     thinking : I need to extract evidence from Smoketestall outputs, but the current context only includes the planner summary and no actual smoketest artifacts, screenshots, scraped listings, URLs, or captured outputs. Since I cannot invent evidence, I must report that no direct smoke-test evidence is present in 
+     output   : Smoke-test evidence extraction status:
+
+1. Evidence available in current context
+- No actual Smoketestall outputs were provided.
+- No Google screenshots/captures were included.
+- No Fiverr screenshots/captures were included.
+- No scraped listings, seller profiles, gig URLs, or pricing rows were incl
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [18:21:08.997] SPAWNING 3 NEW AGENT(S):
+       -> Role : Smoke-Test Artifact Locator
+          Goal : Find and enumerate all Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files related to Google and Fiverr.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Evidence Extractor
+          Goal : Review all Smoketestall Fiverr captures and scraped listings; extract seller names, gig titles, prices, package details, delivery times, ratings, URLs, and notes about low-maintenance online income setups under ₹50,000.
+          Tools: ['task_decomposition']
+       -> Role : Google Capture Extractor
+          Goal : Review all Smoketestall Google search captures and extract search queries, visible result titles, snippets, URLs, and any evidence relevant to low-maintenance USD-earning online business ideas.
+          Tools: ['task_decomposition']
+  [OK]    [18:21:08.997] Agent #2 [Smoke-Test Evidence Extractor] completed. Output stored.
+  [INFO]  [18:21:08.997] Agent [Smoke-Test Evidence Extractor] requested 3 child agent(s). Processing...
+  [INFO]  [18:21:08.997] Processing spawn 1/3: [Smoke-Test Artifact Locator]
+  [INFO]  [18:21:08.998] Instantiating agent #3: [Smoke-Test Artifact Locator] at depth 2
+  [INFO]  [18:21:08.998] Context built from last 2 agent output(s), 5351 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Smoke-Test Artifact Locator  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:08.998] Role  : Smoke-Test Artifact Locator
+  [INFO]  [18:21:08.998] Goal  : Find and enumerate all Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files related to Google and Fiverr.
+  [INFO]  [18:21:08.998] Tools : ['task_decomposition']
+  [INFO]  [18:21:08.998] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — Smoke-Test Artifact Locator @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:08.999] Model     : oca/gpt-5.4
+  [INFO]  [18:21:08.999] Stream    : True (always)
+  [INFO]  [18:21:08.999] Chars in  : 6465
+······································································
+>> PROMPT [CALL #5 — Smoke-Test Artifact Locator @ depth 2]  @ 18:21:08.999
+······································································
+    1 | You are a Smoke-Test Artifact Locator.
+    2 | Your goal: Find and enumerate all Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files related to Google and Fiverr.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Establish constraints from the request
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+   29 | - Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+   30 | - Currency preference: Revenue in USD.
+   31 | - Geographic logic: Even small USD returns may be meaningful in India.
+   32 | - Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.
+   33 | 
+   34 | 2. Sub-tasks required
+   35 | - Locate and review smoke-test artifacts already produced.
+   36 | - Extract any Google/Fiverr screenshots/captures and scraped listings.
+   37 | - Identify business models that plausibly require minimal ongoing vigilance.
+   38 | - Filter Fiverr providers whose pricing fits within ₹50,000.
+   39 | - Assess whether their offering can realistically start generating revenue from day 1 or near day 1.
+   40 | - Rank by likely ROI speed, maintenance burden, and USD earning suitability.
+   41 | 
+   42 | 3. Key evaluation criteria for the eventual shortlist
+   43 | - Total upfront cost <= ₹50,000.
+   44 | - Low ongoing management after setup.
+   45 | - Revenue path in USD.
+   46 | - Faster time-to-first-dollar.
+   47 | - Low reliance on constant ad spend or daily operations.
+   48 | - Not obviously saturated or dependent on unrealistic promises.
+   49 | 
+   50 | 4. Most likely candidate categories to investigate on Fiverr
+   51 | - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.
+   52 | - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.
+   53 | - Affiliate niche website with SEO content + program integration.
+   54 | - Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.
+   55 | - Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.
+   56 | - Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.
+   57 | - Lead generation website/rank-and-rent can have high ROI but generally not day-1.
+   58 | 
+   59 | 5. Expected deliverable after evidence collection
+   60 | - A table of Fiverr sellers with:
+   61 |   - gig title
+   62 |   - price in INR/USD
+   63 |   - delivery scope
+   64 |   - proof from captures/scraping
+   65 |   - whether budget fits
+   66 |   - maintenance level
+   67 |   - realistic time to first revenue
+   68 |   - ROI/risk notes
+   69 | - Final recommendation of the best low-vigilance USD-earning project under ₹50,000.
+   70 | 
+   71 | Current status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.
+   72 | 
+   73 | [Smoke-Test Evidence Extractor @ depth 1]: Smoke-test evidence extraction status:
+   74 | 
+   75 | 1. Evidence available in current context
+   76 | - No actual Smoketestall outputs were provided.
+   77 | - No Google screenshots/captures were included.
+   78 | - No Fiverr screenshots/captures were included.
+   79 | - No scraped listings, seller profiles, gig URLs, or pricing rows were included.
+   80 | - No artifact filenames, OCR text, or image references were provided.
+   81 | 
+   82 | 2. What can be extracted from the current context only
+   83 | - Budget constraint mentioned: ₹50,000 total investment.
+   84 | - Platform preference: Fiverr freelancer to build/setup a low-vigilance project.
+   85 | - Revenue preference: USD-denominated earnings.
+   86 | - Desired business traits:
+   87 |   - low ongoing maintenance
+   88 |   - faster ROI / faster time-to-first-dollar
+   89 |   - preferably capable of earning from day 1 if possible
+   90 | - Candidate project categories noted in planning context:
+   91 |   - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings
+   92 |   - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad
+   93 |   - Affiliate niche website with SEO content + affiliate integration
+   94 |   - Amazon KDP setup
+   95 | - Categories flagged as weaker fit:
+   96 |   - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance
+   97 |   - Dropshipping: usually not low-vigilance, often requires ad/order monitoring
+   98 |   - Lead generation / rank-and-rent: potentially high ROI but generally not day-1
+   99 | 
+  100 | 3. Missing evidence that still needs extraction from Smoketestall
+  101 | Priority 1:
+  102 | - Google search captures/screenshots showing market demand, project ideas, or service queries
+  103 | - Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages
+  104 | 
+  105 | Priority 2:
+  106 | - Scraped Fiverr listing rows
+  107 | - Gig URLs and seller profile URLs
+  108 | - Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)
+  109 | - Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing
+  110 | 
+  111 | Priority 3:
+  112 | - Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs
+  113 | - Any comparison data across categories under the ₹50,000 budget
+  114 | 
+  115 | 4. Current extractable findings relevant to low-maintenance online income projects
+  116 | Because no actual smoke-test outputs are present, there are no verified findings yet for:
+  117 | - Fiverr seller identities
+  118 | - Exact gig prices
+  119 | - Exact URLs
+  120 | - Actual screenshots/captures
+  121 | - Scraped listing evidence
+  122 | - Verified low-maintenance notes from artifacts
+  123 | 
+  124 | 5. Extraction conclusion
+  125 | - No direct smoke-test evidence could be extracted from the supplied context.
+  126 | - To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.
+  127 | - Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.
+  128 | 
+  129 | Now execute your goal: Find and enumerate all Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files related to Google and Fiverr.
+······································································
+  [INFO]  [18:21:15.868] Time taken: 6.86s
+  [INFO]  [18:21:15.868] Chunks    : 400
+  [INFO]  [18:21:15.868] Chars out : 1971
+······································································
+<< RESPONSE [CALL #5 — Smoke-Test Artifact Locator @ depth 2]  @ 18:21:15.869
+······································································
+    1 | {
+    2 |   "thinking": "I cannot access the filesystem or inspect actual Smoketestall outputs from the provided context. The context explicitly states that no artifact filenames, screenshots, OCR text, HTML exports, or scraped result files were included. Therefore I cannot truthfully enumerate existing artifacts. The correct action is to report that no artifacts are presently visible in-context and request a narrow follow-up agent to locate files in the underlying workspace or output directories.",
+    3 |   "output": "Enumeration result from currently provided context:\n\n1. Smoketestall artifacts found: none visible in context.\n2. Google-related artifacts found: none visible in context.\n3. Fiverr-related artifacts found: none visible in context.\n4. Screenshot files found: none provided.\n5. HTML export files found: none provided.\n6. OCR text files found: none provided.\n7. Scraped result files found: none provided.\n8. Artifact filenames/paths found: none provided.\n\nWhat is known from context:\n- The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.\n- Priority targets are Google and Fiverr evidence.\n- Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.\n\nConclusion:\n- I cannot enumerate actual artifacts without access to the underlying workspace/output directories.\n- The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Filesystem Artifact Finder",
+    7 |       "goal": "Search the workspace and Smoketestall output directories for all artifact files, then list exact paths for screenshots, HTML exports, OCR text, and scraped result files, prioritizing Google- and Fiverr-related items.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     }
+   12 |   ],
+   13 |   "done": false
+   14 | }
+······································································
+  [INFO]  [18:21:15.872] Parsing JSON response from Smoke-Test Artifact Locator...
+  [INFO]  [18:21:15.873] Raw response length: 1971 chars
+  [OK]    [18:21:15.873] JSON parsed directly
+
+  [PARSED] RESULT for [Smoke-Test Artifact Locator]:
+     thinking : I cannot access the filesystem or inspect actual Smoketestall outputs from the provided context. The context explicitly states that no artifact filenames, screenshots, OCR text, HTML exports, or scraped result files were included. Therefore I cannot truthfully enumerate existing artifacts. The corre
+     output   : Enumeration result from currently provided context:
+
+1. Smoketestall artifacts found: none visible in context.
+2. Google-related artifacts found: none visible in context.
+3. Fiverr-related artifacts found: none visible in context.
+4. Screenshot files found: none provided.
+5. HTML export files found:
+     done     : False
+     spawn    : 1 agent(s)
+
+  [SPAWN] [18:21:15.874] SPAWNING 1 NEW AGENT(S):
+       -> Role : Filesystem Artifact Finder
+          Goal : Search the workspace and Smoketestall output directories for all artifact files, then list exact paths for screenshots, HTML exports, OCR text, and scraped result files, prioritizing Google- and Fiverr-related items.
+          Tools: ['task_decomposition']
+  [OK]    [18:21:15.874] Agent #3 [Smoke-Test Artifact Locator] completed. Output stored.
+  [INFO]  [18:21:15.874] Agent [Smoke-Test Artifact Locator] requested 1 child agent(s). Processing...
+  [INFO]  [18:21:15.874] Processing spawn 1/1: [Filesystem Artifact Finder]
+  [INFO]  [18:21:15.874] Instantiating agent #4: [Filesystem Artifact Finder] at depth 3
+  [INFO]  [18:21:15.874] Context built from last 3 agent output(s), 6455 chars
+
+══════════════════════════════════════════════════════════════════════
+        🤖 AGENT: Filesystem Artifact Finder  [depth=3]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:15.875] Role  : Filesystem Artifact Finder
+  [INFO]  [18:21:15.875] Goal  : Search the workspace and Smoketestall output directories for all artifact files, then list exact paths for screenshots, HTML exports, OCR text, and scraped result files, prioritizing Google- and Fiverr-related items.
+  [INFO]  [18:21:15.875] Tools : ['task_decomposition']
+  [INFO]  [18:21:15.875] Depth : 3
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #6 — Filesystem Artifact Finder @ depth 3
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:15.875] Model     : oca/gpt-5.4
+  [INFO]  [18:21:15.875] Stream    : True (always)
+  [INFO]  [18:21:15.875] Chars in  : 7688
+······································································
+>> PROMPT [CALL #6 — Filesystem Artifact Finder @ depth 3]  @ 18:21:15.875
+······································································
+    1 | You are a Filesystem Artifact Finder.
+    2 | Your goal: Search the workspace and Smoketestall output directories for all artifact files, then list exact paths for screenshots, HTML exports, OCR text, and scraped result files, prioritizing Google- and Fiverr-related items.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Establish constraints from the request
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+   29 | - Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+   30 | - Currency preference: Revenue in USD.
+   31 | - Geographic logic: Even small USD returns may be meaningful in India.
+   32 | - Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.
+   33 | 
+   34 | 2. Sub-tasks required
+   35 | - Locate and review smoke-test artifacts already produced.
+   36 | - Extract any Google/Fiverr screenshots/captures and scraped listings.
+   37 | - Identify business models that plausibly require minimal ongoing vigilance.
+   38 | - Filter Fiverr providers whose pricing fits within ₹50,000.
+   39 | - Assess whether their offering can realistically start generating revenue from day 1 or near day 1.
+   40 | - Rank by likely ROI speed, maintenance burden, and USD earning suitability.
+   41 | 
+   42 | 3. Key evaluation criteria for the eventual shortlist
+   43 | - Total upfront cost <= ₹50,000.
+   44 | - Low ongoing management after setup.
+   45 | - Revenue path in USD.
+   46 | - Faster time-to-first-dollar.
+   47 | - Low reliance on constant ad spend or daily operations.
+   48 | - Not obviously saturated or dependent on unrealistic promises.
+   49 | 
+   50 | 4. Most likely candidate categories to investigate on Fiverr
+   51 | - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.
+   52 | - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.
+   53 | - Affiliate niche website with SEO content + program integration.
+   54 | - Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.
+   55 | - Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.
+   56 | - Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.
+   57 | - Lead generation website/rank-and-rent can have high ROI but generally not day-1.
+   58 | 
+   59 | 5. Expected deliverable after evidence collection
+   60 | - A table of Fiverr sellers with:
+   61 |   - gig title
+   62 |   - price in INR/USD
+   63 |   - delivery scope
+   64 |   - proof from captures/scraping
+   65 |   - whether budget fits
+   66 |   - maintenance level
+   67 |   - realistic time to first revenue
+   68 |   - ROI/risk notes
+   69 | - Final recommendation of the best low-vigilance USD-earning project under ₹50,000.
+   70 | 
+   71 | Current status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.
+   72 | 
+   73 | [Smoke-Test Evidence Extractor @ depth 1]: Smoke-test evidence extraction status:
+   74 | 
+   75 | 1. Evidence available in current context
+   76 | - No actual Smoketestall outputs were provided.
+   77 | - No Google screenshots/captures were included.
+   78 | - No Fiverr screenshots/captures were included.
+   79 | - No scraped listings, seller profiles, gig URLs, or pricing rows were included.
+   80 | - No artifact filenames, OCR text, or image references were provided.
+   81 | 
+   82 | 2. What can be extracted from the current context only
+   83 | - Budget constraint mentioned: ₹50,000 total investment.
+   84 | - Platform preference: Fiverr freelancer to build/setup a low-vigilance project.
+   85 | - Revenue preference: USD-denominated earnings.
+   86 | - Desired business traits:
+   87 |   - low ongoing maintenance
+   88 |   - faster ROI / faster time-to-first-dollar
+   89 |   - preferably capable of earning from day 1 if possible
+   90 | - Candidate project categories noted in planning context:
+   91 |   - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings
+   92 |   - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad
+   93 |   - Affiliate niche website with SEO content + affiliate integration
+   94 |   - Amazon KDP setup
+   95 | - Categories flagged as weaker fit:
+   96 |   - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance
+   97 |   - Dropshipping: usually not low-vigilance, often requires ad/order monitoring
+   98 |   - Lead generation / rank-and-rent: potentially high ROI but generally not day-1
+   99 | 
+  100 | 3. Missing evidence that still needs extraction from Smoketestall
+  101 | Priority 1:
+  102 | - Google search captures/screenshots showing market demand, project ideas, or service queries
+  103 | - Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages
+  104 | 
+  105 | Priority 2:
+  106 | - Scraped Fiverr listing rows
+  107 | - Gig URLs and seller profile URLs
+  108 | - Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)
+  109 | - Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing
+  110 | 
+  111 | Priority 3:
+  112 | - Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs
+  113 | - Any comparison data across categories under the ₹50,000 budget
+  114 | 
+  115 | 4. Current extractable findings relevant to low-maintenance online income projects
+  116 | Because no actual smoke-test outputs are present, there are no verified findings yet for:
+  117 | - Fiverr seller identities
+  118 | - Exact gig prices
+  119 | - Exact URLs
+  120 | - Actual screenshots/captures
+  121 | - Scraped listing evidence
+  122 | - Verified low-maintenance notes from artifacts
+  123 | 
+  124 | 5. Extraction conclusion
+  125 | - No direct smoke-test evidence could be extracted from the supplied context.
+  126 | - To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.
+  127 | - Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.
+  128 | 
+  129 | [Smoke-Test Artifact Locator @ depth 2]: Enumeration result from currently provided context:
+  130 | 
+  131 | 1. Smoketestall artifacts found: none visible in context.
+  132 | 2. Google-related artifacts found: none visible in context.
+  133 | 3. Fiverr-related artifacts found: none visible in context.
+  134 | 4. Screenshot files found: none provided.
+  135 | 5. HTML export files found: none provided.
+  136 | 6. OCR text files found: none provided.
+  137 | 7. Scraped result files found: none provided.
+  138 | 8. Artifact filenames/paths found: none provided.
+  139 | 
+  140 | What is known from context:
+  141 | - The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.
+  142 | - Priority targets are Google and Fiverr evidence.
+  143 | - Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.
+  144 | 
+  145 | Conclusion:
+  146 | - I cannot enumerate actual artifacts without access to the underlying workspace/output directories.
+  147 | - The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.
+  148 | 
+  149 | Now execute your goal: Search the workspace and Smoketestall output directories for all artifact files, then list exact paths for screenshots, HTML exports, OCR text, and scraped result files, prioritizing Google- and Fiverr-related items.
+······································································
+  [INFO]  [18:21:21.161] Time taken: 5.28s
+  [INFO]  [18:21:21.161] Chunks    : 300
+  [INFO]  [18:21:21.162] Chars out : 1522
+······································································
+<< RESPONSE [CALL #6 — Filesystem Artifact Finder @ depth 3]  @ 18:21:21.162
+······································································
+    1 | {
+    2 |   "thinking": "I cannot actually inspect the filesystem from the provided context. The prior agents already established that no workspace listing, directory tree, filenames, or artifact paths were included in the conversation. Therefore I cannot truthfully enumerate exact paths without filesystem access. The correct outcome is to report that no artifact paths are discoverable from the available context and mark the task incomplete.",
+    3 |   "output": "Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.\n\nCurrent verified findings:\n- Screenshots: no exact paths available from context\n- HTML exports: no exact paths available from context\n- OCR text files: no exact paths available from context\n- Scraped result files: no exact paths available from context\n- Google-related artifacts: none discoverable from context\n- Fiverr-related artifacts: none discoverable from context\n\nWhat was checked based on prior context:\n- No Smoketestall output directory listing was provided\n- No workspace directory listing was provided\n- No filenames or absolute/relative paths were provided\n- No screenshot/image references were provided\n- No HTML export filenames were provided\n- No OCR text filenames were provided\n- No scraped JSON/CSV/TXT/NDJSON result filenames were provided\n\nTherefore, there are currently no exact paths I can report truthfully.",
+    4 |   "spawn": [],
+    5 |   "done": false
+    6 | }
+······································································
+  [INFO]  [18:21:21.163] Parsing JSON response from Filesystem Artifact Finder...
+  [INFO]  [18:21:21.163] Raw response length: 1522 chars
+  [OK]    [18:21:21.163] JSON parsed directly
+
+  [PARSED] RESULT for [Filesystem Artifact Finder]:
+     thinking : I cannot actually inspect the filesystem from the provided context. The prior agents already established that no workspace listing, directory tree, filenames, or artifact paths were included in the conversation. Therefore I cannot truthfully enumerate exact paths without filesystem access. The corre
+     output   : Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+
+Current verified findings:
+- Screenshots: no exact paths available from context
+- HTML exports: no exact paths avail
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [18:21:21.164] Agent #4 [Filesystem Artifact Finder] completed. Output stored.
+  [INFO]  [18:21:21.164] Agent [Filesystem Artifact Finder] did not spawn any children.
+  [INFO]  [18:21:21.165] Processing spawn 2/3: [Fiverr Evidence Extractor]
+  [INFO]  [18:21:21.165] Instantiating agent #5: [Fiverr Evidence Extractor] at depth 2
+  [INFO]  [18:21:21.165] Context built from last 4 agent output(s), 7512 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Fiverr Evidence Extractor  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:21.166] Role  : Fiverr Evidence Extractor
+  [INFO]  [18:21:21.166] Goal  : Review all Smoketestall Fiverr captures and scraped listings; extract seller names, gig titles, prices, package details, delivery times, ratings, URLs, and notes about low-maintenance online income setups under ₹50,000.
+  [INFO]  [18:21:21.167] Tools : ['task_decomposition']
+  [INFO]  [18:21:21.167] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #7 — Fiverr Evidence Extractor @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:21.168] Model     : oca/gpt-5.4
+  [INFO]  [18:21:21.168] Stream    : True (always)
+  [INFO]  [18:21:21.169] Chars in  : 8750
+······································································
+>> PROMPT [CALL #7 — Fiverr Evidence Extractor @ depth 2]  @ 18:21:21.169
+······································································
+    1 | You are a Fiverr Evidence Extractor.
+    2 | Your goal: Review all Smoketestall Fiverr captures and scraped listings; extract seller names, gig titles, prices, package details, delivery times, ratings, URLs, and notes about low-maintenance online income setups under ₹50,000.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Establish constraints from the request
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+   29 | - Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+   30 | - Currency preference: Revenue in USD.
+   31 | - Geographic logic: Even small USD returns may be meaningful in India.
+   32 | - Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.
+   33 | 
+   34 | 2. Sub-tasks required
+   35 | - Locate and review smoke-test artifacts already produced.
+   36 | - Extract any Google/Fiverr screenshots/captures and scraped listings.
+   37 | - Identify business models that plausibly require minimal ongoing vigilance.
+   38 | - Filter Fiverr providers whose pricing fits within ₹50,000.
+   39 | - Assess whether their offering can realistically start generating revenue from day 1 or near day 1.
+   40 | - Rank by likely ROI speed, maintenance burden, and USD earning suitability.
+   41 | 
+   42 | 3. Key evaluation criteria for the eventual shortlist
+   43 | - Total upfront cost <= ₹50,000.
+   44 | - Low ongoing management after setup.
+   45 | - Revenue path in USD.
+   46 | - Faster time-to-first-dollar.
+   47 | - Low reliance on constant ad spend or daily operations.
+   48 | - Not obviously saturated or dependent on unrealistic promises.
+   49 | 
+   50 | 4. Most likely candidate categories to investigate on Fiverr
+   51 | - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.
+   52 | - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.
+   53 | - Affiliate niche website with SEO content + program integration.
+   54 | - Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.
+   55 | - Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.
+   56 | - Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.
+   57 | - Lead generation website/rank-and-rent can have high ROI but generally not day-1.
+   58 | 
+   59 | 5. Expected deliverable after evidence collection
+   60 | - A table of Fiverr sellers with:
+   61 |   - gig title
+   62 |   - price in INR/USD
+   63 |   - delivery scope
+   64 |   - proof from captures/scraping
+   65 |   - whether budget fits
+   66 |   - maintenance level
+   67 |   - realistic time to first revenue
+   68 |   - ROI/risk notes
+   69 | - Final recommendation of the best low-vigilance USD-earning project under ₹50,000.
+   70 | 
+   71 | Current status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.
+   72 | 
+   73 | [Smoke-Test Evidence Extractor @ depth 1]: Smoke-test evidence extraction status:
+   74 | 
+   75 | 1. Evidence available in current context
+   76 | - No actual Smoketestall outputs were provided.
+   77 | - No Google screenshots/captures were included.
+   78 | - No Fiverr screenshots/captures were included.
+   79 | - No scraped listings, seller profiles, gig URLs, or pricing rows were included.
+   80 | - No artifact filenames, OCR text, or image references were provided.
+   81 | 
+   82 | 2. What can be extracted from the current context only
+   83 | - Budget constraint mentioned: ₹50,000 total investment.
+   84 | - Platform preference: Fiverr freelancer to build/setup a low-vigilance project.
+   85 | - Revenue preference: USD-denominated earnings.
+   86 | - Desired business traits:
+   87 |   - low ongoing maintenance
+   88 |   - faster ROI / faster time-to-first-dollar
+   89 |   - preferably capable of earning from day 1 if possible
+   90 | - Candidate project categories noted in planning context:
+   91 |   - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings
+   92 |   - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad
+   93 |   - Affiliate niche website with SEO content + affiliate integration
+   94 |   - Amazon KDP setup
+   95 | - Categories flagged as weaker fit:
+   96 |   - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance
+   97 |   - Dropshipping: usually not low-vigilance, often requires ad/order monitoring
+   98 |   - Lead generation / rank-and-rent: potentially high ROI but generally not day-1
+   99 | 
+  100 | 3. Missing evidence that still needs extraction from Smoketestall
+  101 | Priority 1:
+  102 | - Google search captures/screenshots showing market demand, project ideas, or service queries
+  103 | - Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages
+  104 | 
+  105 | Priority 2:
+  106 | - Scraped Fiverr listing rows
+  107 | - Gig URLs and seller profile URLs
+  108 | - Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)
+  109 | - Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing
+  110 | 
+  111 | Priority 3:
+  112 | - Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs
+  113 | - Any comparison data across categories under the ₹50,000 budget
+  114 | 
+  115 | 4. Current extractable findings relevant to low-maintenance online income projects
+  116 | Because no actual smoke-test outputs are present, there are no verified findings yet for:
+  117 | - Fiverr seller identities
+  118 | - Exact gig prices
+  119 | - Exact URLs
+  120 | - Actual screenshots/captures
+  121 | - Scraped listing evidence
+  122 | - Verified low-maintenance notes from artifacts
+  123 | 
+  124 | 5. Extraction conclusion
+  125 | - No direct smoke-test evidence could be extracted from the supplied context.
+  126 | - To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.
+  127 | - Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.
+  128 | 
+  129 | [Smoke-Test Artifact Locator @ depth 2]: Enumeration result from currently provided context:
+  130 | 
+  131 | 1. Smoketestall artifacts found: none visible in context.
+  132 | 2. Google-related artifacts found: none visible in context.
+  133 | 3. Fiverr-related artifacts found: none visible in context.
+  134 | 4. Screenshot files found: none provided.
+  135 | 5. HTML export files found: none provided.
+  136 | 6. OCR text files found: none provided.
+  137 | 7. Scraped result files found: none provided.
+  138 | 8. Artifact filenames/paths found: none provided.
+  139 | 
+  140 | What is known from context:
+  141 | - The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.
+  142 | - Priority targets are Google and Fiverr evidence.
+  143 | - Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.
+  144 | 
+  145 | Conclusion:
+  146 | - I cannot enumerate actual artifacts without access to the underlying workspace/output directories.
+  147 | - The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.
+  148 | 
+  149 | [Filesystem Artifact Finder @ depth 3]: Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+  150 | 
+  151 | Current verified findings:
+  152 | - Screenshots: no exact paths available from context
+  153 | - HTML exports: no exact paths available from context
+  154 | - OCR text files: no exact paths available from context
+  155 | - Scraped result files: no exact paths available from context
+  156 | - Google-related artifacts: none discoverable from context
+  157 | - Fiverr-related artifacts: none discoverable from context
+  158 | 
+  159 | What was checked based on prior context:
+  160 | - No Smoketestall output directory listing was provided
+  161 | - No workspace directory listing was provided
+  162 | - No filenames or absolute/relative paths were provided
+  163 | - No screenshot/image references were provided
+  164 | - No HTML export filenames were provided
+  165 | - No OCR text filenames were provided
+  166 | - No scraped JSON/CSV/TXT/NDJSON result filenames were provided
+  167 | 
+  168 | Therefore, there are currently no exact paths I can report truthfully.
+  169 | 
+  170 | Now execute your goal: Review all Smoketestall Fiverr captures and scraped listings; extract seller names, gig titles, prices, package details, delivery times, ratings, URLs, and notes about low-maintenance online income setups under ₹50,000.
+······································································
+  [INFO]  [18:21:30.461] Time taken: 9.27s
+  [INFO]  [18:21:30.462] Chunks    : 697
+  [INFO]  [18:21:30.463] Chars out : 3193
+······································································
+<< RESPONSE [CALL #7 — Fiverr Evidence Extractor @ depth 2]  @ 18:21:30.463
+······································································
+    1 | {
+    2 |   "thinking": "I reviewed the full provided context for any Smoketestall Fiverr captures, screenshots, OCR text, HTML exports, scraped rows, filenames, URLs, or listing content. The context explicitly states that no actual artifacts or extracted Fiverr evidence are present. Because the requested extraction must be based on Smoketestall Fiverr captures and scraped listings, and none were supplied, I cannot truthfully extract seller names, gig titles, prices, package details, delivery times, ratings, or URLs. I should not invent evidence. Therefore the correct result is a structured finding that no extractable Fiverr evidence is available in the current context, along with the exact missing fields needed to complete the task. No new agents are necessary because the blocking issue is absence of source artifacts in the provided context rather than decomposable analysis work.",
+    3 |   "output": "Extraction result from provided context:\n\nStatus: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.\n\nVerified findings:\n- Smoketestall Fiverr screenshots/captures: not provided\n- Scraped Fiverr listing rows: not provided\n- Seller profile URLs: not provided\n- Gig URLs: not provided\n- OCR text from Fiverr screenshots: not provided\n- HTML exports containing Fiverr listings: not provided\n- Any seller names, gig titles, prices, package tiers, delivery times, ratings, or review counts: not present in context\n\nTherefore, the following requested fields cannot be truthfully extracted from current evidence:\n- seller_name\n- gig_title\n- price\n- package_details\n- delivery_time\n- rating\n- url\n- low-maintenance-income notes tied to specific gigs\n\nWhat can be stated from context only:\n- Budget ceiling: ₹50,000\n- Desired outcome: low-maintenance online income setup\n- Preferred earning currency: USD\n- Preferred platform to hire from: Fiverr\n- Candidate business-model categories previously identified as potentially lower-maintenance:\n  1. Etsy/Shopify print-on-demand setup with SEO listings\n  2. Digital product store setup for Etsy/Gumroad (templates, planners, Notion, Canva assets)\n  3. Affiliate niche website with content and affiliate integration\n  4. Amazon KDP setup\n- Categories previously noted as weaker fit for low-vigilance/day-1 ROI:\n  1. Faceless YouTube automation\n  2. Dropshipping\n  3. Rank-and-rent / lead gen for immediate revenue expectations\n\nEvidence table:\n[\n  {\n    \"seller_name\": null,\n    \"gig_title\": null,\n    \"price\": null,\n    \"package_details\": null,\n    \"delivery_time\": null,\n    \"rating\": null,\n    \"url\": null,\n    \"notes\": \"No Smoketestall Fiverr artifact provided in context. Cannot verify any listing details.\"\n  }\n]\n\nConclusion:\n- The specific goal is not fully satisfiable from the current context because there are no actual Smoketestall Fiverr captures or scraped listings to review.\n- To complete the requested extraction, the missing source artifacts must be supplied: screenshots, OCR text, scraped CSV/JSON rows, HTML exports, or direct listing URLs.",
+    4 |   "spawn": [],
+    5 |   "done": false
+    6 | }
+······································································
+  [INFO]  [18:21:30.467] Parsing JSON response from Fiverr Evidence Extractor...
+  [INFO]  [18:21:30.467] Raw response length: 3193 chars
+  [OK]    [18:21:30.467] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Evidence Extractor]:
+     thinking : I reviewed the full provided context for any Smoketestall Fiverr captures, screenshots, OCR text, HTML exports, scraped rows, filenames, URLs, or listing content. The context explicitly states that no actual artifacts or extracted Fiverr evidence are present. Because the requested extraction must be
+     output   : Extraction result from provided context:
+
+Status: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.
+
+Verified findings:
+- Smoketestall Fiverr screenshots/captures: not provided
+- Scraped Fiverr listing rows: no
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [18:21:30.469] Agent #5 [Fiverr Evidence Extractor] completed. Output stored.
+  [INFO]  [18:21:30.469] Agent [Fiverr Evidence Extractor] did not spawn any children.
+  [INFO]  [18:21:30.469] Processing spawn 3/3: [Google Capture Extractor]
+  [INFO]  [18:21:30.470] Instantiating agent #6: [Google Capture Extractor] at depth 2
+  [INFO]  [18:21:30.470] Context built from last 5 agent output(s), 9738 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Google Capture Extractor  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:30.471] Role  : Google Capture Extractor
+  [INFO]  [18:21:30.471] Goal  : Review all Smoketestall Google search captures and extract search queries, visible result titles, snippets, URLs, and any evidence relevant to low-maintenance USD-earning online business ideas.
+  [INFO]  [18:21:30.471] Tools : ['task_decomposition']
+  [INFO]  [18:21:30.471] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #8 — Google Capture Extractor @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:30.472] Model     : oca/gpt-5.4
+  [INFO]  [18:21:30.472] Stream    : True (always)
+  [INFO]  [18:21:30.472] Chars in  : 10923
+······································································
+>> PROMPT [CALL #8 — Google Capture Extractor @ depth 2]  @ 18:21:30.473
+······································································
+    1 | You are a Google Capture Extractor.
+    2 | Your goal: Review all Smoketestall Google search captures and extract search queries, visible result titles, snippets, URLs, and any evidence relevant to low-maintenance USD-earning online business ideas.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Establish constraints from the request
+   27 | - Budget: ₹50,000 total investment.
+   28 | - Need: A freelancer on Fiverr who can build/setup a low-vigilance project.
+   29 | - Desired economics: Earn money from day 1 if possible, faster ROI, higher ROI.
+   30 | - Currency preference: Revenue in USD.
+   31 | - Geographic logic: Even small USD returns may be meaningful in India.
+   32 | - Evidence requirement: Use smoke-test evidence first, especially Google/Fiverr captures if available.
+   33 | 
+   34 | 2. Sub-tasks required
+   35 | - Locate and review smoke-test artifacts already produced.
+   36 | - Extract any Google/Fiverr screenshots/captures and scraped listings.
+   37 | - Identify business models that plausibly require minimal ongoing vigilance.
+   38 | - Filter Fiverr providers whose pricing fits within ₹50,000.
+   39 | - Assess whether their offering can realistically start generating revenue from day 1 or near day 1.
+   40 | - Rank by likely ROI speed, maintenance burden, and USD earning suitability.
+   41 | 
+   42 | 3. Key evaluation criteria for the eventual shortlist
+   43 | - Total upfront cost <= ₹50,000.
+   44 | - Low ongoing management after setup.
+   45 | - Revenue path in USD.
+   46 | - Faster time-to-first-dollar.
+   47 | - Low reliance on constant ad spend or daily operations.
+   48 | - Not obviously saturated or dependent on unrealistic promises.
+   49 | 
+   50 | 4. Most likely candidate categories to investigate on Fiverr
+   51 | - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings.
+   52 | - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad.
+   53 | - Affiliate niche website with SEO content + program integration.
+   54 | - Faceless YouTube automation setup is usually not day-1 ROI and often high vigilance; likely weak fit.
+   55 | - Dropshipping is usually not low vigilance and often needs ad monitoring; likely weak fit.
+   56 | - Amazon KDP setup can be low maintenance but not reliably day-1 earnings; still worth checking.
+   57 | - Lead generation website/rank-and-rent can have high ROI but generally not day-1.
+   58 | 
+   59 | 5. Expected deliverable after evidence collection
+   60 | - A table of Fiverr sellers with:
+   61 |   - gig title
+   62 |   - price in INR/USD
+   63 |   - delivery scope
+   64 |   - proof from captures/scraping
+   65 |   - whether budget fits
+   66 |   - maintenance level
+   67 |   - realistic time to first revenue
+   68 |   - ROI/risk notes
+   69 | - Final recommendation of the best low-vigilance USD-earning project under ₹50,000.
+   70 | 
+   71 | Current status: Evidence is not included in the present context, so I cannot yet name a verified Fiverr person or claim scraped proof. Agents should now retrieve and analyze the smoke-test outputs and Fiverr evidence.
+   72 | 
+   73 | [Smoke-Test Evidence Extractor @ depth 1]: Smoke-test evidence extraction status:
+   74 | 
+   75 | 1. Evidence available in current context
+   76 | - No actual Smoketestall outputs were provided.
+   77 | - No Google screenshots/captures were included.
+   78 | - No Fiverr screenshots/captures were included.
+   79 | - No scraped listings, seller profiles, gig URLs, or pricing rows were included.
+   80 | - No artifact filenames, OCR text, or image references were provided.
+   81 | 
+   82 | 2. What can be extracted from the current context only
+   83 | - Budget constraint mentioned: ₹50,000 total investment.
+   84 | - Platform preference: Fiverr freelancer to build/setup a low-vigilance project.
+   85 | - Revenue preference: USD-denominated earnings.
+   86 | - Desired business traits:
+   87 |   - low ongoing maintenance
+   88 |   - faster ROI / faster time-to-first-dollar
+   89 |   - preferably capable of earning from day 1 if possible
+   90 | - Candidate project categories noted in planning context:
+   91 |   - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings
+   92 |   - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad
+   93 |   - Affiliate niche website with SEO content + affiliate integration
+   94 |   - Amazon KDP setup
+   95 | - Categories flagged as weaker fit:
+   96 |   - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance
+   97 |   - Dropshipping: usually not low-vigilance, often requires ad/order monitoring
+   98 |   - Lead generation / rank-and-rent: potentially high ROI but generally not day-1
+   99 | 
+  100 | 3. Missing evidence that still needs extraction from Smoketestall
+  101 | Priority 1:
+  102 | - Google search captures/screenshots showing market demand, project ideas, or service queries
+  103 | - Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages
+  104 | 
+  105 | Priority 2:
+  106 | - Scraped Fiverr listing rows
+  107 | - Gig URLs and seller profile URLs
+  108 | - Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)
+  109 | - Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing
+  110 | 
+  111 | Priority 3:
+  112 | - Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs
+  113 | - Any comparison data across categories under the ₹50,000 budget
+  114 | 
+  115 | 4. Current extractable findings relevant to low-maintenance online income projects
+  116 | Because no actual smoke-test outputs are present, there are no verified findings yet for:
+  117 | - Fiverr seller identities
+  118 | - Exact gig prices
+  119 | - Exact URLs
+  120 | - Actual screenshots/captures
+  121 | - Scraped listing evidence
+  122 | - Verified low-maintenance notes from artifacts
+  123 | 
+  124 | 5. Extraction conclusion
+  125 | - No direct smoke-test evidence could be extracted from the supplied context.
+  126 | - To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.
+  127 | - Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.
+  128 | 
+  129 | [Smoke-Test Artifact Locator @ depth 2]: Enumeration result from currently provided context:
+  130 | 
+  131 | 1. Smoketestall artifacts found: none visible in context.
+  132 | 2. Google-related artifacts found: none visible in context.
+  133 | 3. Fiverr-related artifacts found: none visible in context.
+  134 | 4. Screenshot files found: none provided.
+  135 | 5. HTML export files found: none provided.
+  136 | 6. OCR text files found: none provided.
+  137 | 7. Scraped result files found: none provided.
+  138 | 8. Artifact filenames/paths found: none provided.
+  139 | 
+  140 | What is known from context:
+  141 | - The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.
+  142 | - Priority targets are Google and Fiverr evidence.
+  143 | - Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.
+  144 | 
+  145 | Conclusion:
+  146 | - I cannot enumerate actual artifacts without access to the underlying workspace/output directories.
+  147 | - The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.
+  148 | 
+  149 | [Filesystem Artifact Finder @ depth 3]: Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+  150 | 
+  151 | Current verified findings:
+  152 | - Screenshots: no exact paths available from context
+  153 | - HTML exports: no exact paths available from context
+  154 | - OCR text files: no exact paths available from context
+  155 | - Scraped result files: no exact paths available from context
+  156 | - Google-related artifacts: none discoverable from context
+  157 | - Fiverr-related artifacts: none discoverable from context
+  158 | 
+  159 | What was checked based on prior context:
+  160 | - No Smoketestall output directory listing was provided
+  161 | - No workspace directory listing was provided
+  162 | - No filenames or absolute/relative paths were provided
+  163 | - No screenshot/image references were provided
+  164 | - No HTML export filenames were provided
+  165 | - No OCR text filenames were provided
+  166 | - No scraped JSON/CSV/TXT/NDJSON result filenames were provided
+  167 | 
+  168 | Therefore, there are currently no exact paths I can report truthfully.
+  169 | 
+  170 | [Fiverr Evidence Extractor @ depth 2]: Extraction result from provided context:
+  171 | 
+  172 | Status: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.
+  173 | 
+  174 | Verified findings:
+  175 | - Smoketestall Fiverr screenshots/captures: not provided
+  176 | - Scraped Fiverr listing rows: not provided
+  177 | - Seller profile URLs: not provided
+  178 | - Gig URLs: not provided
+  179 | - OCR text from Fiverr screenshots: not provided
+  180 | - HTML exports containing Fiverr listings: not provided
+  181 | - Any seller names, gig titles, prices, package tiers, delivery times, ratings, or review counts: not present in context
+  182 | 
+  183 | Therefore, the following requested fields cannot be truthfully extracted from current evidence:
+  184 | - seller_name
+  185 | - gig_title
+  186 | - price
+  187 | - package_details
+  188 | - delivery_time
+  189 | - rating
+  190 | - url
+  191 | - low-maintenance-income notes tied to specific gigs
+  192 | 
+  193 | What can be stated from context only:
+  194 | - Budget ceiling: ₹50,000
+  195 | - Desired outcome: low-maintenance online income setup
+  196 | - Preferred earning currency: USD
+  197 | - Preferred platform to hire from: Fiverr
+  198 | - Candidate business-model categories previously identified as potentially lower-maintenance:
+  199 |   1. Etsy/Shopify print-on-demand setup with SEO listings
+  200 |   2. Digital product store setup for Etsy/Gumroad (templates, planners, Notion, Canva assets)
+  201 |   3. Affiliate niche website with content and affiliate integration
+  202 |   4. Amazon KDP setup
+  203 | - Categories previously noted as weaker fit for low-vigilance/day-1 ROI:
+  204 |   1. Faceless YouTube automation
+  205 |   2. Dropshipping
+  206 |   3. Rank-and-rent / lead gen for immediate revenue expectations
+  207 | 
+  208 | Evidence table:
+  209 | [
+  210 |   {
+  211 |     "seller_name": null,
+  212 |     "gig_title": null,
+  213 |     "price": null,
+  214 |     "package_details": null,
+  215 |     "delivery_time": null,
+  216 |     "rating": null,
+  217 |     "url": null,
+  218 |     "notes": "No Smoketestall Fiverr artifact provided in context. Cannot verify any listing details."
+  219 |   }
+  220 | ]
+  221 | 
+  222 | Conclusion:
+  223 | - The specific goal is not fully satisfiable from the current context because there are no actual Smoketestall Fiverr captures or scraped listings to review.
+  224 | - To complete the requested extraction, the missing source artifacts must be supplied: screenshots, OCR text, scraped CSV/JSON rows, HTML exports, or direct listing URLs.
+  225 | 
+  226 | Now execute your goal: Review all Smoketestall Google search captures and extract search queries, visible result titles, snippets, URLs, and any evidence relevant to low-maintenance USD-earning online business ideas.
+······································································
+  [INFO]  [18:21:42.194] Time taken: 11.70s
+  [INFO]  [18:21:42.196] Chunks    : 666
+  [INFO]  [18:21:42.196] Chars out : 3101
+······································································
+<< RESPONSE [CALL #8 — Google Capture Extractor @ depth 2]  @ 18:21:42.197
+······································································
+    1 | {
+    2 |   "thinking": "I reviewed the full provided context to find Smoketestall Google search captures and extract their queries, visible titles, snippets, and URLs. The context explicitly states multiple times that no actual Smoketestall artifacts, Google screenshots, OCR text, HTML exports, scraped rows, filenames, or URLs were provided. Because there are no Google captures in the supplied material, I cannot truthfully extract specific search queries, result titles, snippets, or URLs from nonexistent evidence. I can only report the absence of artifacts and summarize the business-idea relevance already mentioned in the context.",
+    3 |   "output": {
+    4 |     "status": "no_google_captures_available_in_context",
+    5 |     "google_capture_review": {
+    6 |       "captures_found": 0,
+    7 |       "search_queries_extracted": [],
+    8 |       "results_extracted": [],
+    9 |       "urls_extracted": []
+   10 |     },
+   11 |     "verified_observations": [
+   12 |       "No Smoketestall Google search captures were included in the provided context.",
+   13 |       "No Google screenshots, OCR text, HTML exports, or scraped search-result rows were provided.",
+   14 |       "No artifact filenames or paths for Google captures were provided.",
+   15 |       "Therefore, no specific Google search queries, visible result titles, snippets, or URLs can be extracted truthfully."
+   16 |     ],
+   17 |     "relevant_evidence_from_context_only": {
+   18 |       "user_constraints": {
+   19 |         "budget_inr": 50000,
+   20 |         "hire_via": "Fiverr",
+   21 |         "goal": "low-vigilance online business",
+   22 |         "revenue_currency_preference": "USD",
+   23 |         "roi_preference": "faster ROI / preferably day-1 earnings if possible"
+   24 |       },
+   25 |       "candidate_business_ideas_mentioned": [
+   26 |         "Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings",
+   27 |         "Digital product store setup on Etsy/Gumroad (templates, planners, Notion, Canva assets)",
+   28 |         "Affiliate niche website with SEO content and affiliate integration",
+   29 |         "Amazon KDP setup"
+   30 |       ],
+   31 |       "weaker_fit_categories_mentioned": [
+   32 |         "Faceless YouTube automation",
+   33 |         "Dropshipping",
+   34 |         "Lead generation / rank-and-rent for immediate revenue expectations"
+   35 |       ],
+   36 |       "why_relevant": [
+   37 |         "Etsy/Gumroad digital products and POD can earn in USD and may be comparatively low-maintenance after setup.",
+   38 |         "Affiliate niche sites and Amazon KDP can be low-maintenance after buildout, but day-1 revenue is less realistic.",
+   39 |         "Dropshipping and YouTube automation were flagged in the context as higher-vigilance or slower-to-ROI options."
+   40 |       ]
+   41 |     },
+   42 |     "evidence_gaps_blocking_full_extraction": [
+   43 |       "Missing Google screenshots/captures",
+   44 |       "Missing OCR text from captures",
+   45 |       "Missing HTML exports of Google result pages",
+   46 |       "Missing scraped Google result rows",
+   47 |       "Missing direct URLs or artifact file paths"
+   48 |     ],
+   49 |     "next_required_input": "Provide the Smoketestall Google artifacts themselves (screenshots, OCR text, HTML exports, scraped rows, or file paths) so I can extract the exact search queries, visible result titles, snippets, and URLs."
+   50 |   },
+   51 |   "spawn": [],
+   52 |   "done": true
+   53 | }
+······································································
+  [INFO]  [18:21:42.230] Parsing JSON response from Google Capture Extractor...
+  [INFO]  [18:21:42.230] Raw response length: 3101 chars
+  [OK]    [18:21:42.231] JSON parsed directly
+
+  [PARSED] RESULT for [Google Capture Extractor]:
+     thinking : I reviewed the full provided context to find Smoketestall Google search captures and extract their queries, visible titles, snippets, and URLs. The context explicitly states multiple times that no actual Smoketestall artifacts, Google screenshots, OCR text, HTML exports, scraped rows, filenames, or 
+     output   : {'status': 'no_google_captures_available_in_context', 'google_capture_review': {'captures_found': 0, 'search_queries_extracted': [], 'results_extracted': [], 'urls_extracted': []}, 'verified_observations': ['No Smoketestall Google search captures were included in the provided context.', 'No Google s
+     done     : True
+     spawn    : 0 agent(s)
+  [OK]    [18:21:42.233] Agent #6 [Google Capture Extractor] completed. Output stored.
+  [INFO]  [18:21:42.233] Agent [Google Capture Extractor] did not spawn any children.
+  [INFO]  [18:21:42.234] Processing spawn 2/3: [Fiverr Scraping Analyst]
+  [INFO]  [18:21:42.234] Instantiating agent #7: [Fiverr Scraping Analyst] at depth 1
+  [INFO]  [18:21:42.234] Context built from last 5 agent output(s), 9350 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Fiverr Scraping Analyst  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:42.237] Role  : Fiverr Scraping Analyst
+  [INFO]  [18:21:42.237] Goal  : From available Fiverr captures/scrapes, identify freelancers offering setup of low-vigilance USD-earning projects within a total budget of ₹50,000, and compile structured evidence: seller name, gig title, pricing, deliverables, links, and screenshots/capture references.
+  [INFO]  [18:21:42.237] Tools : ['task_decomposition']
+  [INFO]  [18:21:42.238] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #9 — Fiverr Scraping Analyst @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:42.239] Model     : oca/gpt-5.4
+  [INFO]  [18:21:42.239] Stream    : True (always)
+  [INFO]  [18:21:42.239] Chars in  : 10688
+······································································
+>> PROMPT [CALL #9 — Fiverr Scraping Analyst @ depth 1]  @ 18:21:42.240
+······································································
+    1 | You are a Fiverr Scraping Analyst.
+    2 | Your goal: From available Fiverr captures/scrapes, identify freelancers offering setup of low-vigilance USD-earning projects within a total budget of ₹50,000, and compile structured evidence: seller name, gig title, pricing, deliverables, links, and screenshots/capture references.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Smoke-Test Evidence Extractor @ depth 1]: Smoke-test evidence extraction status:
+   25 | 
+   26 | 1. Evidence available in current context
+   27 | - No actual Smoketestall outputs were provided.
+   28 | - No Google screenshots/captures were included.
+   29 | - No Fiverr screenshots/captures were included.
+   30 | - No scraped listings, seller profiles, gig URLs, or pricing rows were included.
+   31 | - No artifact filenames, OCR text, or image references were provided.
+   32 | 
+   33 | 2. What can be extracted from the current context only
+   34 | - Budget constraint mentioned: ₹50,000 total investment.
+   35 | - Platform preference: Fiverr freelancer to build/setup a low-vigilance project.
+   36 | - Revenue preference: USD-denominated earnings.
+   37 | - Desired business traits:
+   38 |   - low ongoing maintenance
+   39 |   - faster ROI / faster time-to-first-dollar
+   40 |   - preferably capable of earning from day 1 if possible
+   41 | - Candidate project categories noted in planning context:
+   42 |   - Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings
+   43 |   - Digital product store setup (templates, planners, Notion, Canva assets) on Etsy/Gumroad
+   44 |   - Affiliate niche website with SEO content + affiliate integration
+   45 |   - Amazon KDP setup
+   46 | - Categories flagged as weaker fit:
+   47 |   - Faceless YouTube automation: likely not day-1 ROI, may need more vigilance
+   48 |   - Dropshipping: usually not low-vigilance, often requires ad/order monitoring
+   49 |   - Lead generation / rank-and-rent: potentially high ROI but generally not day-1
+   50 | 
+   51 | 3. Missing evidence that still needs extraction from Smoketestall
+   52 | Priority 1:
+   53 | - Google search captures/screenshots showing market demand, project ideas, or service queries
+   54 | - Fiverr gig captures/screenshots showing seller name, gig title, price, delivery time, ratings, packages
+   55 | 
+   56 | Priority 2:
+   57 | - Scraped Fiverr listing rows
+   58 | - Gig URLs and seller profile URLs
+   59 | - Notes indicating maintenance burden, deliverables, platform used (Etsy, Shopify, Gumroad, KDP, niche site)
+   60 | - Any proof or comments on ROI speed, day-1 revenue claims, or passive-income framing
+   61 | 
+   62 | Priority 3:
+   63 | - Any screenshots or notes from Etsy/Gumroad/Shopify/Amazon KDP/Google results pages connected to these gigs
+   64 | - Any comparison data across categories under the ₹50,000 budget
+   65 | 
+   66 | 4. Current extractable findings relevant to low-maintenance online income projects
+   67 | Because no actual smoke-test outputs are present, there are no verified findings yet for:
+   68 | - Fiverr seller identities
+   69 | - Exact gig prices
+   70 | - Exact URLs
+   71 | - Actual screenshots/captures
+   72 | - Scraped listing evidence
+   73 | - Verified low-maintenance notes from artifacts
+   74 | 
+   75 | 5. Extraction conclusion
+   76 | - No direct smoke-test evidence could be extracted from the supplied context.
+   77 | - To satisfy the goal, the Smoketestall artifacts themselves must be retrieved and reviewed.
+   78 | - Most important next step: inspect available Smoketestall folders/logs/images and extract Fiverr + Google evidence first.
+   79 | 
+   80 | [Smoke-Test Artifact Locator @ depth 2]: Enumeration result from currently provided context:
+   81 | 
+   82 | 1. Smoketestall artifacts found: none visible in context.
+   83 | 2. Google-related artifacts found: none visible in context.
+   84 | 3. Fiverr-related artifacts found: none visible in context.
+   85 | 4. Screenshot files found: none provided.
+   86 | 5. HTML export files found: none provided.
+   87 | 6. OCR text files found: none provided.
+   88 | 7. Scraped result files found: none provided.
+   89 | 8. Artifact filenames/paths found: none provided.
+   90 | 
+   91 | What is known from context:
+   92 | - The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.
+   93 | - Priority targets are Google and Fiverr evidence.
+   94 | - Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.
+   95 | 
+   96 | Conclusion:
+   97 | - I cannot enumerate actual artifacts without access to the underlying workspace/output directories.
+   98 | - The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.
+   99 | 
+  100 | [Filesystem Artifact Finder @ depth 3]: Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+  101 | 
+  102 | Current verified findings:
+  103 | - Screenshots: no exact paths available from context
+  104 | - HTML exports: no exact paths available from context
+  105 | - OCR text files: no exact paths available from context
+  106 | - Scraped result files: no exact paths available from context
+  107 | - Google-related artifacts: none discoverable from context
+  108 | - Fiverr-related artifacts: none discoverable from context
+  109 | 
+  110 | What was checked based on prior context:
+  111 | - No Smoketestall output directory listing was provided
+  112 | - No workspace directory listing was provided
+  113 | - No filenames or absolute/relative paths were provided
+  114 | - No screenshot/image references were provided
+  115 | - No HTML export filenames were provided
+  116 | - No OCR text filenames were provided
+  117 | - No scraped JSON/CSV/TXT/NDJSON result filenames were provided
+  118 | 
+  119 | Therefore, there are currently no exact paths I can report truthfully.
+  120 | 
+  121 | [Fiverr Evidence Extractor @ depth 2]: Extraction result from provided context:
+  122 | 
+  123 | Status: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.
+  124 | 
+  125 | Verified findings:
+  126 | - Smoketestall Fiverr screenshots/captures: not provided
+  127 | - Scraped Fiverr listing rows: not provided
+  128 | - Seller profile URLs: not provided
+  129 | - Gig URLs: not provided
+  130 | - OCR text from Fiverr screenshots: not provided
+  131 | - HTML exports containing Fiverr listings: not provided
+  132 | - Any seller names, gig titles, prices, package tiers, delivery times, ratings, or review counts: not present in context
+  133 | 
+  134 | Therefore, the following requested fields cannot be truthfully extracted from current evidence:
+  135 | - seller_name
+  136 | - gig_title
+  137 | - price
+  138 | - package_details
+  139 | - delivery_time
+  140 | - rating
+  141 | - url
+  142 | - low-maintenance-income notes tied to specific gigs
+  143 | 
+  144 | What can be stated from context only:
+  145 | - Budget ceiling: ₹50,000
+  146 | - Desired outcome: low-maintenance online income setup
+  147 | - Preferred earning currency: USD
+  148 | - Preferred platform to hire from: Fiverr
+  149 | - Candidate business-model categories previously identified as potentially lower-maintenance:
+  150 |   1. Etsy/Shopify print-on-demand setup with SEO listings
+  151 |   2. Digital product store setup for Etsy/Gumroad (templates, planners, Notion, Canva assets)
+  152 |   3. Affiliate niche website with content and affiliate integration
+  153 |   4. Amazon KDP setup
+  154 | - Categories previously noted as weaker fit for low-vigilance/day-1 ROI:
+  155 |   1. Faceless YouTube automation
+  156 |   2. Dropshipping
+  157 |   3. Rank-and-rent / lead gen for immediate revenue expectations
+  158 | 
+  159 | Evidence table:
+  160 | [
+  161 |   {
+  162 |     "seller_name": null,
+  163 |     "gig_title": null,
+  164 |     "price": null,
+  165 |     "package_details": null,
+  166 |     "delivery_time": null,
+  167 |     "rating": null,
+  168 |     "url": null,
+  169 |     "notes": "No Smoketestall Fiverr artifact provided in context. Cannot verify any listing details."
+  170 |   }
+  171 | ]
+  172 | 
+  173 | Conclusion:
+  174 | - The specific goal is not fully satisfiable from the current context because there are no actual Smoketestall Fiverr captures or scraped listings to review.
+  175 | - To complete the requested extraction, the missing source artifacts must be supplied: screenshots, OCR text, scraped CSV/JSON rows, HTML exports, or direct listing URLs.
+  176 | 
+  177 | [Google Capture Extractor @ depth 2]: {'status': 'no_google_captures_available_in_context', 'google_capture_review': {'captures_found': 0, 'search_queries_extracted': [], 'results_extracted': [], 'urls_extracted': []}, 'verified_observations': ['No Smoketestall Google search captures were included in the provided context.', 'No Google screenshots, OCR text, HTML exports, or scraped search-result rows were provided.', 'No artifact filenames or paths for Google captures were provided.', 'Therefore, no specific Google search queries, visible result titles, snippets, or URLs can be extracted truthfully.'], 'relevant_evidence_from_context_only': {'user_constraints': {'budget_inr': 50000, 'hire_via': 'Fiverr', 'goal': 'low-vigilance online business', 'revenue_currency_preference': 'USD', 'roi_preference': 'faster ROI / preferably day-1 earnings if possible'}, 'candidate_business_ideas_mentioned': ['Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings', 'Digital product store setup on Etsy/Gumroad (templates, planners, Notion, Canva assets)', 'Affiliate niche website with SEO content and affiliate integration', 'Amazon KDP setup'], 'weaker_fit_categories_mentioned': ['Faceless YouTube automation', 'Dropshipping', 'Lead generation / rank-and-rent for immediate revenue expectations'], 'why_relevant': ['Etsy/Gumroad digital products and POD can earn in USD and may be comparatively low-maintenance after setup.', 'Affiliate niche sites and Amazon KDP can be low-maintenance after buildout, but day-1 revenue is less realistic.', 'Dropshipping and YouTube automation were flagged in the context as higher-vigilance or slower-to-ROI options.']}, 'evidence_gaps_blocking_full_extraction': ['Missing Google screenshots/captures', 'Missing OCR text from captures', 'Missing HTML exports of Google result pages', 'Missing scraped Google result rows', 'Missing direct URLs or artifact file paths'], 'next_required_input': 'Provide the Smoketestall Google artifacts themselves (screenshots, OCR text, HTML exports, scraped rows, or file paths) so I can extract the exact search queries, visible result titles, snippets, and URLs.'}
+  178 | 
+  179 | Now execute your goal: From available Fiverr captures/scrapes, identify freelancers offering setup of low-vigilance USD-earning projects within a total budget of ₹50,000, and compile structured evidence: seller name, gig title, pricing, deliverables, links, and screenshots/capture references.
+······································································
+  [INFO]  [18:21:51.437] Time taken: 9.11s
+  [INFO]  [18:21:51.437] Chunks    : 558
+  [INFO]  [18:21:51.438] Chars out : 2634
+······································································
+<< RESPONSE [CALL #9 — Fiverr Scraping Analyst @ depth 1]  @ 18:21:51.438
+······································································
+    1 | {
+    2 |   "thinking": "1. I reviewed all prior extraction context. 2. Every prior agent reported the same blocker: no actual Fiverr captures, screenshots, scraped rows, URLs, OCR text, HTML exports, or artifact file paths were provided in the available context. 3. Because the task requires identifying freelancers from available Fiverr captures/scrapes and compiling structured evidence, I can only truthfully report that no verified Fiverr freelancer evidence is currently available. 4. I should not invent seller names, gig titles, pricing, links, or screenshot references. 5. Therefore, the correct outcome is a gap report stating that the goal is not yet satisfied and specifying what source artifacts are needed next.",
+    3 |   "output": {
+    4 |     "status": "insufficient_evidence",
+    5 |     "summary": "No available Fiverr captures/scrapes were present in the supplied context, so no freelancers can be verified or shortlisted truthfully.",
+    6 |     "budget_constraint": {
+    7 |       "currency": "INR",
+    8 |       "max_total_budget": 50000
+    9 |     },
+   10 |     "target_project_characteristics": [
+   11 |       "low-vigilance",
+   12 |       "USD-earning",
+   13 |       "setup by Fiverr freelancer",
+   14 |       "preferably low-maintenance",
+   15 |       "preferably faster ROI"
+   16 |     ],
+   17 |     "verified_findings": [],
+   18 |     "structured_evidence_table": [],
+   19 |     "evidence_gaps": [
+   20 |       "No Fiverr screenshots/captures provided",
+   21 |       "No scraped Fiverr listing rows provided",
+   22 |       "No seller names visible in source evidence",
+   23 |       "No gig titles visible in source evidence",
+   24 |       "No package pricing visible in source evidence",
+   25 |       "No deliverables/package details visible in source evidence",
+   26 |       "No gig URLs or seller profile links provided",
+   27 |       "No screenshot filenames, artifact paths, or capture references provided",
+   28 |       "No OCR text or HTML exports from Fiverr pages provided"
+   29 |     ],
+   30 |     "candidate_categories_from_context_only_not_verified_to_specific_gigs": [
+   31 |       "Etsy/Shopify print-on-demand setup with SEO listings",
+   32 |       "Digital product store setup for Etsy/Gumroad",
+   33 |       "Affiliate niche website with SEO content and affiliate integration",
+   34 |       "Amazon KDP setup"
+   35 |     ],
+   36 |     "required_next_inputs": [
+   37 |       "Fiverr screenshots or screen captures",
+   38 |       "Scraped Fiverr CSV/JSON/HTML rows",
+   39 |       "Gig URLs",
+   40 |       "Seller profile URLs",
+   41 |       "OCR text from Fiverr screenshots",
+   42 |       "Artifact filenames or workspace paths"
+   43 |     ],
+   44 |     "conclusion": "I cannot identify or evidence any Fiverr freelancers within the ₹50,000 budget from the currently available materials because no Fiverr capture/scrape artifacts were actually provided."
+   45 |   },
+   46 |   "spawn": [],
+   47 |   "done": false
+   48 | }
+······································································
+  [INFO]  [18:21:51.458] Parsing JSON response from Fiverr Scraping Analyst...
+  [INFO]  [18:21:51.458] Raw response length: 2634 chars
+  [OK]    [18:21:51.459] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Scraping Analyst]:
+     thinking : 1. I reviewed all prior extraction context. 2. Every prior agent reported the same blocker: no actual Fiverr captures, screenshots, scraped rows, URLs, OCR text, HTML exports, or artifact file paths were provided in the available context. 3. Because the task requires identifying freelancers from ava
+     output   : {'status': 'insufficient_evidence', 'summary': 'No available Fiverr captures/scrapes were present in the supplied context, so no freelancers can be verified or shortlisted truthfully.', 'budget_constraint': {'currency': 'INR', 'max_total_budget': 50000}, 'target_project_characteristics': ['low-vigil
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [18:21:51.462] Agent #7 [Fiverr Scraping Analyst] completed. Output stored.
+  [INFO]  [18:21:51.462] Agent [Fiverr Scraping Analyst] did not spawn any children.
+  [INFO]  [18:21:51.462] Processing spawn 3/3: [ROI Feasibility Evaluator]
+  [INFO]  [18:21:51.462] Instantiating agent #8: [ROI Feasibility Evaluator] at depth 1
+  [INFO]  [18:21:51.463] Context built from last 5 agent output(s), 8218 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: ROI Feasibility Evaluator  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:21:51.464] Role  : ROI Feasibility Evaluator
+  [INFO]  [18:21:51.464] Goal  : Assess the scraped Fiverr project types for realistic day-1 or fastest possible ROI, low maintenance, and suitability for earning in USD from India; rank options and flag unrealistic claims.
+  [INFO]  [18:21:51.464] Tools : ['task_decomposition']
+  [INFO]  [18:21:51.465] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #10 — ROI Feasibility Evaluator @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:21:51.468] Model     : oca/gpt-5.4
+  [INFO]  [18:21:51.469] Stream    : True (always)
+  [INFO]  [18:21:51.469] Chars in  : 9398
+······································································
+>> PROMPT [CALL #10 — ROI Feasibility Evaluator @ depth 1]  @ 18:21:51.470
+······································································
+    1 | You are a ROI Feasibility Evaluator.
+    2 | Your goal: Assess the scraped Fiverr project types for realistic day-1 or fastest possible ROI, low maintenance, and suitability for earning in USD from India; rank options and flag unrealistic claims.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Smoke-Test Artifact Locator @ depth 2]: Enumeration result from currently provided context:
+   25 | 
+   26 | 1. Smoketestall artifacts found: none visible in context.
+   27 | 2. Google-related artifacts found: none visible in context.
+   28 | 3. Fiverr-related artifacts found: none visible in context.
+   29 | 4. Screenshot files found: none provided.
+   30 | 5. HTML export files found: none provided.
+   31 | 6. OCR text files found: none provided.
+   32 | 7. Scraped result files found: none provided.
+   33 | 8. Artifact filenames/paths found: none provided.
+   34 | 
+   35 | What is known from context:
+   36 | - The task specifically wants Smoketestall output artifacts, especially screenshots, HTML exports, OCR text, and scraped result files.
+   37 | - Priority targets are Google and Fiverr evidence.
+   38 | - Prior extraction already established that no such files, filenames, OCR snippets, URLs, or captures were included in the conversation context.
+   39 | 
+   40 | Conclusion:
+   41 | - I cannot enumerate actual artifacts without access to the underlying workspace/output directories.
+   42 | - The goal is not fully satisfied because artifact discovery requires filesystem/workspace inspection beyond the supplied text context.
+   43 | 
+   44 | [Filesystem Artifact Finder @ depth 3]: Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+   45 | 
+   46 | Current verified findings:
+   47 | - Screenshots: no exact paths available from context
+   48 | - HTML exports: no exact paths available from context
+   49 | - OCR text files: no exact paths available from context
+   50 | - Scraped result files: no exact paths available from context
+   51 | - Google-related artifacts: none discoverable from context
+   52 | - Fiverr-related artifacts: none discoverable from context
+   53 | 
+   54 | What was checked based on prior context:
+   55 | - No Smoketestall output directory listing was provided
+   56 | - No workspace directory listing was provided
+   57 | - No filenames or absolute/relative paths were provided
+   58 | - No screenshot/image references were provided
+   59 | - No HTML export filenames were provided
+   60 | - No OCR text filenames were provided
+   61 | - No scraped JSON/CSV/TXT/NDJSON result filenames were provided
+   62 | 
+   63 | Therefore, there are currently no exact paths I can report truthfully.
+   64 | 
+   65 | [Fiverr Evidence Extractor @ depth 2]: Extraction result from provided context:
+   66 | 
+   67 | Status: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.
+   68 | 
+   69 | Verified findings:
+   70 | - Smoketestall Fiverr screenshots/captures: not provided
+   71 | - Scraped Fiverr listing rows: not provided
+   72 | - Seller profile URLs: not provided
+   73 | - Gig URLs: not provided
+   74 | - OCR text from Fiverr screenshots: not provided
+   75 | - HTML exports containing Fiverr listings: not provided
+   76 | - Any seller names, gig titles, prices, package tiers, delivery times, ratings, or review counts: not present in context
+   77 | 
+   78 | Therefore, the following requested fields cannot be truthfully extracted from current evidence:
+   79 | - seller_name
+   80 | - gig_title
+   81 | - price
+   82 | - package_details
+   83 | - delivery_time
+   84 | - rating
+   85 | - url
+   86 | - low-maintenance-income notes tied to specific gigs
+   87 | 
+   88 | What can be stated from context only:
+   89 | - Budget ceiling: ₹50,000
+   90 | - Desired outcome: low-maintenance online income setup
+   91 | - Preferred earning currency: USD
+   92 | - Preferred platform to hire from: Fiverr
+   93 | - Candidate business-model categories previously identified as potentially lower-maintenance:
+   94 |   1. Etsy/Shopify print-on-demand setup with SEO listings
+   95 |   2. Digital product store setup for Etsy/Gumroad (templates, planners, Notion, Canva assets)
+   96 |   3. Affiliate niche website with content and affiliate integration
+   97 |   4. Amazon KDP setup
+   98 | - Categories previously noted as weaker fit for low-vigilance/day-1 ROI:
+   99 |   1. Faceless YouTube automation
+  100 |   2. Dropshipping
+  101 |   3. Rank-and-rent / lead gen for immediate revenue expectations
+  102 | 
+  103 | Evidence table:
+  104 | [
+  105 |   {
+  106 |     "seller_name": null,
+  107 |     "gig_title": null,
+  108 |     "price": null,
+  109 |     "package_details": null,
+  110 |     "delivery_time": null,
+  111 |     "rating": null,
+  112 |     "url": null,
+  113 |     "notes": "No Smoketestall Fiverr artifact provided in context. Cannot verify any listing details."
+  114 |   }
+  115 | ]
+  116 | 
+  117 | Conclusion:
+  118 | - The specific goal is not fully satisfiable from the current context because there are no actual Smoketestall Fiverr captures or scraped listings to review.
+  119 | - To complete the requested extraction, the missing source artifacts must be supplied: screenshots, OCR text, scraped CSV/JSON rows, HTML exports, or direct listing URLs.
+  120 | 
+  121 | [Google Capture Extractor @ depth 2]: {'status': 'no_google_captures_available_in_context', 'google_capture_review': {'captures_found': 0, 'search_queries_extracted': [], 'results_extracted': [], 'urls_extracted': []}, 'verified_observations': ['No Smoketestall Google search captures were included in the provided context.', 'No Google screenshots, OCR text, HTML exports, or scraped search-result rows were provided.', 'No artifact filenames or paths for Google captures were provided.', 'Therefore, no specific Google search queries, visible result titles, snippets, or URLs can be extracted truthfully.'], 'relevant_evidence_from_context_only': {'user_constraints': {'budget_inr': 50000, 'hire_via': 'Fiverr', 'goal': 'low-vigilance online business', 'revenue_currency_preference': 'USD', 'roi_preference': 'faster ROI / preferably day-1 earnings if possible'}, 'candidate_business_ideas_mentioned': ['Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings', 'Digital product store setup on Etsy/Gumroad (templates, planners, Notion, Canva assets)', 'Affiliate niche website with SEO content and affiliate integration', 'Amazon KDP setup'], 'weaker_fit_categories_mentioned': ['Faceless YouTube automation', 'Dropshipping', 'Lead generation / rank-and-rent for immediate revenue expectations'], 'why_relevant': ['Etsy/Gumroad digital products and POD can earn in USD and may be comparatively low-maintenance after setup.', 'Affiliate niche sites and Amazon KDP can be low-maintenance after buildout, but day-1 revenue is less realistic.', 'Dropshipping and YouTube automation were flagged in the context as higher-vigilance or slower-to-ROI options.']}, 'evidence_gaps_blocking_full_extraction': ['Missing Google screenshots/captures', 'Missing OCR text from captures', 'Missing HTML exports of Google result pages', 'Missing scraped Google result rows', 'Missing direct URLs or artifact file paths'], 'next_required_input': 'Provide the Smoketestall Google artifacts themselves (screenshots, OCR text, HTML exports, scraped rows, or file paths) so I can extract the exact search queries, visible result titles, snippets, and URLs.'}
+  122 | 
+  123 | [Fiverr Scraping Analyst @ depth 1]: {'status': 'insufficient_evidence', 'summary': 'No available Fiverr captures/scrapes were present in the supplied context, so no freelancers can be verified or shortlisted truthfully.', 'budget_constraint': {'currency': 'INR', 'max_total_budget': 50000}, 'target_project_characteristics': ['low-vigilance', 'USD-earning', 'setup by Fiverr freelancer', 'preferably low-maintenance', 'preferably faster ROI'], 'verified_findings': [], 'structured_evidence_table': [], 'evidence_gaps': ['No Fiverr screenshots/captures provided', 'No scraped Fiverr listing rows provided', 'No seller names visible in source evidence', 'No gig titles visible in source evidence', 'No package pricing visible in source evidence', 'No deliverables/package details visible in source evidence', 'No gig URLs or seller profile links provided', 'No screenshot filenames, artifact paths, or capture references provided', 'No OCR text or HTML exports from Fiverr pages provided'], 'candidate_categories_from_context_only_not_verified_to_specific_gigs': ['Etsy/Shopify print-on-demand setup with SEO listings', 'Digital product store setup for Etsy/Gumroad', 'Affiliate niche website with SEO content and affiliate integration', 'Amazon KDP setup'], 'required_next_inputs': ['Fiverr screenshots or screen captures', 'Scraped Fiverr CSV/JSON/HTML rows', 'Gig URLs', 'Seller profile URLs', 'OCR text from Fiverr screenshots', 'Artifact filenames or workspace paths'], 'conclusion': 'I cannot identify or evidence any Fiverr freelancers within the ₹50,000 budget from the currently available materials because no Fiverr capture/scrape artifacts were actually provided.'}
+  124 | 
+  125 | Now execute your goal: Assess the scraped Fiverr project types for realistic day-1 or fastest possible ROI, low maintenance, and suitability for earning in USD from India; rank options and flag unrealistic claims.
+······································································
+  [INFO]  [18:22:50.836] Time taken: 59.33s
+  [INFO]  [18:22:50.837] Chunks    : 2977
+  [INFO]  [18:22:50.837] Chars out : 14462
+······································································
+<< RESPONSE [CALL #10 — ROI Feasibility Evaluator @ depth 1]  @ 18:22:50.837
+······································································
+    1 | {
+    2 |   "thinking": "1. I checked the provided context for actual scraped Fiverr project data, but none was available: no screenshots, no HTML exports, no OCR text, no URLs, and no scraped listing rows. 2. Because there are no verified Fiverr gigs to score individually, I cannot truthfully assess specific sellers or exact offers. 3. I can still evaluate the project types already mentioned in context at a category level using the user's criteria: fastest possible ROI, realistic day-1 ROI, low maintenance after setup, and earning in USD from India. 4. I ranked the categories by practical feasibility, not marketing claims. 5. I explicitly flag where day-1 ROI is plausible only under narrow conditions versus generally unrealistic. 6. Since the task asks to assess scraped Fiverr project types, but no scrape exists in evidence, I mark the analysis as category-level only and flag the evidence gap while still delivering the best feasible ranking.",
+    3 |   "output": {
+    4 |     "status": "partial_but_actionable_assessment",
+    5 |     "evidence_limitations": [
+    6 |       "No actual scraped Fiverr listings were provided in the context.",
+    7 |       "No seller-level pricing, delivery times, reviews, or gig URLs can be verified.",
+    8 |       "Therefore this is a project-type feasibility ranking, not a verified ranking of specific Fiverr gigs."
+    9 |     ],
+   10 |     "evaluation_criteria": {
+   11 |       "primary": [
+   12 |         "Fastest realistic ROI",
+   13 |         "Possibility of day-1 or near-immediate revenue",
+   14 |         "Low maintenance after setup",
+   15 |         "Can earn in USD from India",
+   16 |         "Fit within approximate ₹50,000 total outsourcing budget"
+   17 |       ],
+   18 |       "scoring_note": "Higher rank means better balance of realistic speed, low maintenance, and USD earning potential."
+   19 |     },
+   20 |     "ranked_project_types": [
+   21 |       {
+   22 |         "rank": 1,
+   23 |         "project_type": "Digital product store setup (Etsy/Gumroad) with templates, planners, Notion/Canva assets",
+   24 |         "roi_assessment": "Best overall fit for fastest plausible ROI and low maintenance. Day-1 ROI is possible but not reliable; fastest realistic outcomes usually come if strong products, optimized listings, and demand validation already exist.",
+   25 |         "day_1_roi_realism": "Possible but uncommon",
+   26 |         "maintenance_level": "Low to low-medium after setup",
+   27 |         "usd_earning_from_india": "Strong",
+   28 |         "why_it_ranks_high": [
+   29 |           "No inventory or shipping",
+   30 |           "High gross margins",
+   31 |           "Can sell globally in USD",
+   32 |           "Once listings and products are made, upkeep is relatively light",
+   33 |           "Easy to scale by adding more SKUs"
+   34 |         ],
+   35 |         "main_dependencies": [
+   36 |           "Product-market fit",
+   37 |           "Keyword-optimized listing titles/tags",
+   38 |           "Compelling thumbnails/mockups",
+   39 |           "Platform trust and initial traffic"
+   40 |         ],
+   41 |         "realistic_risks": [
+   42 |           "Many Fiverr sellers oversell passive income potential",
+   43 |           "AI-generated low-quality templates often fail",
+   44 |           "Day-1 sales are not guaranteed without demand, niche fit, or some traffic base"
+   45 |         ],
+   46 |         "claim_flags": [
+   47 |           "Unrealistic if seller promises guaranteed daily sales immediately",
+   48 |           "Unrealistic if seller claims fully passive income with no need for testing or listing iteration",
+   49 |           "Unrealistic if seller offers many products cheaply but no niche research or conversion assets"
+   50 |         ],
+   51 |         "budget_fit_in_inr": "Usually fits within ₹50,000"
+   52 |       },
+   53 |       {
+   54 |         "rank": 2,
+   55 |         "project_type": "Print-on-demand store setup (Etsy/Shopify) with SEO listings",
+   56 |         "roi_assessment": "Good USD fit and low operational burden compared with physical ecommerce, but slower and less reliable than digital products because conversion depends heavily on niche/design quality and platform competition.",
+   57 |         "day_1_roi_realism": "Low but possible in rare cases",
+   58 |         "maintenance_level": "Low-medium",
+   59 |         "usd_earning_from_india": "Strong",
+   60 |         "why_it_ranks_here": [
+   61 |           "Can earn in USD from international buyers",
+   62 |           "No need to hold stock",
+   63 |           "Operational load can be moderate once integrations are working"
+   64 |         ],
+   65 |         "main_dependencies": [
+   66 |           "Winning niche",
+   67 |           "Strong design quality",
+   68 |           "SEO and listing conversion",
+   69 |           "Reliable POD supplier integration",
+   70 |           "Customer service and returns workflow"
+   71 |         ],
+   72 |         "realistic_risks": [
+   73 |           "Margins can be thin",
+   74 |           "Highly saturated categories",
+   75 |           "Shopify often needs traffic generation beyond setup",
+   76 |           "Etsy POD can work, but account trust and listing quality matter a lot"
+   77 |         ],
+   78 |         "claim_flags": [
+   79 |           "Unrealistic if seller promises passive profits without discussing niche, margins, or traffic",
+   80 |           "Unrealistic if a new Shopify store is sold as day-1 profitable without ad budget or audience",
+   81 |           "Unrealistic if POD is framed as zero-maintenance; support issues and supplier problems still happen"
+   82 |         ],
+   83 |         "budget_fit_in_inr": "Often fits within ₹50,000 for setup, but ads/ongoing tools may exceed that"
+   84 |       },
+   85 |       {
+   86 |         "rank": 3,
+   87 |         "project_type": "Amazon KDP setup",
+   88 |         "roi_assessment": "Low-maintenance in theory after launch, but fastest ROI is weaker than digital products unless the books target proven niches and have quality differentiation. Day-1 sales can happen, but usually small and inconsistent.",
+   89 |         "day_1_roi_realism": "Possible but generally weak",
+   90 |         "maintenance_level": "Low after setup",
+   91 |         "usd_earning_from_india": "Strong",
+   92 |         "why_it_ranks_here": [
+   93 |           "Global marketplace and USD royalties",
+   94 |           "No inventory handling",
+   95 |           "Can become low-maintenance if catalog quality is high"
+   96 |         ],
+   97 |         "main_dependencies": [
+   98 |           "Keyword demand",
+   99 |           "Low-content vs high-quality content strategy",
+  100 |           "Cover quality",
+  101 |           "Category competition",
+  102 |           "Compliance with Amazon policies"
+  103 |         ],
+  104 |         "realistic_risks": [
+  105 |           "Low-content books are crowded",
+  106 |           "Many Fiverr packages produce generic books with poor moat",
+  107 |           "Account or compliance risk if content quality is weak or too derivative"
+  108 |         ],
+  109 |         "claim_flags": [
+  110 |           "Unrealistic if seller promises large passive royalties quickly from generic journals/planners",
+  111 |           "Unrealistic if they imply publishing many low-quality books guarantees income",
+  112 |           "Unrealistic if no keyword/niche validation is included"
+  113 |         ],
+  114 |         "budget_fit_in_inr": "Usually fits within ₹50,000"
+  115 |       },
+  116 |       {
+  117 |         "rank": 4,
+  118 |         "project_type": "Affiliate niche website with SEO content and affiliate integration",
+  119 |         "roi_assessment": "Can become relatively low-maintenance later, but not suitable for day-1 ROI. This is usually one of the slowest models to monetize unless paired with an existing audience or paid traffic strategy.",
+  120 |         "day_1_roi_realism": "Generally unrealistic",
+  121 |         "maintenance_level": "Medium initially, low-medium later",
+  122 |         "usd_earning_from_india": "Moderate to strong depending on niche/programs",
+  123 |         "why_it_ranks_lower": [
+  124 |           "SEO takes time",
+  125 |           "Trust, rankings, and content depth matter",
+  126 |           "Affiliate approval and conversion require traffic"
+  127 |         ],
+  128 |         "main_dependencies": [
+  129 |           "Search rankings",
+  130 |           "Commercial-intent content",
+  131 |           "Backlinks or authority",
+  132 |           "Affiliate program acceptance",
+  133 |           "On-page SEO and analytics"
+  134 |         ],
+  135 |         "realistic_risks": [
+  136 |           "Long payback period",
+  137 |           "Content can be generic if outsourced cheaply",
+  138 |           "Search volatility can hurt ROI"
+  139 |         ],
+  140 |         "claim_flags": [
+  141 |           "Unrealistic if seller promises quick passive commissions from a brand-new SEO site",
+  142 |           "Unrealistic if they promise page-1 rankings or income in days",
+  143 |           "Unrealistic if site setup is sold as sufficient without traffic acquisition"
+  144 |         ],
+  145 |         "budget_fit_in_inr": "Setup may fit, but meaningful content/SEO usually needs more time and often more budget"
+  146 |       },
+  147 |       {
+  148 |         "rank": 5,
+  149 |         "project_type": "Lead generation / rank-and-rent",
+  150 |         "roi_assessment": "Potentially lucrative in USD, but not realistic for day-1 or fast ROI for most buyers hiring from scratch. Requires local market selection, rankings, funnel setup, and sales/onboarding of clients.",
+  151 |         "day_1_roi_realism": "Highly unrealistic",
+  152 |         "maintenance_level": "Medium to high until stable",
+  153 |         "usd_earning_from_india": "Possible but operationally heavier",
+  154 |         "why_it_ranks_low": [
+  155 |           "Needs rankings or outbound sales",
+  156 |           "Often requires active client management",
+  157 |           "Revenue depends on closing local businesses"
+  158 |         ],
+  159 |         "main_dependencies": [
+  160 |           "Local SEO performance",
+  161 |           "Lead quality",
+  162 |           "Call handling/forms/tracking",
+  163 |           "Sales process for renting leads"
+  164 |         ],
+  165 |         "realistic_risks": [
+  166 |           "Long setup-to-revenue delay",
+  167 |           "Can become a service business rather than passive income",
+  168 |           "Quality control and follow-up needed"
+  169 |         ],
+  170 |         "claim_flags": [
+  171 |           "Unrealistic if sold as passive and immediate",
+  172 |           "Unrealistic if no client acquisition plan exists",
+  173 |           "Unrealistic if a seller claims rankings or rented leads quickly in competitive niches"
+  174 |         ],
+  175 |         "budget_fit_in_inr": "May fit for setup only; real monetization usually needs more effort than the gig implies"
+  176 |       },
+  177 |       {
+  178 |         "rank": 6,
+  179 |         "project_type": "Faceless YouTube automation",
+  180 |         "roi_assessment": "Poor fit for fast ROI and low maintenance. Monetization thresholds, content consistency, editing quality, and platform risk make this weak for immediate returns.",
+  181 |         "day_1_roi_realism": "Effectively unrealistic",
+  182 |         "maintenance_level": "High despite being marketed as passive",
+  183 |         "usd_earning_from_india": "Possible eventually, but slow and uncertain",
+  184 |         "why_it_ranks_low": [
+  185 |           "Needs repeated publishing",
+  186 |           "Monetization often takes time",
+  187 |           "High risk of low-quality outsourced content",
+  188 |           "Algorithm dependence is strong"
+  189 |         ],
+  190 |         "realistic_risks": [
+  191 |           "Copyright/reuse issues",
+  192 |           "Poor retention",
+  193 |           "No guarantee of monetization approval",
+  194 |           "Requires constant testing and iteration"
+  195 |         ],
+  196 |         "claim_flags": [
+  197 |           "Unrealistic if seller calls it passive from the start",
+  198 |           "Unrealistic if they promise quick monetization or viral growth",
+  199 |           "Unrealistic if they provide bulk content with no retention strategy"
+  200 |         ],
+  201 |         "budget_fit_in_inr": "Initial setup may fit, but sustainable operation usually needs ongoing spending"
+  202 |       },
+  203 |       {
+  204 |         "rank": 7,
+  205 |         "project_type": "Dropshipping store setup",
+  206 |         "roi_assessment": "Worst fit for low maintenance and reliable fast ROI under this brief. It typically needs constant ad testing, supplier oversight, customer support, and refund handling.",
+  207 |         "day_1_roi_realism": "Possible only with ad spend and luck; not reliable",
+  208 |         "maintenance_level": "High",
+  209 |         "usd_earning_from_india": "Possible, but operationally intensive",
+  210 |         "why_it_ranks_last": [
+  211 |           "High vigilance business model",
+  212 |           "Margins and ad economics are unstable",
+  213 |           "Refunds/disputes/logistics increase workload"
+  214 |         ],
+  215 |         "realistic_risks": [
+  216 |           "Heavy dependence on paid ads",
+  217 |           "Supplier delays and quality problems",
+  218 |           "Chargebacks and account issues",
+  219 |           "Short-lived winning products"
+  220 |         ],
+  221 |         "claim_flags": [
+  222 |           "Unrealistic if seller promises automated passive income",
+  223 |           "Unrealistic if no paid acquisition strategy is discussed",
+  224 |           "Unrealistic if product research is generic or copied"
+  225 |         ],
+  226 |         "budget_fit_in_inr": "Store setup may fit, but real testing often needs additional capital"
+  227 |       }
+  228 |     ],
+  229 |     "best_options_for_user_goal": {
+  230 |       "top_pick": "Digital product store setup (Etsy/Gumroad)",
+  231 |       "runner_up": "Print-on-demand on Etsy, preferably niche-focused rather than general Shopify-first",
+  232 |       "third_choice": "Amazon KDP, only if niche/keyword research quality is strong",
+  233 |       "avoid_for_day_1_roi": [
+  234 |         "Affiliate niche SEO sites",
+  235 |         "Faceless YouTube automation",
+  236 |         "Lead gen/rank-and-rent",
+  237 |         "Dropshipping"
+  238 |       ]
+  239 |     },
+  240 |     "day_1_roi_truth_filter": {
+  241 |       "most_realistic_interpretation": [
+  242 |         "True day-1 ROI is rare for new online assets.",
+  243 |         "The closest realistic models are digital products or niche Etsy/POD listings where a listing can begin selling soon after publication.",
+  244 |         "But even there, sales on day 1 depend on niche demand, listing quality, pricing, and platform trust signals."
+  245 |       ],
+  246 |       "generally_unrealistic_claims": [
+  247 |         "Guaranteed profits",
+  248 |         "Guaranteed first-day sales",
+  249 |         "Fully passive income from launch",
+  250 |         "Page-1 Google rankings in days",
+  251 |         "Instant YouTube monetization",
+  252 |         "Profitable dropshipping without ad testing or ongoing management"
+  253 |       ]
+  254 |     },
+  255 |     "practical_recommendation_for_fiverr_screening": [
+  256 |       "Prefer gigs that include niche validation, keyword research, and conversion-focused listing assets.",
+  257 |       "Avoid gigs that emphasize quantity over quality, such as many low-quality products/books/listings.",
+  258 |       "Prefer deliverables with editable source files, storefront SEO setup, thumbnail/mockup design, and competitor analysis.",
+  259 |       "Ask whether the offer includes market research, not just store creation.",
+  260 |       "Ask for realistic expected timeline to first sale instead of revenue promises."
+  261 |     ],
+  262 |     "final_conclusion": "Based on the available context, the strongest low-maintenance USD-earning Fiverr project type for India with the fastest plausible ROI is digital product store setup, followed by niche print-on-demand and then carefully researched Amazon KDP. Claims of guaranteed day-1 income are unrealistic across nearly all categories. Without actual scraped Fiverr listings, no seller-specific shortlist can be verified."
+  263 |   },
+  264 |   "spawn": [],
+  265 |   "done": true
+  266 | }
+······································································
+  [INFO]  [18:22:50.855] Parsing JSON response from ROI Feasibility Evaluator...
+  [INFO]  [18:22:50.855] Raw response length: 14462 chars
+  [OK]    [18:22:50.855] JSON parsed directly
+
+  [PARSED] RESULT for [ROI Feasibility Evaluator]:
+     thinking : 1. I checked the provided context for actual scraped Fiverr project data, but none was available: no screenshots, no HTML exports, no OCR text, no URLs, and no scraped listing rows. 2. Because there are no verified Fiverr gigs to score individually, I cannot truthfully assess specific sellers or exa
+     output   : {'status': 'partial_but_actionable_assessment', 'evidence_limitations': ['No actual scraped Fiverr listings were provided in the context.', 'No seller-level pricing, delivery times, reviews, or gig URLs can be verified.', 'Therefore this is a project-type feasibility ranking, not a verified ranking 
+     done     : True
+     spawn    : 0 agent(s)
+  [OK]    [18:22:50.856] Agent #8 [ROI Feasibility Evaluator] completed. Output stored.
+  [INFO]  [18:22:50.856] Agent [ROI Feasibility Evaluator] did not spawn any children.
+
+██████████████████████████████████████████████████████████████████████
+  📊 FINAL SYNTHESIS
+██████████████████████████████████████████████████████████████████████
+  [INFO]  [18:22:50.856] All agents done. Running final synthesizer...
+  [INFO]  [18:22:50.856] Context built from last 5 agent output(s), 18399 chars
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #11 — FINAL SYNTHESIZER
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:22:50.857] Model     : oca/gpt-5.4
+  [INFO]  [18:22:50.857] Stream    : True (always)
+  [INFO]  [18:22:50.857] Chars in  : 18965
+······································································
+>> PROMPT [CALL #11 — FINAL SYNTHESIZER]  @ 18:22:50.857
+······································································
+    1 | You are a final report synthesizer. Combine all agent outputs into a clean, structured, detailed final answer.
+    2 | 
+    3 | Original Goal: 
+    4 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    5 | 
+    6 | 
+    7 | All Agent Outputs:
+    8 | [Filesystem Artifact Finder @ depth 3]: Unable to list exact artifact file paths because the workspace and Smoketestall directories were not exposed in the provided context, and no filesystem tool/output is available here.
+    9 | 
+   10 | Current verified findings:
+   11 | - Screenshots: no exact paths available from context
+   12 | - HTML exports: no exact paths available from context
+   13 | - OCR text files: no exact paths available from context
+   14 | - Scraped result files: no exact paths available from context
+   15 | - Google-related artifacts: none discoverable from context
+   16 | - Fiverr-related artifacts: none discoverable from context
+   17 | 
+   18 | What was checked based on prior context:
+   19 | - No Smoketestall output directory listing was provided
+   20 | - No workspace directory listing was provided
+   21 | - No filenames or absolute/relative paths were provided
+   22 | - No screenshot/image references were provided
+   23 | - No HTML export filenames were provided
+   24 | - No OCR text filenames were provided
+   25 | - No scraped JSON/CSV/TXT/NDJSON result filenames were provided
+   26 | 
+   27 | Therefore, there are currently no exact paths I can report truthfully.
+   28 | 
+   29 | [Fiverr Evidence Extractor @ depth 2]: Extraction result from provided context:
+   30 | 
+   31 | Status: No Smoketestall Fiverr captures or scraped listings were included in the supplied context, so no verified Fiverr evidence can be extracted.
+   32 | 
+   33 | Verified findings:
+   34 | - Smoketestall Fiverr screenshots/captures: not provided
+   35 | - Scraped Fiverr listing rows: not provided
+   36 | - Seller profile URLs: not provided
+   37 | - Gig URLs: not provided
+   38 | - OCR text from Fiverr screenshots: not provided
+   39 | - HTML exports containing Fiverr listings: not provided
+   40 | - Any seller names, gig titles, prices, package tiers, delivery times, ratings, or review counts: not present in context
+   41 | 
+   42 | Therefore, the following requested fields cannot be truthfully extracted from current evidence:
+   43 | - seller_name
+   44 | - gig_title
+   45 | - price
+   46 | - package_details
+   47 | - delivery_time
+   48 | - rating
+   49 | - url
+   50 | - low-maintenance-income notes tied to specific gigs
+   51 | 
+   52 | What can be stated from context only:
+   53 | - Budget ceiling: ₹50,000
+   54 | - Desired outcome: low-maintenance online income setup
+   55 | - Preferred earning currency: USD
+   56 | - Preferred platform to hire from: Fiverr
+   57 | - Candidate business-model categories previously identified as potentially lower-maintenance:
+   58 |   1. Etsy/Shopify print-on-demand setup with SEO listings
+   59 |   2. Digital product store setup for Etsy/Gumroad (templates, planners, Notion, Canva assets)
+   60 |   3. Affiliate niche website with content and affiliate integration
+   61 |   4. Amazon KDP setup
+   62 | - Categories previously noted as weaker fit for low-vigilance/day-1 ROI:
+   63 |   1. Faceless YouTube automation
+   64 |   2. Dropshipping
+   65 |   3. Rank-and-rent / lead gen for immediate revenue expectations
+   66 | 
+   67 | Evidence table:
+   68 | [
+   69 |   {
+   70 |     "seller_name": null,
+   71 |     "gig_title": null,
+   72 |     "price": null,
+   73 |     "package_details": null,
+   74 |     "delivery_time": null,
+   75 |     "rating": null,
+   76 |     "url": null,
+   77 |     "notes": "No Smoketestall Fiverr artifact provided in context. Cannot verify any listing details."
+   78 |   }
+   79 | ]
+   80 | 
+   81 | Conclusion:
+   82 | - The specific goal is not fully satisfiable from the current context because there are no actual Smoketestall Fiverr captures or scraped listings to review.
+   83 | - To complete the requested extraction, the missing source artifacts must be supplied: screenshots, OCR text, scraped CSV/JSON rows, HTML exports, or direct listing URLs.
+   84 | 
+   85 | [Google Capture Extractor @ depth 2]: {'status': 'no_google_captures_available_in_context', 'google_capture_review': {'captures_found': 0, 'search_queries_extracted': [], 'results_extracted': [], 'urls_extracted': []}, 'verified_observations': ['No Smoketestall Google search captures were included in the provided context.', 'No Google screenshots, OCR text, HTML exports, or scraped search-result rows were provided.', 'No artifact filenames or paths for Google captures were provided.', 'Therefore, no specific Google search queries, visible result titles, snippets, or URLs can be extracted truthfully.'], 'relevant_evidence_from_context_only': {'user_constraints': {'budget_inr': 50000, 'hire_via': 'Fiverr', 'goal': 'low-vigilance online business', 'revenue_currency_preference': 'USD', 'roi_preference': 'faster ROI / preferably day-1 earnings if possible'}, 'candidate_business_ideas_mentioned': ['Print-on-demand store setup on Etsy/Shopify with SEO-optimized listings', 'Digital product store setup on Etsy/Gumroad (templates, planners, Notion, Canva assets)', 'Affiliate niche website with SEO content and affiliate integration', 'Amazon KDP setup'], 'weaker_fit_categories_mentioned': ['Faceless YouTube automation', 'Dropshipping', 'Lead generation / rank-and-rent for immediate revenue expectations'], 'why_relevant': ['Etsy/Gumroad digital products and POD can earn in USD and may be comparatively low-maintenance after setup.', 'Affiliate niche sites and Amazon KDP can be low-maintenance after buildout, but day-1 revenue is less realistic.', 'Dropshipping and YouTube automation were flagged in the context as higher-vigilance or slower-to-ROI options.']}, 'evidence_gaps_blocking_full_extraction': ['Missing Google screenshots/captures', 'Missing OCR text from captures', 'Missing HTML exports of Google result pages', 'Missing scraped Google result rows', 'Missing direct URLs or artifact file paths'], 'next_required_input': 'Provide the Smoketestall Google artifacts themselves (screenshots, OCR text, HTML exports, scraped rows, or file paths) so I can extract the exact search queries, visible result titles, snippets, and URLs.'}
+   86 | 
+   87 | [Fiverr Scraping Analyst @ depth 1]: {'status': 'insufficient_evidence', 'summary': 'No available Fiverr captures/scrapes were present in the supplied context, so no freelancers can be verified or shortlisted truthfully.', 'budget_constraint': {'currency': 'INR', 'max_total_budget': 50000}, 'target_project_characteristics': ['low-vigilance', 'USD-earning', 'setup by Fiverr freelancer', 'preferably low-maintenance', 'preferably faster ROI'], 'verified_findings': [], 'structured_evidence_table': [], 'evidence_gaps': ['No Fiverr screenshots/captures provided', 'No scraped Fiverr listing rows provided', 'No seller names visible in source evidence', 'No gig titles visible in source evidence', 'No package pricing visible in source evidence', 'No deliverables/package details visible in source evidence', 'No gig URLs or seller profile links provided', 'No screenshot filenames, artifact paths, or capture references provided', 'No OCR text or HTML exports from Fiverr pages provided'], 'candidate_categories_from_context_only_not_verified_to_specific_gigs': ['Etsy/Shopify print-on-demand setup with SEO listings', 'Digital product store setup for Etsy/Gumroad', 'Affiliate niche website with SEO content and affiliate integration', 'Amazon KDP setup'], 'required_next_inputs': ['Fiverr screenshots or screen captures', 'Scraped Fiverr CSV/JSON/HTML rows', 'Gig URLs', 'Seller profile URLs', 'OCR text from Fiverr screenshots', 'Artifact filenames or workspace paths'], 'conclusion': 'I cannot identify or evidence any Fiverr freelancers within the ₹50,000 budget from the currently available materials because no Fiverr capture/scrape artifacts were actually provided.'}
+   88 | 
+   89 | [ROI Feasibility Evaluator @ depth 1]: {'status': 'partial_but_actionable_assessment', 'evidence_limitations': ['No actual scraped Fiverr listings were provided in the context.', 'No seller-level pricing, delivery times, reviews, or gig URLs can be verified.', 'Therefore this is a project-type feasibility ranking, not a verified ranking of specific Fiverr gigs.'], 'evaluation_criteria': {'primary': ['Fastest realistic ROI', 'Possibility of day-1 or near-immediate revenue', 'Low maintenance after setup', 'Can earn in USD from India', 'Fit within approximate ₹50,000 total outsourcing budget'], 'scoring_note': 'Higher rank means better balance of realistic speed, low maintenance, and USD earning potential.'}, 'ranked_project_types': [{'rank': 1, 'project_type': 'Digital product store setup (Etsy/Gumroad) with templates, planners, Notion/Canva assets', 'roi_assessment': 'Best overall fit for fastest plausible ROI and low maintenance. Day-1 ROI is possible but not reliable; fastest realistic outcomes usually come if strong products, optimized listings, and demand validation already exist.', 'day_1_roi_realism': 'Possible but uncommon', 'maintenance_level': 'Low to low-medium after setup', 'usd_earning_from_india': 'Strong', 'why_it_ranks_high': ['No inventory or shipping', 'High gross margins', 'Can sell globally in USD', 'Once listings and products are made, upkeep is relatively light', 'Easy to scale by adding more SKUs'], 'main_dependencies': ['Product-market fit', 'Keyword-optimized listing titles/tags', 'Compelling thumbnails/mockups', 'Platform trust and initial traffic'], 'realistic_risks': ['Many Fiverr sellers oversell passive income potential', 'AI-generated low-quality templates often fail', 'Day-1 sales are not guaranteed without demand, niche fit, or some traffic base'], 'claim_flags': ['Unrealistic if seller promises guaranteed daily sales immediately', 'Unrealistic if seller claims fully passive income with no need for testing or listing iteration', 'Unrealistic if seller offers many products cheaply but no niche research or conversion assets'], 'budget_fit_in_inr': 'Usually fits within ₹50,000'}, {'rank': 2, 'project_type': 'Print-on-demand store setup (Etsy/Shopify) with SEO listings', 'roi_assessment': 'Good USD fit and low operational burden compared with physical ecommerce, but slower and less reliable than digital products because conversion depends heavily on niche/design quality and platform competition.', 'day_1_roi_realism': 'Low but possible in rare cases', 'maintenance_level': 'Low-medium', 'usd_earning_from_india': 'Strong', 'why_it_ranks_here': ['Can earn in USD from international buyers', 'No need to hold stock', 'Operational load can be moderate once integrations are working'], 'main_dependencies': ['Winning niche', 'Strong design quality', 'SEO and listing conversion', 'Reliable POD supplier integration', 'Customer service and returns workflow'], 'realistic_risks': ['Margins can be thin', 'Highly saturated categories', 'Shopify often needs traffic generation beyond setup', 'Etsy POD can work, but account trust and listing quality matter a lot'], 'claim_flags': ['Unrealistic if seller promises passive profits without discussing niche, margins, or traffic', 'Unrealistic if a new Shopify store is sold as day-1 profitable without ad budget or audience', 'Unrealistic if POD is framed as zero-maintenance; support issues and supplier problems still happen'], 'budget_fit_in_inr': 'Often fits within ₹50,000 for setup, but ads/ongoing tools may exceed that'}, {'rank': 3, 'project_type': 'Amazon KDP setup', 'roi_assessment': 'Low-maintenance in theory after launch, but fastest ROI is weaker than digital products unless the books target proven niches and have quality differentiation. Day-1 sales can happen, but usually small and inconsistent.', 'day_1_roi_realism': 'Possible but generally weak', 'maintenance_level': 'Low after setup', 'usd_earning_from_india': 'Strong', 'why_it_ranks_here': ['Global marketplace and USD royalties', 'No inventory handling', 'Can become low-maintenance if catalog quality is high'], 'main_dependencies': ['Keyword demand', 'Low-content vs high-quality content strategy', 'Cover quality', 'Category competition', 'Compliance with Amazon policies'], 'realistic_risks': ['Low-content books are crowded', 'Many Fiverr packages produce generic books with poor moat', 'Account or compliance risk if content quality is weak or too derivative'], 'claim_flags': ['Unrealistic if seller promises large passive royalties quickly from generic journals/planners', 'Unrealistic if they imply publishing many low-quality books guarantees income', 'Unrealistic if no keyword/niche validation is included'], 'budget_fit_in_inr': 'Usually fits within ₹50,000'}, {'rank': 4, 'project_type': 'Affiliate niche website with SEO content and affiliate integration', 'roi_assessment': 'Can become relatively low-maintenance later, but not suitable for day-1 ROI. This is usually one of the slowest models to monetize unless paired with an existing audience or paid traffic strategy.', 'day_1_roi_realism': 'Generally unrealistic', 'maintenance_level': 'Medium initially, low-medium later', 'usd_earning_from_india': 'Moderate to strong depending on niche/programs', 'why_it_ranks_lower': ['SEO takes time', 'Trust, rankings, and content depth matter', 'Affiliate approval and conversion require traffic'], 'main_dependencies': ['Search rankings', 'Commercial-intent content', 'Backlinks or authority', 'Affiliate program acceptance', 'On-page SEO and analytics'], 'realistic_risks': ['Long payback period', 'Content can be generic if outsourced cheaply', 'Search volatility can hurt ROI'], 'claim_flags': ['Unrealistic if seller promises quick passive commissions from a brand-new SEO site', 'Unrealistic if they promise page-1 rankings or income in days', 'Unrealistic if site setup is sold as sufficient without traffic acquisition'], 'budget_fit_in_inr': 'Setup may fit, but meaningful content/SEO usually needs more time and often more budget'}, {'rank': 5, 'project_type': 'Lead generation / rank-and-rent', 'roi_assessment': 'Potentially lucrative in USD, but not realistic for day-1 or fast ROI for most buyers hiring from scratch. Requires local market selection, rankings, funnel setup, and sales/onboarding of clients.', 'day_1_roi_realism': 'Highly unrealistic', 'maintenance_level': 'Medium to high until stable', 'usd_earning_from_india': 'Possible but operationally heavier', 'why_it_ranks_low': ['Needs rankings or outbound sales', 'Often requires active client management', 'Revenue depends on closing local businesses'], 'main_dependencies': ['Local SEO performance', 'Lead quality', 'Call handling/forms/tracking', 'Sales process for renting leads'], 'realistic_risks': ['Long setup-to-revenue delay', 'Can become a service business rather than passive income', 'Quality control and follow-up needed'], 'claim_flags': ['Unrealistic if sold as passive and immediate', 'Unrealistic if no client acquisition plan exists', 'Unrealistic if a seller claims rankings or rented leads quickly in competitive niches'], 'budget_fit_in_inr': 'May fit for setup only; real monetization usually needs more effort than the gig implies'}, {'rank': 6, 'project_type': 'Faceless YouTube automation', 'roi_assessment': 'Poor fit for fast ROI and low maintenance. Monetization thresholds, content consistency, editing quality, and platform risk make this weak for immediate returns.', 'day_1_roi_realism': 'Effectively unrealistic', 'maintenance_level': 'High despite being marketed as passive', 'usd_earning_from_india': 'Possible eventually, but slow and uncertain', 'why_it_ranks_low': ['Needs repeated publishing', 'Monetization often takes time', 'High risk of low-quality outsourced content', 'Algorithm dependence is strong'], 'realistic_risks': ['Copyright/reuse issues', 'Poor retention', 'No guarantee of monetization approval', 'Requires constant testing and iteration'], 'claim_flags': ['Unrealistic if seller calls it passive from the start', 'Unrealistic if they promise quick monetization or viral growth', 'Unrealistic if they provide bulk content with no retention strategy'], 'budget_fit_in_inr': 'Initial setup may fit, but sustainable operation usually needs ongoing spending'}, {'rank': 7, 'project_type': 'Dropshipping store setup', 'roi_assessment': 'Worst fit for low maintenance and reliable fast ROI under this brief. It typically needs constant ad testing, supplier oversight, customer support, and refund handling.', 'day_1_roi_realism': 'Possible only with ad spend and luck; not reliable', 'maintenance_level': 'High', 'usd_earning_from_india': 'Possible, but operationally intensive', 'why_it_ranks_last': ['High vigilance business model', 'Margins and ad economics are unstable', 'Refunds/disputes/logistics increase workload'], 'realistic_risks': ['Heavy dependence on paid ads', 'Supplier delays and quality problems', 'Chargebacks and account issues', 'Short-lived winning products'], 'claim_flags': ['Unrealistic if seller promises automated passive income', 'Unrealistic if no paid acquisition strategy is discussed', 'Unrealistic if product research is generic or copied'], 'budget_fit_in_inr': 'Store setup may fit, but real testing often needs additional capital'}], 'best_options_for_user_goal': {'top_pick': 'Digital product store setup (Etsy/Gumroad)', 'runner_up': 'Print-on-demand on Etsy, preferably niche-focused rather than general Shopify-first', 'third_choice': 'Amazon KDP, only if niche/keyword research quality is strong', 'avoid_for_day_1_roi': ['Affiliate niche SEO sites', 'Faceless YouTube automation', 'Lead gen/rank-and-rent', 'Dropshipping']}, 'day_1_roi_truth_filter': {'most_realistic_interpretation': ['True day-1 ROI is rare for new online assets.', 'The closest realistic models are digital products or niche Etsy/POD listings where a listing can begin selling soon after publication.', 'But even there, sales on day 1 depend on niche demand, listing quality, pricing, and platform trust signals.'], 'generally_unrealistic_claims': ['Guaranteed profits', 'Guaranteed first-day sales', 'Fully passive income from launch', 'Page-1 Google rankings in days', 'Instant YouTube monetization', 'Profitable dropshipping without ad testing or ongoing management']}, 'practical_recommendation_for_fiverr_screening': ['Prefer gigs that include niche validation, keyword research, and conversion-focused listing assets.', 'Avoid gigs that emphasize quantity over quality, such as many low-quality products/books/listings.', 'Prefer deliverables with editable source files, storefront SEO setup, thumbnail/mockup design, and competitor analysis.', 'Ask whether the offer includes market research, not just store creation.', 'Ask for realistic expected timeline to first sale instead of revenue promises.'], 'final_conclusion': 'Based on the available context, the strongest low-maintenance USD-earning Fiverr project type for India with the fastest plausible ROI is digital product store setup, followed by niche print-on-demand and then carefully researched Amazon KDP. Claims of guaranteed day-1 income are unrealistic across nearly all categories. Without actual scraped Fiverr listings, no seller-specific shortlist can be verified.'}
+   90 | 
+   91 | Write a clean, complete final result.
+······································································
+
+  [STREAM] LIVE OUTPUT [FINAL SYNTHESIZER]:
+  ------------------------------------------------------------
+  # Final Report
+
+## Executive Summary
+
+Based on the available agent outputs, **no actual Fiverr scrape evidence, screenshots, URLs, or listing data were provided**, so I **cannot truthfully name a verified Fiverr freelancer** within your ₹50,000 budget.
+
+However, the outputs do allow a strong **project-type recommendation** for your goal:
+
+### Best fit for your goal
+If you want:
+
+- **low vigilance / low maintenance**
+- **earn in dollars**
+- **fit within ₹50,000**
+- **faster ROI**
+- and the closest possible chance of **sales from day 1**
+
+then the **best project type** is:
+
+## 1) Digital Product Store Setup  
+**Platforms:** Etsy or Gumroad  
+**Products:** templates, planners, Notion templates, Canva assets, printable packs, trackers, business sheets, wedding templates, social media kits
+
+This is the strongest option because:
+
+- no inventory
+- no shipping
+- high margins
+- can sell globally in **USD**
+- easier to run from India
+- can be relatively low maintenance after setup
+- setup is usually possible inside your budget
+
+### Realistic truth:
+- **Day-1 earnings are possible, but not guaranteed**
+- This is still the **closest realistic model** to what you want
+- Anyone promising guaranteed immediate profits is likely exaggerating
+
+---
+
+## Important Limitation
+
+## No Fiverr Evidence Was Actually Available
+All Fiverr-related agent outputs agree on the same point:
+
+- no screenshots
+- no scraped rows
+- no seller profiles
+- no gig URLs
+- no prices
+- no package details
+- no ratings
+- no OCR text
+- no file paths
+
+So:
+
+## I cannot provide a verified freelancer shortlist from Fiverr yet.
+
+If you want a real seller recommendation, you need to provide at least one of these:
+
+- Fiverr screenshots
+- scraped Fiverr CSV/JSON
+- gig URLs
+- seller profile URLs
+- HTML exports
+- OCR text from screenshots
+
+---
+
+# Your Goal, Interpreted Clearly
+
+You have **₹50,000** to invest and want a Fiverr freelancer to build something that:
+
+- needs **very little ongoing attention**
+- starts earning **as fast as possible**
+- earns in **USD**
+- gives **better ROI**
+- is suitable for someone in India
+- avoids business models that require constant monitoring, ad spend, customer support, or daily management
+
+That means the ideal project should be:
+
+- low setup risk
+- low operating complexity
+- globally sellable
+- high-margin
+- not dependent on a warehouse, team, or active sales calls
+
+---
+
+# Best Project Types Ranked for Your Goal
+
+## 1. Digital Product Store Setup on Etsy/Gumroad
+### Best overall choice
+
+**Examples**
+- Notion templates
+- Canva templates
+- budget planners
+- wedding planners
+- resume templates
+- social media kits
+- printable business sheets
+- study planners
+- kids worksheets
+- invoice packs
+- digital journals
+
+### Why this ranks #1
+- No physical stock
+- No shipping
+- Very high profit margin
+- Can sell to US/UK buyers in dollars
+- Once listings are up, maintenance can be low
+- Fiverr sellers can usually build this within budget
+
+### ROI outlook
+- **Fastest plausible ROI among the options**
+- Day-1 sale is **possible but uncommon**
+- Better chance of early sales if:
+  - niche is validated
+  - product solves a real need
+  - listing SEO is strong
+  - thumbnails/mockups look professional
+
+### Budget fit
+- Usually fits within **₹50,000**
+
+### Risks
+- Many sellers create generic low-quality templates
+- Oversaturated products may not sell
+- “Passive income” is often oversold
+
+### Best use of budget
+Use budget for:
+- niche research
+- keyword research
+- 10–30 high-quality products
+- strong thumbnails/mockups
+- Etsy/Gumroad store setup
+- SEO titles, tags, descriptions
+- editable source files
+
+---
+
+## 2. Niche Print-on-Demand Store Setup
+### Second-best option
+
+**Platforms**
+- Etsy + Printify/Printful
+- Shopify + POD integration
+
+### Examples
+- mugs
+- t-shirts
+- tote bags
+- wall art
+- niche gifts
+- pet-themed products
+- occupation-themed products
+- personalized design concepts
+
+### Why it ranks #2
+- Can earn in USD
+- No need to hold stock
+- Can be outsourced on Fiverr
+- Lower maintenance than normal ecommerce
+
+### Why it is weaker than digital products
+- Lower margins
+- More competition
+- Customer support can still happen
+- Supplier issues can happen
+- Shopify often needs ads or traffic
+
+### ROI outlook
+- Possible to start selling early, but less reliable than digital products
+- Etsy POD can work better than Shopify for early traction
+
+### Budget fit
+- Setup often fits within **₹50,000**
+- But if ads are needed, total cost can rise
+
+### Risks
+- Saturated designs
+- weak niche research
+- poor designs
+- supplier quality issues
+- unrealistic “automated passive income” claims
+
+---
+
+## 3. Amazon KDP Setup
+### Third-best option
+
+**Examples**
+- low-content journals
+- puzzle books
+- planners
+- niche workbooks
+- log books
+- trackers
+- guided journals
+
+### Why it ranks #3
+- Can earn in USD
+- No stock
+- Low maintenance after publishing
+- Can work if niche and keywords are researched properly
+
+### Why not higher
+- Very crowded
+- Many Fiverr gigs produce generic books
+- Fast ROI is less reliable than Etsy/Gumroad digital products
+
+### ROI outlook
+- Sales can happen early, but often small and inconsistent
+- Better for gradual royalty income than immediate income
+
+### Budget fit
+- Usually fits within **₹50,000**
+
+### Risks
+- low-quality books
+- account issues if content is weak or too derivative
+- generic journal/planner packs rarely stand out
+
+---
+
+# Models You Should Avoid for Your Goal
+
+## 4. Affiliate Niche Website
+Not good if you want fast ROI.
+
+Why:
+- SEO takes time
+- rankings take time
+- traffic takes time
+- no realistic day-1 earnings
+
+Good long-term maybe, but **not for your stated priority**.
+
+---
+
+## 5. Lead Generation / Rank-and-Rent
+Can make dollars, but not low-vigilance.
+
+Why:
+- needs rankings or active outreach
+- often needs client management
+- revenue takes time
+- not day-1 friendly
+
+---
+
+## 6. Faceless YouTube Automation
+Poor match.
+
+Why:
+- not truly passive
+- monetization takes time
+- content quality problems
+- constant uploading/testing needed
+- high platform risk
+
+---
+
+## 7. Dropshipping
+Worst fit for your requirement.
+
+Why:
+- high vigilance
+- ad testing needed
+- customer support needed
+- supplier issues
+- refunds, chargebacks, logistics
+- not low maintenance
+
+---
+
+# What Is Actually Realistic About “Day-1 ROI”?
+
+This is important.
+
+## Truth:
+For a **new online asset**, true day-1 ROI is rare.
+
+### Closest realistic options:
+1. **Digital products on Etsy/Gumroad**
+2. **Niche POD on Etsy**
+3. **Carefully researched KDP**
+
+Even in these, day-1 sales depend on:
+
+- demand
+- niche quality
+- keyword targeting
+- listing quality
+- thumbnail quality
+- pricing
+- platform trust
+- competition
+
+So the correct expectation is:
+
+- **possible early sales**
+- **not guaranteed**
+- **faster than SEO sites, YouTube, or dropshipping**
+- **best chance comes from digital products**
+
+---
+
+# Best Recommendation for You
+
+## Recommended main choice:
+# Hire a Fiverr freelancer for a Digital Product Store Setup
+
+### Best version of this project:
+Ask for a freelancer to build:
+
+- **Etsy or Gumroad digital product store**
+- in a **specific niche**
+- with **validated demand**
+- with **10–30 quality products**
+- plus **SEO-optimized listings**
+- plus **professional thumbnails/mockups**
+- plus **editable source files**
+- plus **keyword research**
+- plus **competitor analysis**
+
+### Good niche examples
+- wedding templates
+- small business invoice packs
+- student planners
+- ADHD planners
+- fitness trackers
+- church/ministry templates
+- real estate social media templates
+- teacher printables
+- resume/CV packs
+- budgeting/finance planners
+- Etsy seller tools
+- productivity templates
+- niche planners by profession
+
+---
+
+# How to Use Your ₹50,000 Budget Smartly
+
+## Option A: Best allocation for highest chance of ROI
+### Digital product model
+
+- ₹20,000–₹30,000: Fiverr freelancer for store + products + SEO
+- ₹5,000–₹10,000: extra thumbnail/mockup design
+- ₹5,000–₹10,000: initial testing, listing improvements, premium tools if needed
+- Remaining: reserve for small iterations
+
+This is safer than spending all ₹50,000 on a huge package from one seller.
+
+---
+
+## Option B: Hybrid lower-risk approach
+Split budget into:
+
+- one freelancer for niche + keyword research
+- one freelancer for product design
+- one freelancer for listing SEO / store setup
+
+This often gives better results than one “all-in-one passive income” seller.
+
+---
+
+# What to Look for in a Fiverr Seller
+
+Since no verified seller evidence is available yet, here is the exact screening logic you should use.
+
+## Prefer sellers who include:
+- niche research
+- keyword research
+- competitor analysis
+- conversion-focused listing titles and descriptions
+- thumbnails/mockups
+- editable source files
+- real product differentiation
+- clear deliverables
+- realistic timeline to first sale
+
+## Avoid sellers who say:
+- guaranteed daily income
+- fully passive from day 1
+- guaranteed first-page ranking
+- guaranteed Etsy sales
+- guaranteed royalties
+- “100 products for cheap” with no research
+- “automated business with zero work forever”
+
+Those are red flags.
+
+---
+
+# Questions You Should Ask Before Hiring on Fiverr
+
+Send these to any shortlisted seller:
+
+1. **What exact niche do you recommend and why?**
+2. **Will you do keyword research before creating products?**
+3. **How many products/listings are included?**
+4. **Will the products be original or mostly AI-generated?**
+5. **Will I get editable source files?**
+6. **What platform is better for my budget: Etsy or Gumroad?**
+7. **What is your realistic expectation for first sale timing?**
+8. **Can you share examples of stores/products that are currently live?**
+9. **What part of the work affects sales the most in your process?**
+10. **What ongoing work will I still need to do after delivery?**
+11. **Do I need ad spend, or is this organic only?**
+12. **What makes your approach better than generic template bundles?**
+
+A good seller will answer directly and realistically.
+
+---
+
+# Best Practical Strategy for You
+
+## Most suitable path:
+### Start with Etsy or Gumroad digital products
+
+### Why this is best:
+- lowest maintenance among fast-ROI models
+- best USD earning suitability from India
+- highest margin
+- easier to outsource setup
+- fits your budget
+- does not need inventory or shipping
+
+### If you want even lower complexity:
+Choose **Gumroad**
+- simpler
+- easier to manage
+- but traffic may be harder
+
+### If you want better organic marketplace discovery:
+Choose **Etsy**
+- stronger for discovery
+- better chance of organic traffic
+- but platform competition and account quality matter
+
+For your goal, **Etsy digital products** is likely the strongest balance.
+
+---
+
+# Clear Final Answer
+
+## If I must give you one answer:
+With ₹50,000, the **best Fiverr project type** for a **low-vigilance, USD-earning, faster-ROI business** is:
+
+# Etsy/Gumroad Digital Product Store Setup
+
+### Second choice:
+# Niche Etsy Print-on-Demand
+
+### Third choice:
+# Amazon KDP with real niche research
+
+### Avoid:
+- dropshipping
+- faceless YouTube automation
+- affiliate SEO sites for fast ROI
+- rank-and-rent if you want low maintenance and early returns
+
+---
+
+# What I Cannot Truthfully Provide Yet
+
+Because no Fiverr scrape/capture evidence was included, I **cannot truthfully provide**:
+
+- verified freelancer names
+- verified gig URLs
+- verified prices
+- verified ratings
+- verified package comparisons
+
+---
+
+# What You Should Do Next
+
+## To get a true seller shortlist, send me any of the following:
+- Fiverr screenshots
+- Fiverr gig URLs
+- exported HTML
+- OCR text
+- CSV/JSON scraped Fiverr data
+
+Then I can produce a proper evidence-backed shortlist like:
+
+- seller name
+- gig title
+- package price
+- delivery time
+- rating/reviews
+- whether it fits your ₹50,000 budget
+- whether it matches low-maintenance / fast-ROI goals
+- final recommended seller
+
+---
+
+## Bottom Line
+
+### Best business model for your requirement:
+**Digital products on Etsy/Gumroad**
+
+### Best balance of:
+- fast ROI potential
+- low maintenance
+- USD income
+- low complexity
+- budget fit
+
+### But:
+**No actual Fiverr seller can be verified from the current evidence.**
+
+If you want, I can next help you with either of these:
+
+1. a **ready Fiverr search plan + exact keywords to find sellers**, or  
+2. a **buyer checklist/message template** to send to Fiverr freelancers before hiring.
+  ------------------------------------------------------------
+  [INFO]  [18:23:38.391] Time taken: 47.53s
+  [INFO]  [18:23:38.392] Chunks    : 2836
+  [INFO]  [18:23:38.392] Chars out : 12352
+······································································
+<< RESPONSE [CALL #11 — FINAL SYNTHESIZER]  @ 18:23:38.392
+······································································
+    1 | # Final Report
+    2 | 
+    3 | ## Executive Summary
+    4 | 
+    5 | Based on the available agent outputs, **no actual Fiverr scrape evidence, screenshots, URLs, or listing data were provided**, so I **cannot truthfully name a verified Fiverr freelancer** within your ₹50,000 budget.
+    6 | 
+    7 | However, the outputs do allow a strong **project-type recommendation** for your goal:
+    8 | 
+    9 | ### Best fit for your goal
+   10 | If you want:
+   11 | 
+   12 | - **low vigilance / low maintenance**
+   13 | - **earn in dollars**
+   14 | - **fit within ₹50,000**
+   15 | - **faster ROI**
+   16 | - and the closest possible chance of **sales from day 1**
+   17 | 
+   18 | then the **best project type** is:
+   19 | 
+   20 | ## 1) Digital Product Store Setup  
+   21 | **Platforms:** Etsy or Gumroad  
+   22 | **Products:** templates, planners, Notion templates, Canva assets, printable packs, trackers, business sheets, wedding templates, social media kits
+   23 | 
+   24 | This is the strongest option because:
+   25 | 
+   26 | - no inventory
+   27 | - no shipping
+   28 | - high margins
+   29 | - can sell globally in **USD**
+   30 | - easier to run from India
+   31 | - can be relatively low maintenance after setup
+   32 | - setup is usually possible inside your budget
+   33 | 
+   34 | ### Realistic truth:
+   35 | - **Day-1 earnings are possible, but not guaranteed**
+   36 | - This is still the **closest realistic model** to what you want
+   37 | - Anyone promising guaranteed immediate profits is likely exaggerating
+   38 | 
+   39 | ---
+   40 | 
+   41 | ## Important Limitation
+   42 | 
+   43 | ## No Fiverr Evidence Was Actually Available
+   44 | All Fiverr-related agent outputs agree on the same point:
+   45 | 
+   46 | - no screenshots
+   47 | - no scraped rows
+   48 | - no seller profiles
+   49 | - no gig URLs
+   50 | - no prices
+   51 | - no package details
+   52 | - no ratings
+   53 | - no OCR text
+   54 | - no file paths
+   55 | 
+   56 | So:
+   57 | 
+   58 | ## I cannot provide a verified freelancer shortlist from Fiverr yet.
+   59 | 
+   60 | If you want a real seller recommendation, you need to provide at least one of these:
+   61 | 
+   62 | - Fiverr screenshots
+   63 | - scraped Fiverr CSV/JSON
+   64 | - gig URLs
+   65 | - seller profile URLs
+   66 | - HTML exports
+   67 | - OCR text from screenshots
+   68 | 
+   69 | ---
+   70 | 
+   71 | # Your Goal, Interpreted Clearly
+   72 | 
+   73 | You have **₹50,000** to invest and want a Fiverr freelancer to build something that:
+   74 | 
+   75 | - needs **very little ongoing attention**
+   76 | - starts earning **as fast as possible**
+   77 | - earns in **USD**
+   78 | - gives **better ROI**
+   79 | - is suitable for someone in India
+   80 | - avoids business models that require constant monitoring, ad spend, customer support, or daily management
+   81 | 
+   82 | That means the ideal project should be:
+   83 | 
+   84 | - low setup risk
+   85 | - low operating complexity
+   86 | - globally sellable
+   87 | - high-margin
+   88 | - not dependent on a warehouse, team, or active sales calls
+   89 | 
+   90 | ---
+   91 | 
+   92 | # Best Project Types Ranked for Your Goal
+   93 | 
+   94 | ## 1. Digital Product Store Setup on Etsy/Gumroad
+   95 | ### Best overall choice
+   96 | 
+   97 | **Examples**
+   98 | - Notion templates
+   99 | - Canva templates
+  100 | - budget planners
+  101 | - wedding planners
+  102 | - resume templates
+  103 | - social media kits
+  104 | - printable business sheets
+  105 | - study planners
+  106 | - kids worksheets
+  107 | - invoice packs
+  108 | - digital journals
+  109 | 
+  110 | ### Why this ranks #1
+  111 | - No physical stock
+  112 | - No shipping
+  113 | - Very high profit margin
+  114 | - Can sell to US/UK buyers in dollars
+  115 | - Once listings are up, maintenance can be low
+  116 | - Fiverr sellers can usually build this within budget
+  117 | 
+  118 | ### ROI outlook
+  119 | - **Fastest plausible ROI among the options**
+  120 | - Day-1 sale is **possible but uncommon**
+  121 | - Better chance of early sales if:
+  122 |   - niche is validated
+  123 |   - product solves a real need
+  124 |   - listing SEO is strong
+  125 |   - thumbnails/mockups look professional
+  126 | 
+  127 | ### Budget fit
+  128 | - Usually fits within **₹50,000**
+  129 | 
+  130 | ### Risks
+  131 | - Many sellers create generic low-quality templates
+  132 | - Oversaturated products may not sell
+  133 | - “Passive income” is often oversold
+  134 | 
+  135 | ### Best use of budget
+  136 | Use budget for:
+  137 | - niche research
+  138 | - keyword research
+  139 | - 10–30 high-quality products
+  140 | - strong thumbnails/mockups
+  141 | - Etsy/Gumroad store setup
+  142 | - SEO titles, tags, descriptions
+  143 | - editable source files
+  144 | 
+  145 | ---
+  146 | 
+  147 | ## 2. Niche Print-on-Demand Store Setup
+  148 | ### Second-best option
+  149 | 
+  150 | **Platforms**
+  151 | - Etsy + Printify/Printful
+  152 | - Shopify + POD integration
+  153 | 
+  154 | ### Examples
+  155 | - mugs
+  156 | - t-shirts
+  157 | - tote bags
+  158 | - wall art
+  159 | - niche gifts
+  160 | - pet-themed products
+  161 | - occupation-themed products
+  162 | - personalized design concepts
+  163 | 
+  164 | ### Why it ranks #2
+  165 | - Can earn in USD
+  166 | - No need to hold stock
+  167 | - Can be outsourced on Fiverr
+  168 | - Lower maintenance than normal ecommerce
+  169 | 
+  170 | ### Why it is weaker than digital products
+  171 | - Lower margins
+  172 | - More competition
+  173 | - Customer support can still happen
+  174 | - Supplier issues can happen
+  175 | - Shopify often needs ads or traffic
+  176 | 
+  177 | ### ROI outlook
+  178 | - Possible to start selling early, but less reliable than digital products
+  179 | - Etsy POD can work better than Shopify for early traction
+  180 | 
+  181 | ### Budget fit
+  182 | - Setup often fits within **₹50,000**
+  183 | - But if ads are needed, total cost can rise
+  184 | 
+  185 | ### Risks
+  186 | - Saturated designs
+  187 | - weak niche research
+  188 | - poor designs
+  189 | - supplier quality issues
+  190 | - unrealistic “automated passive income” claims
+  191 | 
+  192 | ---
+  193 | 
+  194 | ## 3. Amazon KDP Setup
+  195 | ### Third-best option
+  196 | 
+  197 | **Examples**
+  198 | - low-content journals
+  199 | - puzzle books
+  200 | - planners
+  201 | - niche workbooks
+  202 | - log books
+  203 | - trackers
+  204 | - guided journals
+  205 | 
+  206 | ### Why it ranks #3
+  207 | - Can earn in USD
+  208 | - No stock
+  209 | - Low maintenance after publishing
+  210 | - Can work if niche and keywords are researched properly
+  211 | 
+  212 | ### Why not higher
+  213 | - Very crowded
+  214 | - Many Fiverr gigs produce generic books
+  215 | - Fast ROI is less reliable than Etsy/Gumroad digital products
+  216 | 
+  217 | ### ROI outlook
+  218 | - Sales can happen early, but often small and inconsistent
+  219 | - Better for gradual royalty income than immediate income
+  220 | 
+  221 | ### Budget fit
+  222 | - Usually fits within **₹50,000**
+  223 | 
+  224 | ### Risks
+  225 | - low-quality books
+  226 | - account issues if content is weak or too derivative
+  227 | - generic journal/planner packs rarely stand out
+  228 | 
+  229 | ---
+  230 | 
+  231 | # Models You Should Avoid for Your Goal
+  232 | 
+  233 | ## 4. Affiliate Niche Website
+  234 | Not good if you want fast ROI.
+  235 | 
+  236 | Why:
+  237 | - SEO takes time
+  238 | - rankings take time
+  239 | - traffic takes time
+  240 | - no realistic day-1 earnings
+  241 | 
+  242 | Good long-term maybe, but **not for your stated priority**.
+  243 | 
+  244 | ---
+  245 | 
+  246 | ## 5. Lead Generation / Rank-and-Rent
+  247 | Can make dollars, but not low-vigilance.
+  248 | 
+  249 | Why:
+  250 | - needs rankings or active outreach
+  251 | - often needs client management
+  252 | - revenue takes time
+  253 | - not day-1 friendly
+  254 | 
+  255 | ---
+  256 | 
+  257 | ## 6. Faceless YouTube Automation
+  258 | Poor match.
+  259 | 
+  260 | Why:
+  261 | - not truly passive
+  262 | - monetization takes time
+  263 | - content quality problems
+  264 | - constant uploading/testing needed
+  265 | - high platform risk
+  266 | 
+  267 | ---
+  268 | 
+  269 | ## 7. Dropshipping
+  270 | Worst fit for your requirement.
+  271 | 
+  272 | Why:
+  273 | - high vigilance
+  274 | - ad testing needed
+  275 | - customer support needed
+  276 | - supplier issues
+  277 | - refunds, chargebacks, logistics
+  278 | - not low maintenance
+  279 | 
+  280 | ---
+  281 | 
+  282 | # What Is Actually Realistic About “Day-1 ROI”?
+  283 | 
+  284 | This is important.
+  285 | 
+  286 | ## Truth:
+  287 | For a **new online asset**, true day-1 ROI is rare.
+  288 | 
+  289 | ### Closest realistic options:
+  290 | 1. **Digital products on Etsy/Gumroad**
+  291 | 2. **Niche POD on Etsy**
+  292 | 3. **Carefully researched KDP**
+  293 | 
+  294 | Even in these, day-1 sales depend on:
+  295 | 
+  296 | - demand
+  297 | - niche quality
+  298 | - keyword targeting
+  299 | - listing quality
+  300 | - thumbnail quality
+  301 | - pricing
+  302 | - platform trust
+  303 | - competition
+  304 | 
+  305 | So the correct expectation is:
+  306 | 
+  307 | - **possible early sales**
+  308 | - **not guaranteed**
+  309 | - **faster than SEO sites, YouTube, or dropshipping**
+  310 | - **best chance comes from digital products**
+  311 | 
+  312 | ---
+  313 | 
+  314 | # Best Recommendation for You
+  315 | 
+  316 | ## Recommended main choice:
+  317 | # Hire a Fiverr freelancer for a Digital Product Store Setup
+  318 | 
+  319 | ### Best version of this project:
+  320 | Ask for a freelancer to build:
+  321 | 
+  322 | - **Etsy or Gumroad digital product store**
+  323 | - in a **specific niche**
+  324 | - with **validated demand**
+  325 | - with **10–30 quality products**
+  326 | - plus **SEO-optimized listings**
+  327 | - plus **professional thumbnails/mockups**
+  328 | - plus **editable source files**
+  329 | - plus **keyword research**
+  330 | - plus **competitor analysis**
+  331 | 
+  332 | ### Good niche examples
+  333 | - wedding templates
+  334 | - small business invoice packs
+  335 | - student planners
+  336 | - ADHD planners
+  337 | - fitness trackers
+  338 | - church/ministry templates
+  339 | - real estate social media templates
+  340 | - teacher printables
+  341 | - resume/CV packs
+  342 | - budgeting/finance planners
+  343 | - Etsy seller tools
+  344 | - productivity templates
+  345 | - niche planners by profession
+  346 | 
+  347 | ---
+  348 | 
+  349 | # How to Use Your ₹50,000 Budget Smartly
+  350 | 
+  351 | ## Option A: Best allocation for highest chance of ROI
+  352 | ### Digital product model
+  353 | 
+  354 | - ₹20,000–₹30,000: Fiverr freelancer for store + products + SEO
+  355 | - ₹5,000–₹10,000: extra thumbnail/mockup design
+  356 | - ₹5,000–₹10,000: initial testing, listing improvements, premium tools if needed
+  357 | - Remaining: reserve for small iterations
+  358 | 
+  359 | This is safer than spending all ₹50,000 on a huge package from one seller.
+  360 | 
+  361 | ---
+  362 | 
+  363 | ## Option B: Hybrid lower-risk approach
+  364 | Split budget into:
+  365 | 
+  366 | - one freelancer for niche + keyword research
+  367 | - one freelancer for product design
+  368 | - one freelancer for listing SEO / store setup
+  369 | 
+  370 | This often gives better results than one “all-in-one passive income” seller.
+  371 | 
+  372 | ---
+  373 | 
+  374 | # What to Look for in a Fiverr Seller
+  375 | 
+  376 | Since no verified seller evidence is available yet, here is the exact screening logic you should use.
+  377 | 
+  378 | ## Prefer sellers who include:
+  379 | - niche research
+  380 | - keyword research
+  381 | - competitor analysis
+  382 | - conversion-focused listing titles and descriptions
+  383 | - thumbnails/mockups
+  384 | - editable source files
+  385 | - real product differentiation
+  386 | - clear deliverables
+  387 | - realistic timeline to first sale
+  388 | 
+  389 | ## Avoid sellers who say:
+  390 | - guaranteed daily income
+  391 | - fully passive from day 1
+  392 | - guaranteed first-page ranking
+  393 | - guaranteed Etsy sales
+  394 | - guaranteed royalties
+  395 | - “100 products for cheap” with no research
+  396 | - “automated business with zero work forever”
+  397 | 
+  398 | Those are red flags.
+  399 | 
+  400 | ---
+  401 | 
+  402 | # Questions You Should Ask Before Hiring on Fiverr
+  403 | 
+  404 | Send these to any shortlisted seller:
+  405 | 
+  406 | 1. **What exact niche do you recommend and why?**
+  407 | 2. **Will you do keyword research before creating products?**
+  408 | 3. **How many products/listings are included?**
+  409 | 4. **Will the products be original or mostly AI-generated?**
+  410 | 5. **Will I get editable source files?**
+  411 | 6. **What platform is better for my budget: Etsy or Gumroad?**
+  412 | 7. **What is your realistic expectation for first sale timing?**
+  413 | 8. **Can you share examples of stores/products that are currently live?**
+  414 | 9. **What part of the work affects sales the most in your process?**
+  415 | 10. **What ongoing work will I still need to do after delivery?**
+  416 | 11. **Do I need ad spend, or is this organic only?**
+  417 | 12. **What makes your approach better than generic template bundles?**
+  418 | 
+  419 | A good seller will answer directly and realistically.
+  420 | 
+  421 | ---
+  422 | 
+  423 | # Best Practical Strategy for You
+  424 | 
+  425 | ## Most suitable path:
+  426 | ### Start with Etsy or Gumroad digital products
+  427 | 
+  428 | ### Why this is best:
+  429 | - lowest maintenance among fast-ROI models
+  430 | - best USD earning suitability from India
+  431 | - highest margin
+  432 | - easier to outsource setup
+  433 | - fits your budget
+  434 | - does not need inventory or shipping
+  435 | 
+  436 | ### If you want even lower complexity:
+  437 | Choose **Gumroad**
+  438 | - simpler
+  439 | - easier to manage
+  440 | - but traffic may be harder
+  441 | 
+  442 | ### If you want better organic marketplace discovery:
+  443 | Choose **Etsy**
+  444 | - stronger for discovery
+  445 | - better chance of organic traffic
+  446 | - but platform competition and account quality matter
+  447 | 
+  448 | For your goal, **Etsy digital products** is likely the strongest balance.
+  449 | 
+  450 | ---
+  451 | 
+  452 | # Clear Final Answer
+  453 | 
+  454 | ## If I must give you one answer:
+  455 | With ₹50,000, the **best Fiverr project type** for a **low-vigilance, USD-earning, faster-ROI business** is:
+  456 | 
+  457 | # Etsy/Gumroad Digital Product Store Setup
+  458 | 
+  459 | ### Second choice:
+  460 | # Niche Etsy Print-on-Demand
+  461 | 
+  462 | ### Third choice:
+  463 | # Amazon KDP with real niche research
+  464 | 
+  465 | ### Avoid:
+  466 | - dropshipping
+  467 | - faceless YouTube automation
+  468 | - affiliate SEO sites for fast ROI
+  469 | - rank-and-rent if you want low maintenance and early returns
+  470 | 
+  471 | ---
+  472 | 
+  473 | # What I Cannot Truthfully Provide Yet
+  474 | 
+  475 | Because no Fiverr scrape/capture evidence was included, I **cannot truthfully provide**:
+  476 | 
+  477 | - verified freelancer names
+  478 | - verified gig URLs
+  479 | - verified prices
+  480 | - verified ratings
+  481 | - verified package comparisons
+  482 | 
+  483 | ---
+  484 | 
+  485 | # What You Should Do Next
+  486 | 
+  487 | ## To get a true seller shortlist, send me any of the following:
+  488 | - Fiverr screenshots
+  489 | - Fiverr gig URLs
+  490 | - exported HTML
+  491 | - OCR text
+  492 | - CSV/JSON scraped Fiverr data
+  493 | 
+  494 | Then I can produce a proper evidence-backed shortlist like:
+  495 | 
+  496 | - seller name
+  497 | - gig title
+  498 | - package price
+  499 | - delivery time
+  500 | - rating/reviews
+  501 | - whether it fits your ₹50,000 budget
+  502 | - whether it matches low-maintenance / fast-ROI goals
+  503 | - final recommended seller
+  504 | 
+  505 | ---
+  506 | 
+  507 | ## Bottom Line
+  508 | 
+  509 | ### Best business model for your requirement:
+  510 | **Digital products on Etsy/Gumroad**
+  511 | 
+  512 | ### Best balance of:
+  513 | - fast ROI potential
+  514 | - low maintenance
+  515 | - USD income
+  516 | - low complexity
+  517 | - budget fit
+  518 | 
+  519 | ### But:
+  520 | **No actual Fiverr seller can be verified from the current evidence.**
+  521 | 
+  522 | If you want, I can next help you with either of these:
+  523 | 
+  524 | 1. a **ready Fiverr search plan + exact keywords to find sellers**, or  
+  525 | 2. a **buyer checklist/message template** to send to Fiverr freelancers before hiring.
+······································································
+  [OK]    [18:23:38.642] Orchestration complete in 225.34s
+
+======================================================================
+  LOG CLOSED : 2026-03-22 18:23:38
+======================================================================

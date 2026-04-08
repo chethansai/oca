@@ -1,0 +1,6 @@
+2026/03/28-03:49:07.731 c460 Creating DB C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\chrome-extension_dioefchpekkdigjeiecepnlhpdcgnmml_0.indexeddb.leveldb since it was missing.
+2026/03/28-03:49:07.754 c460 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\chrome-extension_dioefchpekkdigjeiecepnlhpdcgnmml_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/28-18:04:41.496 e09c Level-0 table #5: started
+2026/03/28-18:04:41.505 e09c Level-0 table #5: 11537 bytes OK
+2026/03/28-18:04:41.510 e09c Delete type=0 #3
+2026/03/28-18:04:41.512 e09c Manual compaction at level-0 from (begin) .. (end); will stop at (end)

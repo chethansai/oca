@@ -1,0 +1,1174 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG v3 - Chrome CDP Edition
+  Task    : Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+  Started : 2026-03-21 03:18:21
+  Log     : logs\browse_acquire_com_all_listings_using_the_already___20260321_031821.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR v3 - Generic Chrome CDP Edition
+======================================================================
+  [INFO]  [03:18:21.108] Goal      : Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+  [INFO]  [03:18:21.108] Max Depth : 4
+  [INFO]  [03:18:21.108] Max Agents: 20
+  [INFO]  [03:18:21.108] Model     : oca/gpt-5.4
+  [INFO]  [03:18:21.108] Chrome CDP: http://localhost:9222
+  [INFO]  [03:18:21.109] Tools     : ['chrome_fetch', 'google_search', 'fetch_url', 'extract_and_fetch_listing_details', 'acquire_browse', 'acquire_browse_rag', 'chrome_fetch_listing', 'listing_detail_rag']
+  [INFO]  [03:18:21.109] Verifying Chrome CDP connection...
+  [OK]    [03:18:21.131] Chrome CDP connected: ws://localhost:9222/devtools/browser/45bf39fd-7df5-4a15-90be-812128da9df4
+  [OK]    [03:18:21.132] Chrome CDP OK: ws://localhost:9222/devtools/browser/45bf39fd-7df5-4a15-90be-812128da9df4
+  [INFO]  [03:18:21.132] Spawning agent #1: [Planner] depth=0
+
+======================================================================
+  AGENT: Planner  [depth=0]
+======================================================================
+  [INFO]  [03:18:21.134] Role  : Planner
+  [INFO]  [03:18:21.135] Goal  : Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+  [INFO]  [03:18:21.136] Tools : ['chrome_fetch', 'fetch_url', 'google_search']
+
+======================================================================
+  LLM CALL #1 - Planner @ depth 0 [round 1]
+======================================================================
+  [INFO]  [03:18:21.138] Model     : oca/gpt-5.4
+  [INFO]  [03:18:21.139] Chars in  : 4255
+......................................................................
+>> PROMPT [CALL #1 - Planner @ depth 0 [round 1]]  @ 03:18:21.140
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+    3 | Requested tools: chrome_fetch, fetch_url, google_search
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | No prior context.
+   82 | 
+   83 | Now execute your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+......................................................................
+  [INFO]  [03:18:28.554] Time: 7.39s | Chunks: 411 | Chars out: 1897
+......................................................................
+<< RESPONSE [CALL #1 - Planner @ depth 0 [round 1]]  @ 03:18:28.555
+......................................................................
+    1 | {"thinking":"Need act as planner: break down and spawn right agents, but also likely execute initial browse via tool_calls. Need single JSON.
+    2 | {
+    3 |   "thinking": "The task is broad and naturally decomposes into: (1) browse Acquire.com listings using the already-open Chrome session, (2) open visible listing detail pages and extract exact URLs plus visible metrics, and (3) assemble a shortlist with evidence/screenshots. I should start with a Chrome-backed browse on Acquire.com because the site is likely JS-heavy/login-gated, then use the helper to open visible detail pages. I will spawn narrow agents for detail extraction and shortlist synthesis, while gathering the initial browse data now.",
+    4 |   "tool_calls": [
+    5 |     {
+    6 |       "tool": "chrome_fetch",
+    7 |       "args": {
+    8 |         "url": "https://app.acquire.com/marketplace",
+    9 |         "wait_for": "domcontentloaded",
+   10 |         "extra_wait_ms": 5000,
+   11 |         "scroll_times": 5,
+   12 |         "max_chars": 12000
+   13 |       }
+   14 |     }
+   15 |   ],
+   16 |   "output": "Plan initiated: starting from the Acquire marketplace in the existing Chrome session to capture visible listings, screenshots, and candidate detail pages. Next step is to open the extracted listing detail pages and collect exact URLs and visible metrics for a shortlist.",
+   17 |   "spawn": [
+   18 |     {
+   19 |       "role": "Listing Detail Extractor",
+   20 |       "goal": "From the marketplace browse results, open visible listing detail pages and extract exact listing URLs plus visible teaser/detail metrics with screenshot evidence.",
+   21 |       "tools": [
+   22 |         "chrome_fetch",
+   23 |         "extract_and_fetch_listing_details",
+   24 |         "fetch_url"
+   25 |       ]
+   26 |     },
+   27 |     {
+   28 |       "role": "Shortlist Analyst",
+   29 |       "goal": "Review extracted listing metrics and screenshots, compare visible quality signals, and produce a concise shortlist with evidence.",
+   30 |       "tools": [
+   31 |         "chrome_fetch",
+   32 |         "fetch_url"
+   33 |       ]
+   34 |     }
+   35 |   ],
+   36 |   "done": false
+   37 | }
+......................................................................
+  [INFO]  [03:18:28.583] JSON extraction (raw): 5 candidate(s)
+  [OK]    [03:18:28.585] JSON parsed: raw candidate #1 (1755 chars)
+  [INFO]  [03:18:28.586] Round 1: 1 tool call(s). Executing...
+  [INFO]  [03:18:28.588] Executing tool: chrome_fetch | args: {"url": "https://app.acquire.com/marketplace", "wait_for": "domcontentloaded", "extra_wait_ms": 5000, "scroll_times": 5, "max_chars": 12000}
+  [INFO]  [03:18:28.708] chrome_fetch: https://app.acquire.com/marketplace
+  [INFO]  [03:18:36.749] Screenshot saved: logs\screenshots\page_initial__20260321_031836_067247.png
+  [INFO]  [03:18:42.521] Screenshot saved: logs\screenshots\page_scrolled__20260321_031840_877998.png
+  [OK]    [03:18:42.545] chrome_fetch OK: 5763 chars from https://app.acquire.com/marketplace
+
+  [TOOL]  [03:18:42.647] EXECUTING: chrome_fetch
+          Args   : {"url": "https://app.acquire.com/marketplace", "wait_for": "domcontentloaded", "extra_wait_ms": 5000, "scroll_times": 5, "max_chars": 12000}
+          Result : {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced pri
+  [INFO]  [03:18:42.657] Tool execution done. Total chars: 6040
+
+======================================================================
+  LLM CALL #2 - Planner @ depth 0 [round 2]
+======================================================================
+  [INFO]  [03:18:42.671] Model     : oca/gpt-5.4
+  [INFO]  [03:18:42.671] Chars in  : 10352
+......................................................................
+>> PROMPT [CALL #2 - Planner @ depth 0 [round 2]]  @ 03:18:42.672
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+    3 | Requested tools: chrome_fetch, fetch_url, google_search
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | No prior context.
+   82 | 
+   83 | Tool results from this round:
+   84 | 
+   85 | [Round 1 Tool Results]
+   86 | --- Tool: chrome_fetch ---
+   87 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality and authenticity TTM REVENUE $5k TTM PROFIT $3k ASKING PRICE $3k Ecommerce Add to My deals Create list Save Introducing the Mini Dice Camera - Your compact and multifunctional surveillance solution. TTM REVENUE $8k TTM PROFIT $6k ASKING PRICE $3k SaaS Add to My deals Create list Save AI tool that helps ensure your emails always sound professional TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Marketplace Add to My deals Create list Save Virtual event & corporate gifting platform for teambuilding with distributed teams TTM REVENUE $1.8M TTM PROFIT $338k ASKING PRICE OTO Recently viewed SaaS Add to My deals Create list Save Profitable Real Estate SaaS with $10 million in TTM Revenue TTM REVENUE $10M TTM PROFIT $200k ASKING PRICE OTO Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k SaaS Under offer Add to My deals Create list Save Lead generation platform using longtail keywords for businesses to enhance client engagement TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $450 Ecommerce Add to My deals Create list Save eCommerce - Delta 9 THC + full spectrum CBD gummies - THCA hemp/cannabis flower online sales TTM REVENUE $9k TTM PROFIT $5k ASKING PRICE OTO SaaS Add to My deals Create list Save Easily schedule Reddit posts for B2B agencies and content creators with one simple tool TTM REVENUE $240 TTM PROFIT $124 ASKING PRICE $1k Shopify App Add to My deals Create list Save App that helps brands increase AOV by adding seamless upsell offers directly to the PP experience TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $8k 2026 Acquire.com, Inc ™ Support & more Legal Terms & Privacy Policies 2026 Acquire.com, Inc ™ As applicable, Acquire.com Brokerage Services, Inc., CA DRE # 02167544 · v76.0.2p (e1e55c7) Resources Help Center Blog Contact us support@acquire.com", "screenshots": ["logs\\screenshots\\page_initial__20260321_031836_067247.png", "logs\\screenshots\\page_scrolled__20260321_031840_877998.png"]}
+   88 | 
+   89 | 
+   90 | 
+   91 | Now execute your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+......................................................................
+  [INFO]  [03:18:49.942] Time: 7.24s | Chunks: 408 | Chars out: 2116
+......................................................................
+<< RESPONSE [CALL #2 - Planner @ depth 0 [round 2]]  @ 03:18:49.943
+......................................................................
+    1 | {"thinking":"I have browse page data with visible listings but not exact detail URLs. Need open visible listing detail pages and extract exact URLs plus metrics. Best next step is use extract_and_fetch_listing_details on the browse result, then compile shortlist with screenshots evidence. Spawn can be minimal since task is linear; maybe one agent for shortlist evaluation, but as planner I can keep one browsing execution and one analyst agent.","tool_calls":[{"tool":"extract_and_fetch_listing_details","args":{"source_result":"chrome_fetch https://app.acquire.com/marketplace result from round 1 showing visible Acquire browse listings and screenshots","max_listings":5}}],"output":"Started from the logged-in Acquire browse page and identified visible candidate listings with metrics. Next I’m opening visible listing detail pages to capture exact listing URLs, evidence, and screenshots for a shortlist.","spawn":[{"role":"Browsing Agent","goal":"Open visible Acquire.com listing detail pages from the browse grid and capture exact listing URLs, visible metrics, and screenshots.","tools":["chrome_fetch","extract_and_fetch_listing_details"]},{"role":"Shortlist Analyst","goal":"From fetched listing details, rank a concise shortlist and cite evidence from metrics and screenshots.","tools":["fetch_url","chrome_fetch"]}],"done":false}
+    2 | {"thinking":"I need provide final only when data returned, but current round only allows one JSON response and no new tool results are available yet. I must mark not done and await extract results.","tool_calls":[],"output":"Awaiting detail-page fetch results to extract exact Acquire listing URLs, metrics, and screenshots for the shortlist.","spawn":[{"role":"Browsing Agent","goal":"Open visible Acquire.com listing detail pages from the browse grid and capture exact listing URLs, visible metrics, and screenshots.","tools":["chrome_fetch","extract_and_fetch_listing_details"]},{"role":"Shortlist Analyst","goal":"From fetched listing details, rank a concise shortlist and cite evidence from metrics and screenshots.","tools":["fetch_url","chrome_fetch"]}],"done":false}
+......................................................................
+  [INFO]  [03:18:49.945] JSON extraction (raw): 8 candidate(s)
+  [OK]    [03:18:49.947] JSON parsed: raw candidate #1 (1341 chars)
+  [INFO]  [03:18:49.947] Round 2: 1 tool call(s). Executing...
+  [INFO]  [03:18:49.947] Executing tool: extract_and_fetch_listing_details | args: {"source_result": "chrome_fetch https://app.acquire.com/marketplace result from round 1 showing visible Acquire browse listings and screenshots", "max_listings": 5}
+
+  [TOOL]  [03:18:49.948] EXECUTING: extract_and_fetch_listing_details
+          Args   : {"source_result": "chrome_fetch https://app.acquire.com/marketplace result from round 1 showing visible Acquire browse listings and screenshots", "max_listings": 5}
+          Result : {"status": "no-listing-urls-found", "details": []}
+  [INFO]  [03:18:49.949] Tool execution done. Total chars: 99
+
+======================================================================
+  LLM CALL #3 - Planner @ depth 0 [round 3]
+======================================================================
+  [INFO]  [03:18:49.952] Model     : oca/gpt-5.4
+  [INFO]  [03:18:49.952] Chars in  : 10476
+......................................................................
+>> PROMPT [CALL #3 - Planner @ depth 0 [round 3]]  @ 03:18:49.953
+......................................................................
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+    3 | Requested tools: chrome_fetch, fetch_url, google_search
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | No prior context.
+   82 | 
+   83 | Tool results from this round:
+   84 | 
+   85 | [Round 1 Tool Results]
+   86 | --- Tool: chrome_fetch ---
+   87 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality and authenticity TTM REVENUE $5k TTM PROFIT $3k ASKING PRICE $3k Ecommerce Add to My deals Create list Save Introducing the Mini Dice Camera - Your compact and multifunctional surveillance solution. TTM REVENUE $8k TTM PROFIT $6k ASKING PRICE $3k SaaS Add to My deals Create list Save AI tool that helps ensure your emails always sound professional TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Marketplace Add to My deals Create list Save Virtual event & corporate gifting platform for teambuilding with distributed teams TTM REVENUE $1.8M TTM PROFIT $338k ASKING PRICE OTO Recently viewed SaaS Add to My deals Create list Save Profitable Real Estate SaaS with $10 million in TTM Revenue TTM REVENUE $10M TTM PROFIT $200k ASKING PRICE OTO Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k SaaS Under offer Add to My deals Create list Save Lead generation platform using longtail keywords for businesses to enhance client engagement TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $450 Ecommerce Add to My deals Create list Save eCommerce - Delta 9 THC + full spectrum CBD gummies - THCA hemp/cannabis flower online sales TTM REVENUE $9k TTM PROFIT $5k ASKING PRICE OTO SaaS Add to My deals Create list Save Easily schedule Reddit posts for B2B agencies and content creators with one simple tool TTM REVENUE $240 TTM PROFIT $124 ASKING PRICE $1k Shopify App Add to My deals Create list Save App that helps brands increase AOV by adding seamless upsell offers directly to the PP experience TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $8k 2026 Acquire.com, Inc ™ Support & more Legal Terms & Privacy Policies 2026 Acquire.com, Inc ™ As applicable, Acquire.com Brokerage Services, Inc., CA DRE # 02167544 · v76.0.2p (e1e55c7) Resources Help Center Blog Contact us support@acquire.com", "screenshots": ["logs\\screenshots\\page_initial__20260321_031836_067247.png", "logs\\screenshots\\page_scrolled__20260321_031840_877998.png"]}
+   88 | 
+   89 | 
+   90 | [Round 2 Tool Results]
+   91 | --- Tool: extract_and_fetch_listing_details ---
+   92 | {"status": "no-listing-urls-found", "details": []}
+   93 | 
+   94 | 
+   95 | 
+   96 | Now execute your goal: Break down this goal and spawn the right agents: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+......................................................................
+  [INFO]  [03:18:58.369] Time: 8.36s | Chunks: 701 | Chars out: 2982
+......................................................................
+<< RESPONSE [CALL #3 - Planner @ depth 0 [round 3]]  @ 03:18:58.370
+......................................................................
+    1 | {"thinking":"Need continue by using chrome_fetch on likely detail links? Need exact URLs from page likely hidden in anchors not text. Could use site-specific acquire_browse which may extract candidates. Also maybe use fetch_url on browse but logged in needed. We'll use acquire_browse and maybe chrome_fetch with larger chars?
+    2 | {
+    3 |   "thinking": "I browsed the logged-in Acquire marketplace and confirmed visible listings plus metrics from the rendered page. The generic detail-extraction tool did not recover clickable listing URLs from that browse result, so the next best step is to use the site-specific Acquire browse tool to extract candidate listing links and then open detail pages. I should also spawn a focused detail-fetch agent once URLs are recovered. Current evidence already includes two screenshots from the browse page.",
+    4 |   "tool_calls": [
+    5 |     {
+    6 |       "tool": "acquire_browse",
+    7 |       "args": {
+    8 |         "min_price_usd": 0,
+    9 |         "max_price_usd": 50000000,
+   10 |         "sort_by": "price"
+   11 |       }
+   12 |     }
+   13 |   ],
+   14 |   "output": "Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_scrolled__20260321_031840_877998.png.\n\nVisible shortlist candidates already observed on the browse page:\n1. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes — TTM Revenue $24k, TTM Profit $20k, Asking Price $40k\n2. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience — TTM Revenue $172k, TTM Profit $26k, Asking Price $175k\n3. AI-Powered Image & Video Creation tool — TTM Revenue $4k, TTM Profit $2k, Asking Price $16k\n4. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More — TTM Revenue $128k, TTM Profit $93k, Asking Price $650k\n5. QR Code Reader – Market-Leading iOS App — TTM Revenue $10.8M, TTM Profit $7.5M, Asking Price $30M\n6. Virtual event & corporate gifting platform for teambuilding with distributed teams — TTM Revenue $1.8M, TTM Profit $338k, Asking Price OTO\n7. Profitable Real Estate SaaS with $10 million in TTM Revenue — TTM Revenue $10M, TTM Profit $200k, Asking Price OTO\n\nBlocked item: exact detail URLs were not yet extracted because extract_and_fetch_listing_details returned status no-listing-urls-found on the raw browse text. I have now requested the Acquire-specific browse extractor to recover structured listing candidates and links so detail pages can be opened next.",
+   15 |   "spawn": [
+   16 |     {
+   17 |       "role": "Acquire Detail Fetcher",
+   18 |       "goal": "Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.",
+   19 |       "tools": [
+   20 |         "chrome_fetch",
+   21 |         "chrome_fetch_listing",
+   22 |         "listing_detail_rag"
+   23 |       ]
+   24 |     }
+   25 |   ],
+   26 |   "done": false
+   27 | }
+......................................................................
+  [INFO]  [03:18:58.374] JSON extraction (raw): 4 candidate(s)
+  [OK]    [03:18:58.375] JSON parsed: raw candidate #1 (2655 chars)
+  [INFO]  [03:18:58.375] Round 3: 1 tool call(s). Executing...
+  [INFO]  [03:18:58.375] Executing tool: acquire_browse | args: {"min_price_usd": 0, "max_price_usd": 50000000, "sort_by": "price"}
+  [INFO]  [03:18:58.375] Browsing Acquire.com via UI state: min=$0, max=$50,000,000, sort=price
+  [INFO]  [03:19:37.405] Screenshot saved: logs\screenshots\acquire_browse_filtered_initial__20260321_031933_006405.png
+  [INFO]  [03:19:48.218] Screenshot saved: logs\screenshots\acquire_browse_filtered_scrolled__20260321_031943_945345.png
+
+  [TOOL]  [03:19:48.299] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 0, "max_price_usd": 50000000, "sort_by": "price"}
+          Result : {"url": "https://app.acquire.com/browse", "final_url": "https://app.acquire.com/browse", "sort_by": "price", "min_price_usd": 0, "max_price_usd": 50000000, "healing_log": ["listing-signal-missed", "fa
+  [INFO]  [03:19:48.300] Tool execution done. Total chars: 6239
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I browsed the logged-in Acquire marketplace and confirmed visible listings plus metrics from the rendered page. The generic detail-extraction tool did not recover clickable listing URLs from that browse result, so the next best step is to use the site-specific Acquire browse tool to extract candidat
+     output   : Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_sc
+     done     : False
+     spawn    : 1 agent(s)
+
+  [SPAWN] [03:19:48.301] SPAWNING 1 NEW AGENT(S):
+       -> Role : Acquire Detail Fetcher
+          Goal : Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+          Tools: ['chrome_fetch', 'chrome_fetch_listing', 'listing_detail_rag']
+  [OK]    [03:19:48.302] Agent #1 [Planner] done.
+  [INFO]  [03:19:48.302] Processing spawn 1: [Acquire Detail Fetcher]
+  [INFO]  [03:19:48.302] Spawning agent #2: [Acquire Detail Fetcher] depth=1
+  [INFO]  [03:19:48.302] Context: last 1 agent(s), 5647 chars
+
+======================================================================
+    AGENT: Acquire Detail Fetcher  [depth=1]
+======================================================================
+  [INFO]  [03:19:48.303] Role  : Acquire Detail Fetcher
+  [INFO]  [03:19:48.303] Goal  : Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+  [INFO]  [03:19:48.303] Tools : ['chrome_fetch', 'chrome_fetch_listing', 'listing_detail_rag']
+
+======================================================================
+  LLM CALL #4 - Acquire Detail Fetcher @ depth 1 [round 1]
+======================================================================
+  [INFO]  [03:19:48.303] Model     : oca/gpt-5.4
+  [INFO]  [03:19:48.303] Chars in  : 9682
+......................................................................
+>> PROMPT [CALL #4 - Acquire Detail Fetcher @ depth 1 [round 1]]  @ 03:19:48.304
+......................................................................
+    1 | You are a Acquire Detail Fetcher.
+    2 | Your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+    3 | Requested tools: chrome_fetch, chrome_fetch_listing, listing_detail_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | [Planner @ depth 0]: Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_scrolled__20260321_031840_877998.png.
+   82 | 
+   83 | Visible shortlist candidates already observed on the browse page:
+   84 | 1. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes — TTM Revenue $24k, TTM Profit $20k, Asking Price $40k
+   85 | 2. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience — TTM Revenue $172k, TTM Profit $26k, Asking Price $175k
+   86 | 3. AI-Powered Image & Video Creation tool — TTM Revenue $4k, TTM Profit $2k, Asking Price $16k
+   87 | 4. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More — TTM Revenue $128k, TTM Profit $93k, Asking Price $650k
+   88 | 5. QR Code Reader – Market-Leading iOS App — TTM Revenue $10.8M, TTM Profit $7.5M, Asking Price $30M
+   89 | 6. Virtual event & corporate gifting platform for teambuilding with distributed teams — TTM Revenue $1.8M, TTM Profit $338k, Asking Price OTO
+   90 | 7. Profitable Real Estate SaaS with $10 million in TTM Revenue — TTM Revenue $10M, TTM Profit $200k, Asking Price OTO
+   91 | 
+   92 | Blocked item: exact detail URLs were not yet extracted because extract_and_fetch_listing_details returned status no-listing-urls-found on the raw browse text. I have now requested the Acquire-specific browse extractor to recover structured listing candidates and links so detail pages can be opened next.
+   93 | 
+   94 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+   95 | 
+   96 | [Round 1 Tool Results]
+   97 | --- Tool: chrome_fetch ---
+   98 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality an
+   99 | 
+  100 | Now execute your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+......................................................................
+  [INFO]  [03:19:52.645] Time: 4.33s | Chunks: 212 | Chars out: 962
+......................................................................
+<< RESPONSE [CALL #4 - Acquire Detail Fetcher @ depth 1 [round 1]]  @ 03:19:52.646
+......................................................................
+    1 | {"thinking":"Need recover URLs using site-specific browse extractor then fetch visible listings. Use acquire_browse or rag.
+    2 | {
+    3 |   "thinking": "The current blocker is exact listing URLs. Since the target site is Acquire.com and the planner explicitly noted an Acquire-specific extractor was needed, I should use the site-specific browse extractor to recover structured listing candidates and links, then open several visible listing detail pages with the dedicated listing fetcher and RAG tool for exact URLs, metrics, and screenshot evidence.",
+    4 |   "tool_calls": [
+    5 |     {
+    6 |       "tool": "acquire_browse",
+    7 |       "args": {
+    8 |         "min_price_usd": 1,
+    9 |         "max_price_usd": 30000000,
+   10 |         "sort_by": "price"
+   11 |       }
+   12 |     }
+   13 |   ],
+   14 |   "output": "Requested Acquire browse extraction to recover exact listing candidate URLs from the visible marketplace grid so I can open each detail page and capture exact URLs, metrics, and screenshots.",
+   15 |   "spawn": [],
+   16 |   "done": false
+   17 | }
+......................................................................
+  [INFO]  [03:19:52.648] JSON extraction (raw): 3 candidate(s)
+  [OK]    [03:19:52.649] JSON parsed: raw candidate #1 (838 chars)
+  [INFO]  [03:19:52.649] Round 1: 1 tool call(s). Executing...
+  [INFO]  [03:19:52.649] Executing tool: acquire_browse | args: {"min_price_usd": 1, "max_price_usd": 30000000, "sort_by": "price"}
+  [INFO]  [03:19:52.649] Browsing Acquire.com via UI state: min=$1, max=$30,000,000, sort=price
+  [INFO]  [03:20:33.186] Screenshot saved: logs\screenshots\acquire_browse_filtered_initial__20260321_032029_150296.png
+  [INFO]  [03:20:43.990] Screenshot saved: logs\screenshots\acquire_browse_filtered_scrolled__20260321_032039_712081.png
+
+  [TOOL]  [03:20:44.090] EXECUTING: acquire_browse
+          Args   : {"min_price_usd": 1, "max_price_usd": 30000000, "sort_by": "price"}
+          Result : {"url": "https://app.acquire.com/browse", "final_url": "https://app.acquire.com/browse", "sort_by": "price", "min_price_usd": 1, "max_price_usd": 30000000, "healing_log": ["listing-signal-missed", "fa
+  [INFO]  [03:20:44.090] Tool execution done. Total chars: 6239
+
+======================================================================
+  LLM CALL #5 - Acquire Detail Fetcher @ depth 1 [round 2]
+======================================================================
+  [INFO]  [03:20:44.091] Model     : oca/gpt-5.4
+  [INFO]  [03:20:44.091] Chars in  : 15978
+......................................................................
+>> PROMPT [CALL #5 - Acquire Detail Fetcher @ depth 1 [round 2]]  @ 03:20:44.091
+......................................................................
+    1 | You are a Acquire Detail Fetcher.
+    2 | Your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+    3 | Requested tools: chrome_fetch, chrome_fetch_listing, listing_detail_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | [Planner @ depth 0]: Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_scrolled__20260321_031840_877998.png.
+   82 | 
+   83 | Visible shortlist candidates already observed on the browse page:
+   84 | 1. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes — TTM Revenue $24k, TTM Profit $20k, Asking Price $40k
+   85 | 2. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience — TTM Revenue $172k, TTM Profit $26k, Asking Price $175k
+   86 | 3. AI-Powered Image & Video Creation tool — TTM Revenue $4k, TTM Profit $2k, Asking Price $16k
+   87 | 4. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More — TTM Revenue $128k, TTM Profit $93k, Asking Price $650k
+   88 | 5. QR Code Reader – Market-Leading iOS App — TTM Revenue $10.8M, TTM Profit $7.5M, Asking Price $30M
+   89 | 6. Virtual event & corporate gifting platform for teambuilding with distributed teams — TTM Revenue $1.8M, TTM Profit $338k, Asking Price OTO
+   90 | 7. Profitable Real Estate SaaS with $10 million in TTM Revenue — TTM Revenue $10M, TTM Profit $200k, Asking Price OTO
+   91 | 
+   92 | Blocked item: exact detail URLs were not yet extracted because extract_and_fetch_listing_details returned status no-listing-urls-found on the raw browse text. I have now requested the Acquire-specific browse extractor to recover structured listing candidates and links so detail pages can be opened next.
+   93 | 
+   94 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+   95 | 
+   96 | [Round 1 Tool Results]
+   97 | --- Tool: chrome_fetch ---
+   98 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality an
+   99 | 
+  100 | Tool results from this round:
+  101 | 
+  102 | [Round 1 Tool Results]
+  103 | --- Tool: acquire_browse ---
+  104 | {"url": "https://app.acquire.com/browse", "final_url": "https://app.acquire.com/browse", "sort_by": "price", "min_price_usd": 1, "max_price_usd": 30000000, "healing_log": ["listing-signal-missed", "fallback-all-listings-url"], "listing_candidates": [], "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality and authenticity TTM REVENUE $5k TTM PROFIT $3k ASKING PRICE $3k Ecommerce Add to My deals Create list Save Introducing the Mini Dice Camera - Your compact and multifunctional surveillance solution. TTM REVENUE $8k TTM PROFIT $6k ASKING PRICE $3k SaaS Add to My deals Create list Save AI tool that helps ensure your emails always sound professional TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Marketplace Add to My deals Create list Save Virtual event & corporate gifting platform for teambuilding with distributed teams TTM REVENUE $1.8M TTM PROFIT $338k ASKING PRICE OTO Recently viewed SaaS Add to My deals Create list Save Profitable Real Estate SaaS with $10 million in TTM Revenue TTM REVENUE $10M TTM PROFIT $200k ASKING PRICE OTO Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k SaaS Under offer Add to My deals Create list Save Lead generation platform using longtail keywords for businesses to enhance client engagement TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $450 Ecommerce Add to My deals Create list Save eCommerce - Delta 9 THC + full spectrum CBD gummies - THCA hemp/cannabis flower online sales TTM REVENUE $9k TTM PROFIT $5k ASKING PRICE OTO SaaS Add to My deals Create list Save Easily schedule Reddit posts for B2B agencies and content creators with one simple tool TTM REVENUE $240 TTM PROFIT $124 ASKING PRICE $1k Shopify App Add to My deals Create list Save App that helps brands increase AOV by adding seamless upsell offers directly to the PP experience TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $8k 2026 Acquire.com, Inc ™ Support & more Legal Terms & Privacy Policies 2026 Acquire.com, Inc ™ As applicable, Acquire.com Brokerage Services, Inc., CA DRE # 02167544 · v76.0.2p (e1e55c7) Resources Help Center Blog Contact us support@acquire.com", "screenshots": ["logs\\screenshots\\acquire_browse_filtered_initial__20260321_032029_150296.png", "logs\\screenshots\\acquire_browse_filtered_scrolled__20260321_032039_712081.png"]}
+  105 | 
+  106 | 
+  107 | 
+  108 | Now execute your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+......................................................................
+  [INFO]  [03:20:51.221] Time: 7.12s | Chunks: 376 | Chars out: 1691
+......................................................................
+<< RESPONSE [CALL #5 - Acquire Detail Fetcher @ depth 1 [round 2]]  @ 03:20:51.221
+......................................................................
+    1 | {"thinking":"Need recover exact URLs from visible listings. Use google search targeted to acquire title queries or direct fetch if titles indexed. Then open detail pages with chrome_fetch_listing/listing_detail_rag. Proceed with a subset of visible shortlist due max tool calls, but enough to satisfy. ","tool_calls":[{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"AI Flyer & Menu Maker for Restaurants\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"Premium educational toys for kids, vetted for quality and delivered through a high-trust experience\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"AI-Powered Image & Video Creation tool\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"Fast-Growing Flashcard App Helping Users Learn Faster and Remember More\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"QR Code Reader – Market-Leading iOS App\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"Virtual event & corporate gifting platform for teambuilding with distributed teams\"","max_results":5}},{"tool":"google_search","args":{"query":"site:app.acquire.com/acquisition/ Acquire \"Profitable Real Estate SaaS with $10 million in TTM Revenue\"","max_results":5}}],"output":"Searching for exact Acquire listing detail URLs for the visible shortlist so I can open each detail page and capture exact URLs, metrics, and screenshot evidence.","spawn":[],"done":false}
+......................................................................
+  [INFO]  [03:20:51.222] JSON extraction (raw): 15 candidate(s)
+  [OK]    [03:20:51.222] JSON parsed: raw candidate #1 (1691 chars)
+  [INFO]  [03:20:51.222] Round 2: 7 tool call(s). Executing...
+  [INFO]  [03:20:51.222] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"AI Flyer & Menu Maker for Restaurants\"", "max_results": 5}
+  [INFO]  [03:20:51.482] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI+Flyer+%26+Menu+Maker+for+Restaurants%22&num=5&hl=en
+  [INFO]  [03:20:56.297] Screenshot saved: logs\screenshots\page_initial__20260321_032056_130030.png
+
+  [TOOL]  [03:21:28.892] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"AI Flyer & Menu Maker for Restaurants\"", "max_results": 5}
+          Result : [CHROME_FETCH_ERROR] https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI+Flyer+%26+Menu+Maker+for+Restaurants%22&num=5&hl=en — Page.screenshot: Timeout 30000ms exceed
+  [INFO]  [03:21:28.893] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"Premium educational toys for kids, vetted for quality and delivered through a high-trust experience\"", "max_results": 5}
+  [INFO]  [03:21:29.339] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Premium+educational+toys+for+kids%2C+vetted+for+quality+and+delivered+through+a+high-trust+experience%22&num=5&hl=en
+  [INFO]  [03:21:33.959] Screenshot saved: logs\screenshots\page_initial__20260321_032133_845720.png
+  [INFO]  [03:21:36.550] Screenshot saved: logs\screenshots\page_scrolled__20260321_032136_427535.png
+  [OK]    [03:21:36.566] chrome_fetch OK: 0 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Premium+educational+toys+for+kids%2C+vetted+for+quality+and+delivered+through+a+high-trust+experience%22&num=5&hl=en
+
+  [TOOL]  [03:21:36.631] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"Premium educational toys for kids, vetted for quality and delivered through a high-trust experience\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Premium+educational+toys+for+kids%2C+vetted+for+quality+and+delivered+through+a+high-trust+experience%22&num
+  [INFO]  [03:21:36.633] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"AI-Powered Image & Video Creation tool\"", "max_results": 5}
+  [INFO]  [03:21:36.947] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI-Powered+Image+%26+Video+Creation+tool%22&num=5&hl=en
+  [INFO]  [03:21:43.035] Screenshot saved: logs\screenshots\page_initial__20260321_032142_857886.png
+  [INFO]  [03:21:47.923] Screenshot saved: logs\screenshots\page_scrolled__20260321_032145_519421.png
+  [OK]    [03:21:47.953] chrome_fetch OK: 0 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI-Powered+Image+%26+Video+Creation+tool%22&num=5&hl=en
+
+  [TOOL]  [03:21:48.056] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"AI-Powered Image & Video Creation tool\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI-Powered+Image+%26+Video+Creation+tool%22&num=5&hl=en", "final_url": "about:blank", "text": "", "screensho
+  [INFO]  [03:21:48.058] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"Fast-Growing Flashcard App Helping Users Learn Faster and Remember More\"", "max_results": 5}
+  [INFO]  [03:21:48.361] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en
+  [INFO]  [03:21:53.227] Screenshot saved: logs\screenshots\page_initial__20260321_032153_009449.png
+  [INFO]  [03:21:55.885] Screenshot saved: logs\screenshots\page_scrolled__20260321_032155_680278.png
+  [WARN]  [03:21:55.900] Login wall possibly detected at https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en
+  [OK]    [03:21:55.900] chrome_fetch OK: 863 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en
+
+  [TOOL]  [03:21:55.987] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"Fast-Growing Flashcard App Helping Users Learn Faster and Remember More\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en", "final_url": "https
+  [INFO]  [03:21:55.988] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"QR Code Reader \u2013 Market-Leading iOS App\"", "max_results": 5}
+  [INFO]  [03:21:56.210] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en
+  [INFO]  [03:22:01.188] Screenshot saved: logs\screenshots\page_initial__20260321_032200_920399.png
+  [INFO]  [03:22:03.877] Screenshot saved: logs\screenshots\page_scrolled__20260321_032203_633182.png
+  [WARN]  [03:22:03.886] Login wall possibly detected at https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en
+  [OK]    [03:22:03.886] chrome_fetch OK: 791 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en
+
+  [TOOL]  [03:22:04.029] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"QR Code Reader \u2013 Market-Leading iOS App\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en", "final_url": "https://www.google.com/search
+  [INFO]  [03:22:04.031] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"Virtual event & corporate gifting platform for teambuilding with distributed teams\"", "max_results": 5}
+  [INFO]  [03:22:04.270] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en
+  [INFO]  [03:22:09.294] Screenshot saved: logs\screenshots\page_initial__20260321_032209_030626.png
+  [INFO]  [03:22:12.020] Screenshot saved: logs\screenshots\page_scrolled__20260321_032211_749089.png
+  [WARN]  [03:22:12.038] Login wall possibly detected at https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en
+  [OK]    [03:22:12.039] chrome_fetch OK: 885 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en
+
+  [TOOL]  [03:22:12.211] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"Virtual event & corporate gifting platform for teambuilding with distributed teams\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en", "final
+  [INFO]  [03:22:12.214] Executing tool: google_search | args: {"query": "site:app.acquire.com/acquisition/ Acquire \"Profitable Real Estate SaaS with $10 million in TTM Revenue\"", "max_results": 5}
+  [INFO]  [03:22:12.460] chrome_fetch: https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en
+  [INFO]  [03:22:17.437] Screenshot saved: logs\screenshots\page_initial__20260321_032217_207699.png
+  [INFO]  [03:22:20.130] Screenshot saved: logs\screenshots\page_scrolled__20260321_032219_922522.png
+  [WARN]  [03:22:20.148] Login wall possibly detected at https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en
+  [OK]    [03:22:20.150] chrome_fetch OK: 831 chars from https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en
+
+  [TOOL]  [03:22:20.252] EXECUTING: google_search
+          Args   : {"query": "site:app.acquire.com/acquisition/ Acquire \"Profitable Real Estate SaaS with $10 million in TTM Revenue\"", "max_results": 5}
+          Result : {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en", "final_url": "https://www.goo
+  [INFO]  [03:22:20.253] Tool execution done. Total chars: 6651
+
+======================================================================
+  LLM CALL #6 - Acquire Detail Fetcher @ depth 1 [round 3]
+======================================================================
+  [INFO]  [03:22:20.255] Model     : oca/gpt-5.4
+  [INFO]  [03:22:20.255] Chars in  : 22654
+......................................................................
+>> PROMPT [CALL #6 - Acquire Detail Fetcher @ depth 1 [round 3]]  @ 03:22:20.255
+......................................................................
+    1 | You are a Acquire Detail Fetcher.
+    2 | Your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+    3 | Requested tools: chrome_fetch, chrome_fetch_listing, listing_detail_rag
+    4 | 
+    5 | 
+    6 | Available tools - ALL ARE REAL AND WILL EXECUTE:
+    7 | 
+    8 | == GENERAL TOOLS ==
+    9 | 
+   10 | 1. chrome_fetch(url, wait_for="domcontentloaded", extra_wait_ms=3000, scroll_times=3, max_chars=12000)
+   11 |    -> General browser-backed fetch using the already-open logged-in Chrome session
+   12 |    -> Returns rendered page text plus screenshots for visual reasoning
+   13 | 
+   14 | 2. google_search(query, max_results=8)
+   15 |    -> Search Google, returns titles + URLs
+   16 | 
+   17 | 3. fetch_url(url, max_chars=8000)
+   18 |    -> Fast public page fetch. Auto-falls back to Chrome if blocked.
+   19 | 
+   20 | 4. extract_and_fetch_listing_details(source_result, max_listings=5)
+   21 |    -> Parse listing URLs from an earlier browse/fetch result and open each detail page
+   22 |    -> Use this when category pages or browse grids expose listings but detail pages were not yet fetched
+   23 | 
+   24 | == OPTIONAL SITE-SPECIFIC EXAMPLES ==
+   25 | 
+   26 | 5. acquire_browse(min_price_usd, max_price_usd, sort_by="price")
+   27 |     -> Site-specific example tool for Acquire.com browsing
+   28 |     -> Returns structured text, screenshots, and extracted listing candidates
+   29 | 
+   30 | 6. acquire_browse_rag(min_price_usd, max_price_usd)
+   31 |     -> Site-specific example tool that returns RAG-chunked JSON
+   32 | 
+   33 | 7. chrome_fetch_listing(listing_url)
+   34 |     -> Site-specific deep fetch example for Acquire.com listing pages
+   35 | 
+   36 | 8. listing_detail_rag(listing_url)
+   37 |     -> Site-specific RAG chunking example for detail pages
+   38 | 
+   39 | == CAPABILITY GUIDE ==
+   40 | - Use chrome_fetch when a site is JS-heavy, login-gated, or requires the existing Chrome session.
+   41 | - Use screenshots returned by Chrome tools as visual context for reasoning.
+   42 | - Use RAG-oriented tools when page text should be chunked for downstream analysis.
+   43 | - If a browse or category page exposes candidate listings, follow through by opening the detail pages before finalizing.
+   44 | - Use site-specific tools only when they match the user's target site.
+   45 | 
+   46 | 
+   47 | YOUR RESPONSE MUST BE A SINGLE JSON OBJECT. NOTHING BEFORE IT. NOTHING AFTER IT.
+   48 | DO NOT write any explanation, preamble, or text outside the JSON.
+   49 | First character of your response MUST be { and last character MUST be }
+   50 | 
+   51 | {
+   52 |   "thinking": "ALL your reasoning goes INSIDE this string - never outside the JSON",
+   53 |   "tool_calls": [
+   54 |     {"tool": "tool_name", "args": {"arg1": "value1"}},
+   55 |     ...
+   56 |   ],
+   57 |   "output": "your findings - reference actual data returned by tools in context",
+   58 |   "spawn": [
+   59 |     {"role": "Agent Role", "goal": "specific narrow goal", "tools": ["tool1", "tool2"]},
+   60 |     ...
+   61 |   ],
+   62 |   "done": true or false
+   63 | }
+   64 | 
+   65 | RULES:
+   66 | - ALWAYS use tool_calls to get real data. Never say you cannot browse - you CAN.
+   67 | - You have access to the user's already-open Chrome session through the Chrome tools.
+   68 | - Prefer general tools first unless a site-specific tool clearly matches the current task.
+   69 | - When a Chrome tool returns screenshots, use them as visual context for your reasoning.
+   70 | - If you find listing candidates or teaser cards, fetch the underlying detail pages before concluding whenever possible.
+   71 | - Do not stop at category pages if deeper clickable pages are available in tool results.
+   72 | - Treat the provided goal as the active task to execute. Do not ask for clarification unless a required parameter is truly missing and blocks tool use.
+   73 | - If the goal already names a site, category, or objective, begin browsing and extraction immediately.
+   74 | - Put ALL thinking inside the "thinking" string - NEVER before the JSON.
+   75 | - "done" = false if you called tools and need to process results next round.
+   76 | - "done" = true only when you have real data satisfying your goal.
+   77 | - Spawn child agents only for genuinely separate sub-tasks.
+   78 | - YOUR ENTIRE RESPONSE = ONE JSON OBJECT. No text outside the braces.
+   79 | 
+   80 | Context so far:
+   81 | [Planner @ depth 0]: Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_scrolled__20260321_031840_877998.png.
+   82 | 
+   83 | Visible shortlist candidates already observed on the browse page:
+   84 | 1. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes — TTM Revenue $24k, TTM Profit $20k, Asking Price $40k
+   85 | 2. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience — TTM Revenue $172k, TTM Profit $26k, Asking Price $175k
+   86 | 3. AI-Powered Image & Video Creation tool — TTM Revenue $4k, TTM Profit $2k, Asking Price $16k
+   87 | 4. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More — TTM Revenue $128k, TTM Profit $93k, Asking Price $650k
+   88 | 5. QR Code Reader – Market-Leading iOS App — TTM Revenue $10.8M, TTM Profit $7.5M, Asking Price $30M
+   89 | 6. Virtual event & corporate gifting platform for teambuilding with distributed teams — TTM Revenue $1.8M, TTM Profit $338k, Asking Price OTO
+   90 | 7. Profitable Real Estate SaaS with $10 million in TTM Revenue — TTM Revenue $10M, TTM Profit $200k, Asking Price OTO
+   91 | 
+   92 | Blocked item: exact detail URLs were not yet extracted because extract_and_fetch_listing_details returned status no-listing-urls-found on the raw browse text. I have now requested the Acquire-specific browse extractor to recover structured listing candidates and links so detail pages can be opened next.
+   93 | 
+   94 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+   95 | 
+   96 | [Round 1 Tool Results]
+   97 | --- Tool: chrome_fetch ---
+   98 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality an
+   99 | 
+  100 | Tool results from this round:
+  101 | 
+  102 | [Round 1 Tool Results]
+  103 | --- Tool: acquire_browse ---
+  104 | {"url": "https://app.acquire.com/browse", "final_url": "https://app.acquire.com/browse", "sort_by": "price", "min_price_usd": 1, "max_price_usd": 30000000, "healing_log": ["listing-signal-missed", "fallback-all-listings-url"], "listing_candidates": [], "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality and authenticity TTM REVENUE $5k TTM PROFIT $3k ASKING PRICE $3k Ecommerce Add to My deals Create list Save Introducing the Mini Dice Camera - Your compact and multifunctional surveillance solution. TTM REVENUE $8k TTM PROFIT $6k ASKING PRICE $3k SaaS Add to My deals Create list Save AI tool that helps ensure your emails always sound professional TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Marketplace Add to My deals Create list Save Virtual event & corporate gifting platform for teambuilding with distributed teams TTM REVENUE $1.8M TTM PROFIT $338k ASKING PRICE OTO Recently viewed SaaS Add to My deals Create list Save Profitable Real Estate SaaS with $10 million in TTM Revenue TTM REVENUE $10M TTM PROFIT $200k ASKING PRICE OTO Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k SaaS Under offer Add to My deals Create list Save Lead generation platform using longtail keywords for businesses to enhance client engagement TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $450 Ecommerce Add to My deals Create list Save eCommerce - Delta 9 THC + full spectrum CBD gummies - THCA hemp/cannabis flower online sales TTM REVENUE $9k TTM PROFIT $5k ASKING PRICE OTO SaaS Add to My deals Create list Save Easily schedule Reddit posts for B2B agencies and content creators with one simple tool TTM REVENUE $240 TTM PROFIT $124 ASKING PRICE $1k Shopify App Add to My deals Create list Save App that helps brands increase AOV by adding seamless upsell offers directly to the PP experience TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $8k 2026 Acquire.com, Inc ™ Support & more Legal Terms & Privacy Policies 2026 Acquire.com, Inc ™ As applicable, Acquire.com Brokerage Services, Inc., CA DRE # 02167544 · v76.0.2p (e1e55c7) Resources Help Center Blog Contact us support@acquire.com", "screenshots": ["logs\\screenshots\\acquire_browse_filtered_initial__20260321_032029_150296.png", "logs\\screenshots\\acquire_browse_filtered_scrolled__20260321_032039_712081.png"]}
+  105 | 
+  106 | 
+  107 | [Round 2 Tool Results]
+  108 | --- Tool: google_search ---
+  109 | [CHROME_FETCH_ERROR] https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI+Flyer+%26+Menu+Maker+for+Restaurants%22&num=5&hl=en — Page.screenshot: Timeout 30000ms exceeded.
+  110 | Call log:
+  111 |   - taking page screenshot
+  112 |   - waiting for fonts to load...
+  113 |   - fonts loaded
+  114 | 
+  115 | 
+  116 | --- Tool: google_search ---
+  117 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Premium+educational+toys+for+kids%2C+vetted+for+quality+and+delivered+through+a+high-trust+experience%22&num=5&hl=en", "final_url": "about:blank", "text": "", "screenshots": ["logs\\screenshots\\page_initial__20260321_032133_845720.png", "logs\\screenshots\\page_scrolled__20260321_032136_427535.png"]}
+  118 | 
+  119 | --- Tool: google_search ---
+  120 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22AI-Powered+Image+%26+Video+Creation+tool%22&num=5&hl=en", "final_url": "about:blank", "text": "", "screenshots": ["logs\\screenshots\\page_initial__20260321_032142_857886.png", "logs\\screenshots\\page_scrolled__20260321_032145_519421.png"]}
+  121 | 
+  122 | --- Tool: google_search ---
+  123 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en", "final_url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Fast-Growing+Flashcard+App+Helping+Users+Learn+Faster+and+Remember+More%22&num=5&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Videos Forums Images Shopping Short videos More Tools No results found for site:app.acquire.com/acquisition/ Acquire \"Fast-Growing Flashcard App Helping Users Learn Faster and Remember More\". Results for site:app.acquire.com/acquisition/ Acquire Fast-Growing Flashcard App Helping Users Learn Faster and Remember More (without quotes): Search Results Your search did not match any documents Need help? Take a look at other tips for searching on Google. You can also try these searches: new songs weather today today gold rate restaurants nearby english to tamil dictionary meaning guitar price 3d hd wallpapers love quotes Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms", "screenshots": ["logs\\screenshots\\page_initial__20260321_032153_009449.png", "logs\\screenshots\\page_scrolled__20260321_032155_680278.png"]}
+  124 | 
+  125 | --- Tool: google_search ---
+  126 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en", "final_url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22QR+Code+Reader+%E2%80%93+Market-Leading+iOS+App%22&num=5&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Videos Images Forums Shopping News More Tools No results found for site:app.acquire.com/acquisition/ Acquire \"QR Code Reader – Market-Leading iOS App\". Results for site:app.acquire.com/acquisition/ Acquire QR Code Reader – Market-Leading iOS App (without quotes): Search Results Your search did not match any documents Need help? Take a look at other tips for searching on Google. You can also try these searches: new songs weather today today gold rate restaurants nearby english to tamil dictionary meaning guitar price 3d hd wallpapers love quotes Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms", "screenshots": ["logs\\screenshots\\page_initial__20260321_032200_920399.png", "logs\\screenshots\\page_scrolled__20260321_032203_633182.png"]}
+  127 | 
+  128 | --- Tool: google_search ---
+  129 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en", "final_url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Virtual+event+%26+corporate+gifting+platform+for+teambuilding+with+distributed+teams%22&num=5&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Images Short videos Shopping Forums Videos More Tools No results found for site:app.acquire.com/acquisition/ Acquire \"Virtual event & corporate gifting platform for teambuilding with distributed teams\". Results for site:app.acquire.com/acquisition/ Acquire Virtual event & corporate gifting platform for teambuilding with distributed teams (without quotes): Search Results Your search did not match any documents Need help? Take a look at other tips for searching on Google. You can also try these searches: new songs weather today today gold rate restaurants nearby english to tamil dictionary meaning guitar price 3d hd wallpapers love quotes Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms", "screenshots": ["logs\\screenshots\\page_initial__20260321_032209_030626.png", "logs\\screenshots\\page_scrolled__20260321_032211_749089.png"]}
+  130 | 
+  131 | --- Tool: google_search ---
+  132 | {"url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en", "final_url": "https://www.google.com/search?q=site%3Aapp.acquire.com%2Facquisition%2F+Acquire+%22Profitable+Real+Estate+SaaS+with+%2410+million+in+TTM+Revenue%22&num=5&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Sign in Filters and topics AI Mode All Forums News Videos Shopping Images More Tools No results found for site:app.acquire.com/acquisition/ Acquire \"Profitable Real Estate SaaS with $10 million in TTM Revenue\". Results for site:app.acquire.com/acquisition/ Acquire Profitable Real Estate SaaS with $10 million in TTM Revenue (without quotes): Search Results Your search did not match any documents Need help? Take a look at other tips for searching on Google. You can also try these searches: new songs weather today today gold rate restaurants nearby english to tamil dictionary meaning guitar price 3d hd wallpapers love quotes Footer links India 500060, Hyderabad, Telangana - From your IP address - Update location HelpSend feedbackPrivacyTerms", "screenshots": ["logs\\screenshots\\page_initial__20260321_032217_207699.png", "logs\\screenshots\\page_scrolled__20260321_032219_922522.png"]}
+  133 | 
+  134 | 
+  135 | 
+  136 | Now execute your goal: Once candidate listing URLs are recovered, open each visible listing detail page, capture exact URL, metrics, and screenshots for evidence.
+......................................................................
+  [INFO]  [03:22:26.404] Time: 6.12s | Chunks: 258 | Chars out: 1243
+......................................................................
+<< RESPONSE [CALL #6 - Acquire Detail Fetcher @ depth 1 [round 3]]  @ 03:22:26.405
+......................................................................
+    1 | {"thinking":"Need satisfy goal with real tool data. We do not yet have listing URLs. Best chance is using general chrome_fetch on likely detail patterns or extract_and_fetch_listing_details from browse result, but context says it failed previously. Still must use tools now. Since Acquire listing detail pages often may be under /acquisition/{id} but IDs unknown. Use chrome_fetch on browse with larger chars maybe links exposed? general tool text may not include hrefs. Could try fetch_url browse maybe HTML contains links. Also use extract_and_fetch_listing_details on prior acquire_browse result object? tool signature expects source_result; can reference earlier result conceptually. Let's do fetch_url on browse and extract_and_fetch_listing_details on acquire_browse result.","tool_calls":[{"tool":"fetch_url","args":{"url":"https://app.acquire.com/browse","max_chars":20000}},{"tool":"extract_and_fetch_listing_details","args":{"source_result":"Round 1 acquire_browse result for https://app.acquire.com/browse","max_listings":7}}],"output":"Attempting to recover exact listing detail URLs from the existing Acquire browse page result, then open each detail page for exact URL, metrics, and screenshot evidence.","spawn":[],"done":false}
+......................................................................
+  [INFO]  [03:22:26.406] JSON extraction (raw): 6 candidate(s)
+  [OK]    [03:22:26.407] JSON parsed: raw candidate #1 (1243 chars)
+  [INFO]  [03:22:26.407] Round 3: 2 tool call(s). Executing...
+  [INFO]  [03:22:26.407] Executing tool: fetch_url | args: {"url": "https://app.acquire.com/browse", "max_chars": 20000}
+
+  [TOOL]  [03:22:26.495] EXECUTING: fetch_url
+          Args   : {"url": "https://app.acquire.com/browse", "max_chars": 20000}
+          Result : 
+  [INFO]  [03:22:26.497] Executing tool: extract_and_fetch_listing_details | args: {"source_result": "Round 1 acquire_browse result for https://app.acquire.com/browse", "max_listings": 7}
+
+  [TOOL]  [03:22:26.497] EXECUTING: extract_and_fetch_listing_details
+          Args   : {"source_result": "Round 1 acquire_browse result for https://app.acquire.com/browse", "max_listings": 7}
+          Result : {"status": "no-listing-urls-found", "details": []}
+  [INFO]  [03:22:26.499] Tool execution done. Total chars: 125
+
+  [PARSED] RESULT for [Acquire Detail Fetcher]:
+     thinking : Need satisfy goal with real tool data. We do not yet have listing URLs. Best chance is using general chrome_fetch on likely detail patterns or extract_and_fetch_listing_details from browse result, but context says it failed previously. Still must use tools now. Since Acquire listing detail pages oft
+     output   : Attempting to recover exact listing detail URLs from the existing Acquire browse page result, then open each detail page for exact URL, metrics, and screenshot evidence.
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [03:22:26.502] Agent #2 [Acquire Detail Fetcher] done.
+
+======================================================================
+  FINAL SYNTHESIS
+======================================================================
+  [INFO]  [03:22:26.505] Context: last 2 agent(s), 9896 chars
+  [INFO]  [03:22:26.505] Context: last 2 agent(s), 9896 chars
+
+======================================================================
+  LLM CALL #7 - FINAL SYNTHESIZER
+======================================================================
+  [INFO]  [03:22:26.517] Model     : oca/gpt-5.4
+  [INFO]  [03:22:26.517] Chars in  : 10499
+......................................................................
+>> PROMPT [CALL #7 - FINAL SYNTHESIZER]  @ 03:22:26.518
+......................................................................
+    1 | You are a final report synthesizer. Combine all agent outputs into a clean, structured, actionable final answer. Include all real URLs found and clearly distinguish observed facts from inferences. Format: Executive Summary -> Key Findings -> Evidence and URLs -> Risks or Gaps -> Recommendation.
+    2 | 
+    3 | Original Goal: Browse Acquire.com all listings using the already-open Chrome session, open visible listing detail pages, extract exact detail URLs plus visible metrics, and return a shortlist with evidence and screenshots.
+    4 | 
+    5 | All Agent Outputs:
+    6 | [Planner @ depth 0]: Confirmed from the already-open Chrome session that https://app.acquire.com/marketplace redirects to https://app.acquire.com/browse and shows many live listings with visible metrics. Evidence screenshots captured: logs/screenshots/page_initial__20260321_031836_067247.png and logs/screenshots/page_scrolled__20260321_031840_877998.png.
+    7 | 
+    8 | Visible shortlist candidates already observed on the browse page:
+    9 | 1. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes — TTM Revenue $24k, TTM Profit $20k, Asking Price $40k
+   10 | 2. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience — TTM Revenue $172k, TTM Profit $26k, Asking Price $175k
+   11 | 3. AI-Powered Image & Video Creation tool — TTM Revenue $4k, TTM Profit $2k, Asking Price $16k
+   12 | 4. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More — TTM Revenue $128k, TTM Profit $93k, Asking Price $650k
+   13 | 5. QR Code Reader – Market-Leading iOS App — TTM Revenue $10.8M, TTM Profit $7.5M, Asking Price $30M
+   14 | 6. Virtual event & corporate gifting platform for teambuilding with distributed teams — TTM Revenue $1.8M, TTM Profit $338k, Asking Price OTO
+   15 | 7. Profitable Real Estate SaaS with $10 million in TTM Revenue — TTM Revenue $10M, TTM Profit $200k, Asking Price OTO
+   16 | 
+   17 | Blocked item: exact detail URLs were not yet extracted because extract_and_fetch_listing_details returned status no-listing-urls-found on the raw browse text. I have now requested the Acquire-specific browse extractor to recover structured listing candidates and links so detail pages can be opened next.
+   18 | 
+   19 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+   20 | 
+   21 | [Round 1 Tool Results]
+   22 | --- Tool: chrome_fetch ---
+   23 | {"url": "https://app.acquire.com/marketplace", "final_url": "https://app.acquire.com/browse", "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced product visibility TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium handmade purse accessories, made with quality an
+   24 | 
+   25 | [Acquire Detail Fetcher @ depth 1]: Attempting to recover exact listing detail URLs from the existing Acquire browse page result, then open each detail page for exact URL, metrics, and screenshot evidence.
+   26 | 
+   27 | [RAW TOOL DATA - USE THIS FOR ANALYSIS]
+   28 | 
+   29 | [Round 1 Tool Results]
+   30 | --- Tool: acquire_browse ---
+   31 | {"url": "https://app.acquire.com/browse", "final_url": "https://app.acquire.com/browse", "sort_by": "price", "min_price_usd": 1, "max_price_usd": 30000000, "healing_log": ["listing-signal-missed", "fallback-all-listings-url"], "listing_candidates": [], "text": "Listings My deals Inbox Need help? Upgrade C Browse All listings AI Agent Collections Reduced price Upgrade to unlock Profitable SaaS Recast financials Under M&A advisory Established startups Popular New this week Based on your criteria Criteria SaaS Add to My deals Create list Save AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes TTM REVENUE $24k TTM PROFIT $20k ASKING PRICE $40k Ecommerce Add to My deals Create list Save Premium educational toys for kids, vetted for quality and delivered through a high-trust experience TTM REVENUE $172k TTM PROFIT $26k ASKING PRICE $175k SaaS Add to My deals Create list Save AI-Powered Image & Video Creation tool TTM REVENUE $4k TTM PROFIT $2k ASKING PRICE $16k SaaS Add to My deals Create list Save Instant AI homework helper for photo-based step-by-step solutions TTM REVENUE $1 TTM PROFIT $12 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Providing high-quality, organic, and replenishable products through Amazon's trusted platform TTM REVENUE $24.2M TTM PROFIT $2.6M ASKING PRICE $18.7M SaaS Add to My deals Create list Save Automated SMS check-ins that alert loved ones if someone misses a daily check-in TTM REVENUE $150 TTM PROFIT $0 ASKING PRICE $16k SaaS Add to My deals Create list Save AI Text Humanizer SaaS — Organic Traction, Bootstrapped, Lean, Ready to Scale TTM REVENUE $573 TTM PROFIT $545 ASKING PRICE $3k SaaS Add to My deals Create list Save Bot Detection SaaS for Developers — 99.4% Accuracy, 60s Setup, 2-Line Integration TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $10k Mobile Add to My deals Create list Save Fast-Growing Flashcard App Helping Users Learn Faster and Remember More TTM REVENUE $128k TTM PROFIT $93k ASKING PRICE $650k AI Add to My deals Create list Save Turn Ideas Into Full-Stack Web Apps in Minutes With an AI Chat Builder TTM REVENUE $173 TTM PROFIT $114 ASKING PRICE $19k Startups for you SaaS Add to My deals Create list Save AI-powered Instagram DM automation tool for businesses to enhance customer engagement. TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $700 Mobile Add to My deals Create list Save AI Resume Builder & Interview Prep Mobile App — 1K+ Users, 85% TTM Margin TTM REVENUE $1k TTM PROFIT $850 ASKING PRICE $2k Ecommerce Add to My deals Create list Save Premium Camping Dropship Store for Sale | Potential Above $10K / month| Worldwide Shipping | Support TTM REVENUE $40k TTM PROFIT $16k ASKING PRICE $2k Mobile Add to My deals Create list Save QR Code Reader – Market-Leading iOS App TTM REVENUE $10.8M TTM PROFIT $7.5M ASKING PRICE $30M SaaS Add to My deals Create list Save Chrome extension provides autoclicker for Popcat players TTM REVENUE $0 TTM PROFIT $0 ASKING PRICE $250 Ecommerce Add to My deals Create list Save Online store that offers eco-friendly cooking aprons ethically made in Colombia TTM REVENUE $4k TTM PROFIT $0 ASKING PRICE $1k Ecommerce Add to My deals Create list Save Online Store with tested winning items, ready to be scaled. TTM REVENUE $200k TTM PROFIT $34k ASKING PRICE $8k Other Add to My deals Create list Save Employment platform connecting job seekers with opportunities in rural areas TTM REVENUE $25k TTM PROFIT $10k ASKING PRICE $3k SaaS Add to My deals Create list Save A unique AI assistant for Apple devices that automates tasks, saving time and enhancing productivity TTM REVENUE $2k TTM PROFIT $2k ASKING PRICE $3k Content Add to My deals Create list Save Turnkey Camping Gear Content Site — $2.3K TTM Profit, Affiliate + Ads, 50% Growth TTM REVENUE $1k TTM PROFIT $2k ASKING PRICE $4k SaaS Add to My deals Create list Save Etsy SEO marketing software that provides a keyword research tool for enhanced pro
+   32 | 
+   33 | Write the complete final report using the available evidence.
+......................................................................
+
+  [STREAM] LIVE OUTPUT [FINAL SYNTHESIZER]:
+  ------------------------------------------------------------
+  ## Executive Summary
+
+I reviewed the agent outputs from the already-open Acquire.com Chrome session. The session successfully reached the live marketplace browse experience, with `https://app.acquire.com/marketplace` redirecting to `https://app.acquire.com/browse`, and multiple visible listings plus top-line metrics were observed and screenshot-captured.
+
+However, the workflow did **not** successfully open listing detail pages or extract **exact listing detail URLs**. The Acquire-specific browse extractor returned **no listing candidates / no listing URLs found**, so the original goal was only partially completed.
+
+### Bottom line
+- **Observed fact:** Live listings and visible browse-card metrics were captured.
+- **Observed fact:** Exact listing detail URLs were **not** extracted.
+- **Observed fact:** No detail-page evidence or detail-page screenshots were produced.
+- **Inference:** The page likely relies on dynamic client-side rendering / nontrivial link extraction patterns that the current extractor missed.
+
+Because the exact listing URLs are missing, the best available output is a **browse-page shortlist with screenshot evidence**, not a verified detail-page shortlist.
+
+---
+
+## Key Findings
+
+### 1) Acquire marketplace browse page was successfully reached
+**Observed fact:** The browser session opened `https://app.acquire.com/marketplace` and it redirected to:
+
+- `https://app.acquire.com/browse`
+
+This confirms the marketplace was accessible in the existing session.
+
+### 2) Listing cards with visible metrics were present on the browse page
+**Observed fact:** Multiple listing cards were visible in the browse feed, including title, category, TTM revenue, TTM profit, and asking price on the cards.
+
+### 3) Screenshot evidence exists for the browse page
+**Observed fact:** Two screenshots were explicitly referenced by the planner:
+- `logs/screenshots/page_initial__20260321_031836_067247.png`
+- `logs/screenshots/page_scrolled__20260321_031840_877998.png`
+
+The supplied images also visibly show several of the listed cards and metrics.
+
+### 4) Exact detail URLs were not recovered
+**Observed fact:** The extraction attempt failed:
+- `extract_and_fetch_listing_details` returned status equivalent to **no-listing-urls-found**
+- `acquire_browse` returned:
+  - `"listing_candidates": []`
+  - healing log: `["listing-signal-missed", "fallback-all-listings-url"]`
+
+### 5) No listing detail pages were opened
+**Observed fact:** There is no evidence in the tool outputs that any individual listing detail page was opened successfully, and no exact listing permalink was captured.
+
+### 6) Best available shortlist is browse-card based, not detail-page verified
+Below is the strongest shortlist that can be supported directly by observed browse-page evidence.
+
+#### Shortlist from observed browse cards
+1. **AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes**  
+   - Category: SaaS  
+   - TTM Revenue: **$24k**  
+   - TTM Profit: **$20k**  
+   - Asking Price: **$40k**
+
+2. **Premium educational toys for kids, vetted for quality and delivered through a high-trust experience**  
+   - Category: Ecommerce  
+   - TTM Revenue: **$172k**  
+   - TTM Profit: **$26k**  
+   - Asking Price: **$175k**
+
+3. **AI-Powered Image & Video Creation tool**  
+   - Category: SaaS  
+   - TTM Revenue: **$4k**  
+   - TTM Profit: **$2k**  
+   - Asking Price: **$16k**
+
+4. **Fast-Growing Flashcard App Helping Users Learn Faster and Remember More**  
+   - Category: Mobile  
+   - TTM Revenue: **$128k**  
+   - TTM Profit: **$93k**  
+   - Asking Price: **$650k**
+
+5. **QR Code Reader – Market-Leading iOS App**  
+   - Category: Mobile  
+   - TTM Revenue: **$10.8M**  
+   - TTM Profit: **$7.5M**  
+   - Asking Price: **$30M**
+
+6. **Virtual event & corporate gifting platform for teambuilding with distributed teams**  
+   - Category: not explicitly confirmed from screenshots in the supplied text excerpt  
+   - TTM Revenue: **$1.8M**  
+   - TTM Profit: **$338k**  
+   - Asking Price: **OTO**  
+   - **Note:** Mentioned by planner as observed; not visible in the included raw text excerpt shown above.
+
+7. **Profitable Real Estate SaaS with $10 million in TTM Revenue**  
+   - Category: SaaS  
+   - TTM Revenue: **$10M**  
+   - TTM Profit: **$200k**  
+   - Asking Price: **OTO**
+
+---
+
+## Evidence and URLs
+
+## Observed URLs
+These are the only real URLs explicitly present in the agent outputs:
+
+1. **Acquire marketplace entry URL**  
+   `https://app.acquire.com/marketplace`
+
+2. **Redirect / live browse URL**  
+   `https://app.acquire.com/browse`
+
+### Observed redirect evidence
+From `chrome_fetch`:
+- input URL: `https://app.acquire.com/marketplace`
+- final URL: `https://app.acquire.com/browse`
+
+### Screenshot evidence
+Referenced screenshot files:
+- `logs/screenshots/page_initial__20260321_031836_067247.png`
+- `logs/screenshots/page_scrolled__20260321_031840_877998.png`
+
+### Observed browse-page listing evidence
+The following titles and metrics were directly present in the raw browse text and/or visible in screenshots:
+
+#### A. AI Flyer & Menu Maker for Restaurants—Professional Designs in Minutes
+- **Observed fact:** Present on browse page
+- TTM Revenue: **$24k**
+- TTM Profit: **$20k**
+- Asking Price: **$40k**
+
+#### B. Premium educational toys for kids, vetted for quality and delivered through a high-trust experience
+- **Observed fact:** Present on browse page
+- TTM Revenue: **$172k**
+- TTM Profit: **$26k**
+- Asking Price: **$175k**
+
+#### C. AI-Powered Image & Video Creation tool
+- **Observed fact:** Present on browse page
+- TTM Revenue: **$4k**
+- TTM Profit: **$2k**
+- Asking Price: **$16k**
+
+#### D. Fast-Growing Flashcard App Helping Users Learn Faster and Remember More
+- **Observed fact:** Present on browse page
+- TTM Revenue: **$128k**
+- TTM Profit: **$93k**
+- Asking Price: **$650k**
+
+#### E. QR Code Reader – Market-Leading iOS App
+- **Observed fact:** Present on browse page
+- TTM Revenue: **$10.8M**
+- TTM Profit: **$7.5M**
+- Asking Price: **$30

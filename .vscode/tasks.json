@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "extract-gem-pdf-text",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$script = @'\n$word = New-Object -ComObject Word.Application\n$word.Visible = $false\n$pdf = 'C:\\Users\\Chethan Sai Krishna\\Downloads\\GeM-Bidding-6142894.pdf'\n$txt = 'C:\\Users\\Chethan Sai Krishna\\Downloads\\GeM-Bidding-6142894.txt'\n$doc = $word.Documents.Open($pdf, $false, $true)\n$doc.SaveAs([ref]$txt, [ref]2)\n$doc.Close()\n$word.Quit()\nWrite-Output $txt\n'@; Invoke-Expression $script"
+			],
+			"isBackground": false
+		}
+	]
+}

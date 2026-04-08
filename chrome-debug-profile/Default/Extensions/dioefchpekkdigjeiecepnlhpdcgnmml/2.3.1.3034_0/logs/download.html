@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 0;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 12px;
+            max-width: 100%;
+            overflow: auto;
+            text-align: left;
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-right: 16px;
+            padding: 10px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            background: white;
+            color: #004b82;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: rgb(157, 203, 255);
+        }
+
+        .header {
+            padding-top: 16px;
+            padding-bottom: 16px;
+            border-radius: 5px;
+            background: #004b82;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 8px;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+            }
+
+            pre {
+                font-size: 10px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                max-width: 100%;
+            }
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/logsDownload-BLXXsqlp.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/zenweb-api-CcW19N93.js">
+  <link rel="modulepreload" crossorigin href="/assets/tslib.es6-CPg3Y_Z3.js">
+  <link rel="modulepreload" crossorigin href="/assets/consts-F1w3a8wX.js">
+  <link rel="modulepreload" crossorigin href="/assets/browser-adapter-UxfeRyTz.js">
+  <link rel="modulepreload" crossorigin href="/assets/logs-CCtXb5nV.js">
+  <link rel="modulepreload" crossorigin href="/assets/logs-dom-elements-DQnKZOrl.js">
+  <link rel="stylesheet" crossorigin href="/assets/logs-dom-elements-SQQLREeH.css">
+</head>
+
+<body>
+    <div class="header">
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px;">
+            <img src="proofpoint-logo-white.svg" alt="Proofpoint Logo" style="height: 24px; margin-left: 10px;" />
+            <p style="padding: 0px; margin: 0px; color: white;">Log Inspector</p>
+        </div>
+        <button id="saveAsTxtButton">Save as CSV</button>
+    </div>
+    <pre id="logContent"></pre> <!-- Logs will be displayed here -->
+</body>
+
+</html>

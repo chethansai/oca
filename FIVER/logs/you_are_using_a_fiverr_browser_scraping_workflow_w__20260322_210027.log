@@ -1,0 +1,401 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+
+You are using a Fiverr browser-scraping workflow with live evidence capture already enabled.
+
+Task:
+I have a total budget of INR 50,000. Use Fiverr scraping as evidence to find the best freelancer or freelancer combination who can build a low-vigilance online income asset for me.
+
+My goals:
+- Must fit within a total setup budget of INR 50,000
+- Must be designed to earn in USD
+- Must require as little ongoing vigilance as possible
+- Must prioritize fastest realistic ROI
+- Must prioritize higher realistic ROI
+- Even small USD earnings matter for me because I am in India
+- Prefer ideas less saturated or less efficiently exploited by foreign competitors
+- Do not recommend high-maintenance models unless the evidence strongly proves they are superior
+
+Critical instructions:
+- Use browser_actions for Fiverr evidence collection instead of generic spawning whenever seller-level evidence is missing
+- Scrape actual Fiverr search results and task pages as evidence
+- Capture and use seller-level details:
+  - seller name
+  - gig title
+  - price
+  - rating
+  - review count
+  - delivery time
+  - service scope
+  - any automation/passive-income/monetization wording
+  - screenshot paths
+  - HTML evidence paths
+- Prefer exact evidence over assumptions
+- Do not claim a project is passive if it still requires customer support, inventory handling, daily ads, frequent content production, or constant optimization
+- Separate "fastest first sale" from "fastest realistic ROI"
+- Separate "seller marketing claims" from your own analysis
+
+What I want as the final outcome:
+1. A shortlist of the best Fiverr seller options or seller combinations
+2. The exact project type each one would build
+3. Why that project fits my low-vigilance USD-income goal
+4. Estimated ROI speed
+5. Estimated maintenance burden
+6. Budget allocation under INR 50,000
+7. Risks and hidden costs
+8. Final recommendation of the single best choice
+
+Target project types to test first on Fiverr:
+- Amazon KDP publishing setup
+- Etsy digital products store setup
+- Etsy or Shopify print-on-demand setup
+- Affiliate niche website with monetization setup
+- Faceless YouTube automation
+- Shopify dropshipping automation
+
+Reject or downgrade if evidence suggests:
+- high vigilance
+- ad-heavy model
+- inventory complexity
+- customer support burden
+- weak path to USD earnings
+- unrealistic ROI claims
+
+If seller-level evidence is still missing, collect it first using browser_actions before making the recommendation.
+
+This should be a no-excuse conclusion of the task - You should at the end give urls of the freelancer who you think best and for what work.
+
+  Started   : 2026-03-22 21:00:27
+  Log File  : logs\you_are_using_a_fiverr_browser_scraping_workflow_w__20260322_210027.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [21:00:27.585] Goal      : 
+
+You are using a Fiverr browser-scraping workflow with live evidence capture already enabled.
+
+Task:
+I have a total budget of INR 50,000. Use Fiverr scraping as evidence to find the best freelancer or freelancer combination who can build a low-vigilance online income asset for me.
+
+My goals:
+- Must fit within a total setup budget of INR 50,000
+- Must be designed to earn in USD
+- Must require as little ongoing vigilance as possible
+- Must prioritize fastest realistic ROI
+- Must prioritize higher realistic ROI
+- Even small USD earnings matter for me because I am in India
+- Prefer ideas less saturated or less efficiently exploited by foreign competitors
+- Do not recommend high-maintenance models unless the evidence strongly proves they are superior
+
+Critical instructions:
+- Use browser_actions for Fiverr evidence collection instead of generic spawning whenever seller-level evidence is missing
+- Scrape actual Fiverr search results and task pages as evidence
+- Capture and use seller-level details:
+  - seller name
+  - gig title
+  - price
+  - rating
+  - review count
+  - delivery time
+  - service scope
+  - any automation/passive-income/monetization wording
+  - screenshot paths
+  - HTML evidence paths
+- Prefer exact evidence over assumptions
+- Do not claim a project is passive if it still requires customer support, inventory handling, daily ads, frequent content production, or constant optimization
+- Separate "fastest first sale" from "fastest realistic ROI"
+- Separate "seller marketing claims" from your own analysis
+
+What I want as the final outcome:
+1. A shortlist of the best Fiverr seller options or seller combinations
+2. The exact project type each one would build
+3. Why that project fits my low-vigilance USD-income goal
+4. Estimated ROI speed
+5. Estimated maintenance burden
+6. Budget allocation under INR 50,000
+7. Risks and hidden costs
+8. Final recommendation of the single best choice
+
+Target project types to test first on Fiverr:
+- Amazon KDP publishing setup
+- Etsy digital products store setup
+- Etsy or Shopify print-on-demand setup
+- Affiliate niche website with monetization setup
+- Faceless YouTube automation
+- Shopify dropshipping automation
+
+Reject or downgrade if evidence suggests:
+- high vigilance
+- ad-heavy model
+- inventory complexity
+- customer support burden
+- weak path to USD earnings
+- unrealistic ROI claims
+
+If seller-level evidence is still missing, collect it first using browser_actions before making the recommendation.
+
+This should be a no-excuse conclusion of the task - You should at the end give urls of the freelancer who you think best and for what work.
+
+  [INFO]  [21:00:27.585] Max Depth : 4
+  [INFO]  [21:00:27.585] Max Agents: 20
+  [INFO]  [21:00:27.585] Model     : oca/gpt-5.4
+  [INFO]  [21:00:27.585] Started   : 21:00:27.585
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+######################################################################
+  LLM CALL #1 - SMOKETEST MODEL QUERY
+######################################################################
+  [INFO]  [21:00:27.586] Model     : oca/gpt-5.4
+  [INFO]  [21:00:27.586] Stream    : True (always)
+  [INFO]  [21:00:27.586] Chars in  : 64
+......................................................................
+>> PROMPT [CALL #1 - SMOKETEST MODEL QUERY]  @ 21:00:27.586
+......................................................................
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+......................................................................
+  [INFO]  [21:00:29.550] Time taken: 1.96s
+  [INFO]  [21:00:29.551] Chunks    : 28
+  [INFO]  [21:00:29.551] Chars out : 84
+......................................................................
+<< RESPONSE [CALL #1 - SMOKETEST MODEL QUERY]  @ 21:00:29.552
+......................................................................
+    1 | The President of India is Droupadi Murmu. She has been in office since 25 July 2022.
+......................................................................
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: The President of India is Droupadi Murmu. She has been in office since 25 July 2022.
+
+######################################################################
+  LLM CALL #2 - SMOKETEST JSON CONTRACT
+######################################################################
+  [INFO]  [21:00:29.554] Model     : oca/gpt-5.4
+  [INFO]  [21:00:29.554] Stream    : True (always)
+  [INFO]  [21:00:29.554] Chars in  : 155
+......................................................................
+>> PROMPT [CALL #2 - SMOKETEST JSON CONTRACT]  @ 21:00:29.554
+......................................................................
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+......................................................................
+  [INFO]  [21:00:30.596] Time taken: 1.04s
+  [INFO]  [21:00:30.597] Chunks    : 34
+  [INFO]  [21:00:30.597] Chars out : 150
+......................................................................
+<< RESPONSE [CALL #2 - SMOKETEST JSON CONTRACT]  @ 21:00:30.597
+......................................................................
+    1 | {"thinking":"Need return only valid JSON with specified keys; confirm contract in output.","output":"JSON contract respected.","spawn":[],"done":true}
+......................................................................
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'Need return only valid JSON with specified keys; confirm contract in output.', 'output': 'JSON contract respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: FAIL - Chrome CDP reachable
+SMOKETEST 4 DETAIL: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [21:00:34.743] Smoketest model response: The President of India is Droupadi Murmu. She has been in office since 25 July 2022.
+  [INFO]  [21:00:34.743] Instantiating agent #1: [Planner] at depth 0
+
+======================================================================
+  AGENT: Planner  [depth=0]
+======================================================================
+  [INFO]  [21:00:34.744] Role  : Planner
+  [INFO]  [21:00:34.744] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+
+You are using a Fiverr browser-scraping workflow with live evidence capture already enabled.
+
+Task:
+I have a total budget of INR 50,000. Use Fiverr scraping as evidence to find the best freelancer or freelancer combination who can build a low-vigilance online income asset for me.
+
+My goals:
+- Must fit within a total setup budget of INR 50,000
+- Must be designed to earn in USD
+- Must require as little ongoing vigilance as possible
+- Must prioritize fastest realistic ROI
+- Must prioritize higher realistic ROI
+- Even small USD earnings matter for me because I am in India
+- Prefer ideas less saturated or less efficiently exploited by foreign competitors
+- Do not recommend high-maintenance models unless the evidence strongly proves they are superior
+
+Critical instructions:
+- Use browser_actions for Fiverr evidence collection instead of generic spawning whenever seller-level evidence is missing
+- Scrape actual Fiverr search results and task pages as evidence
+- Capture and use seller-level details:
+  - seller name
+  - gig title
+  - price
+  - rating
+  - review count
+  - delivery time
+  - service scope
+  - any automation/passive-income/monetization wording
+  - screenshot paths
+  - HTML evidence paths
+- Prefer exact evidence over assumptions
+- Do not claim a project is passive if it still requires customer support, inventory handling, daily ads, frequent content production, or constant optimization
+- Separate "fastest first sale" from "fastest realistic ROI"
+- Separate "seller marketing claims" from your own analysis
+
+What I want as the final outcome:
+1. A shortlist of the best Fiverr seller options or seller combinations
+2. The exact project type each one would build
+3. Why that project fits my low-vigilance USD-income goal
+4. Estimated ROI speed
+5. Estimated maintenance burden
+6. Budget allocation under INR 50,000
+7. Risks and hidden costs
+8. Final recommendation of the single best choice
+
+Target project types to test first on Fiverr:
+- Amazon KDP publishing setup
+- Etsy digital products store setup
+- Etsy or Shopify print-on-demand setup
+- Affiliate niche website with monetization setup
+- Faceless YouTube automation
+- Shopify dropshipping automation
+
+Reject or downgrade if evidence suggests:
+- high vigilance
+- ad-heavy model
+- inventory complexity
+- customer support burden
+- weak path to USD earnings
+- unrealistic ROI claims
+
+If seller-level evidence is still missing, collect it first using browser_actions before making the recommendation.
+
+This should be a no-excuse conclusion of the task - You should at the end give urls of the freelancer who you think best and for what work.
+
+  [INFO]  [21:00:34.745] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [21:00:34.746] Depth : 0
+
+######################################################################
+  LLM CALL #3 - Planner @ depth 0
+######################################################################
+  [INFO]  [21:00:34.747] Model     : oca/gpt-5.4
+  [INFO]  [21:00:34.747] Stream    : True (always)
+  [INFO]  [21:00:34.747] Chars in  : 6568
+  [INFO]  [21:00:34.748] Prompt truncated for log: You are a Planner.
+            Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+
+You are using a Fiverr browser-scraping workflow with live evidence capture already enabled.
+
+Task:
+I have a total budget of INR 50,000. Use Fiverr scraping as evidence to find the best freelancer or freelancer combination who can build a low-vigilance online income asset for me.
+
+My goals:
+- Must fit within a total setup budget of INR 50,000
+- Must be designed to earn in USD
+- Must require as little ongoing vigilance as possible
+- Must prioritize fastest realistic ROI
+- Must prioritize higher realistic ROI
+- Even small USD earnings matter for me because I am in India
+- Prefer ideas less saturated or less efficiently exploited by foreign competitors
+- Do not recommend high-maintenance models unless the evidence strongly proves they are superior
+
+Critical instructions:
+- Use bro...
+  [INFO]  [21:00:44.618] Time taken: 9.87s
+  [INFO]  [21:00:44.618] Chunks    : 720
+  [INFO]  [21:00:44.618] Chars out : 3225
+......................................................................
+<< RESPONSE [CALL #3 - Planner @ depth 0]  @ 21:00:44.619
+......................................................................
+    1 | {
+    2 |   "thinking": "I should first use Fiverr browser scraping to gather seller-level evidence for each requested project type because no prior smoke-test evidence is provided in context. I will prioritize direct Fiverr search and gig-page capture over spawning evidence collectors. I will also spawn analysis agents to synthesize ROI, maintenance burden, and budget tradeoffs once evidence is collected. The core subtasks are: 1) collect Fiverr search evidence for each target model, 2) open top relevant gigs to capture seller-level details and evidence paths, 3) compare models against low-vigilance, USD-income, and budget constraints, 4) rank combinations and provide final recommendation with exact freelancer URLs. Since seller-level evidence is currently missing, browser_actions are required now.",
+    3 |   "output": "Plan initiated. I am collecting seller-level Fiverr evidence first across the target project types, with emphasis on low-vigilance USD-income assets and realistic ROI under INR 50,000. After scraping, I will compare the models and produce a shortlist, budget allocation, risks, and a single final recommendation with exact freelancer URLs.",
+    4 |   "browser_actions": [
+    5 |     {
+    6 |       "action": "fiverr_search",
+    7 |       "query": "Amazon KDP publishing setup low content book kdp optimization",
+    8 |       "max_results": 5
+    9 |     },
+   10 |     {
+   11 |       "action": "fiverr_search",
+   12 |       "query": "Etsy digital products store setup Etsy SEO digital downloads",
+   13 |       "max_results": 5
+   14 |     },
+   15 |     {
+   16 |       "action"...
+......................................................................
+  [INFO]  [21:00:44.631] Parsing JSON response from Planner...
+  [INFO]  [21:00:44.632] Raw response length: 3225 chars
+  [OK]    [21:00:44.633] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I should first use Fiverr browser scraping to gather seller-level evidence for each requested project type because no prior smoke-test evidence is provided in context. I will prioritize direct Fiverr search and gig-page capture over spawning evidence collectors. I will also spawn analysis agents to 
+     output   : Plan initiated. I am collecting seller-level Fiverr evidence first across the target project types, with emphasis on low-vigilance USD-income assets and realistic ROI under INR 50,000. After scraping, I will compare the models and produce a shortlist, budget allocation, risks, and a single final rec
+     done     : True
+     browser_actions: 7 action(s)
+     spawn    : 3 agent(s)
+
+  [SPAWN] [21:00:44.638] SPAWNING 3 NEW AGENT(S):
+       -> Role : Fiverr Evidence Analyst
+          Goal : Once browser captures are available, extract seller name, gig title, price, rating, review count, delivery time, service scope, automation/passive-income wording, screenshot paths, HTML evidence paths, and URLs for each candidate gig.
+          Tools: ['task_decomposition']
+       -> Role : ROI and Maintenance Evaluator
+          Goal : Compare the scraped project types on fastest realistic ROI, likely USD earning path, maintenance burden, saturation, hidden costs, and suitability for a low-vigilance buyer in India under INR 50,000.
+          Tools: ['task_decomposition']
+       -> Role : Budget Combiner
+          Goal : Build best freelancer combinations that stay under INR 50,000 total and identify whether a single seller or a combination delivers the strongest low-vigilance online income asset.
+          Tools: ['task_decomposition']
+  [INFO]  [21:00:44.670] [Parallel] fiverr_search: Amazon KDP publishing setup low content book kdp optimization (max 5)
+  [INFO]  [21:00:44.671] [Parallel] fiverr_search: Etsy digital products store setup Etsy SEO digital downloads (max 5)
+  [INFO]  [21:00:44.673] [Parallel] fiverr_search: Etsy print on demand store setup POD Etsy automation (max 5)
+  [WARN]  [21:00:44.693] [Parallel fail] Amazon KDP publishing setup low content book kdp optimization: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [INFO]  [21:00:44.694] [Parallel] fiverr_search: Shopify print on demand store setup POD Shopify (max 5)
+  [WARN]  [21:00:44.694] [Parallel fail] Etsy print on demand store setup POD Etsy automation: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [WARN]  [21:00:44.695] [Parallel fail] Etsy digital products store setup Etsy SEO digital downloads: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [INFO]  [21:00:44.696] [Parallel] fiverr_search: affiliate niche website monetization setup adsense amazon affiliate (max 5)
+  [INFO]  [21:00:44.698] [Parallel] fiverr_search: faceless youtube automation channel setup monetization (max 5)
+  [WARN]  [21:00:44.704] [Parallel fail] Shopify print on demand store setup POD Shopify: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [INFO]  [21:00:44.704] [Parallel] fiverr_search: shopify dropshipping automation store setup winning products (max 5)
+  [WARN]  [21:00:44.708] [Parallel fail] affiliate niche website monetization setup adsense amazon affiliate: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [WARN]  [21:00:44.708] [Parallel fail] faceless youtube automation channel setup monetization: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'
+  [WARN]  [21:00:44.714] [Parallel fail] shopify dropshipping automation store setup winning products: Invalid format specifier ' item["title"],
+                        "url": page.url,
+                        "text": detail_text,
+                        "html_path": str(html_path),
+                        "screenshot_path": str(png_path),
+                    ' for object of type 'str'

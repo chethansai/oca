@@ -1,0 +1,24 @@
+2026/03/24-18:16:19.106 660 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\https_www.fiverr.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/24-18:16:19.111 660 Recovering log #1113
+2026/03/24-18:16:19.114 660 Reusing old log C:\OCA PROXY\chrome-debug-profile\Default\IndexedDB\https_www.fiverr.com_0.indexeddb.leveldb/001113.log 
+2026/03/24-18:16:22.550 7b24 Level-0 table #1117: started
+2026/03/24-18:16:22.557 7b24 Level-0 table #1117: 5976 bytes OK
+2026/03/24-18:16:22.561 7b24 Delete type=0 #1113
+2026/03/24-18:16:22.563 7b24 Manual compaction at level-0 from ' \xdc\x01\x00\x00\x00' @ 72057594037927935 : 1 .. ' \xdd\x01\x00\x00\x00' @ 0 : 0; will stop at ' \xdd\x01\x00\x00\x05' @ 43729 : 1
+2026/03/24-18:16:22.563 7b24 Compacting 1@0 + 1@1 files
+2026/03/24-18:16:22.572 7b24 Generated table #1118@0: 399 keys, 6027 bytes
+2026/03/24-18:16:22.573 7b24 Compacted 1@0 + 1@1 files => 6027 bytes
+2026/03/24-18:16:22.575 7b24 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/24-18:16:22.575 7b24 Delete type=2 #1117
+2026/03/24-18:16:22.576 660 Manual compaction at level-0 from ' \xdd\x01\x00\x00\x05' @ 43729 : 1 .. ' \xdd\x01\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/24-18:16:24.120 660 Level-0 table #1120: started
+2026/03/24-18:16:24.127 660 Level-0 table #1120: 496 bytes OK
+2026/03/24-18:16:24.129 660 Delete type=2 #1114
+2026/03/24-18:16:24.129 660 Delete type=0 #1116
+2026/03/24-18:16:24.132 660 Manual compaction at level-0 from ' \xdd\x01\x00\x00\x00' @ 72057594037927935 : 1 .. ' \xde\x01\x00\x00\x00' @ 0 : 0; will stop at ' \xdd\x01\x00\x00\x05' @ 43756 : 0
+2026/03/24-18:16:24.132 660 Compacting 1@0 + 1@1 files
+2026/03/24-18:16:24.138 660 Generated table #1121@0: 398 keys, 6001 bytes
+2026/03/24-18:16:24.139 660 Compacted 1@0 + 1@1 files => 6001 bytes
+2026/03/24-18:16:24.141 660 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/24-18:16:24.142 660 Delete type=2 #1120
+2026/03/24-18:16:24.142 660 Manual compaction at level-0 from ' \xdd\x01\x00\x00\x05' @ 43756 : 0 .. ' \xde\x01\x00\x00\x00' @ 0 : 0; will stop at (end)

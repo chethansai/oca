@@ -1,0 +1,310 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 18:09:58
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_180958.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [18:09:58.472] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:09:58.472] Max Depth : 4
+  [INFO]  [18:09:58.472] Max Agents: 20
+  [INFO]  [18:09:58.472] Model     : oca/gpt-5.4
+  [INFO]  [18:09:58.472] Started   : 18:09:58.472
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:09:58.473] Model     : oca/gpt-5.4
+  [INFO]  [18:09:58.473] Stream    : True (always)
+  [INFO]  [18:09:58.474] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:09:58.474
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [18:10:00.698] Time taken: 2.22s
+  [INFO]  [18:10:00.698] Chunks    : 21
+  [INFO]  [18:10:00.698] Chars out : 53
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 18:10:00.699
+······································································
+    1 | As of 2026, the President of India is Droupadi Murmu.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: As of 2026, the President of India is Droupadi Murmu.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:10:00.701] Model     : oca/gpt-5.4
+  [INFO]  [18:10:00.701] Stream    : True (always)
+  [INFO]  [18:10:00.701] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:10:00.701
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [18:10:01.883] Time taken: 1.18s
+  [INFO]  [18:10:01.884] Chunks    : 40
+  [INFO]  [18:10:01.884] Chars out : 181
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 18:10:01.884
+······································································
+    1 | {"thinking":"Need return only JSON with required keys. User also asks confirm contract respected, can include in output.","output":"JSON contract respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'Need return only JSON with required keys. User also asks confirm contract respected, can include in output.', 'output': 'JSON contract respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: PASS - Chrome CDP reachable
+SMOKETEST 4 DETAIL: ws://localhost:9222/devtools/browser/104973c8-6bdd-48dd-8943-9cf73e3496b6
+SMOKETEST 5: PASS - Google/browser preflight
+SMOKETEST 5 DETAIL: captured pages: 3
+SMOKETEST 6: PASS - Fiverr signed-in/task capture
+SMOKETEST 6 DETAIL: fiverr evidence captured
+SMOKETEST 7: PASS - Fiverr signed-in detection
+SMOKETEST 7 DETAIL: signed-in session detected
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [18:10:30.649] Smoketest model response: As of 2026, the President of India is Droupadi Murmu.
+  [INFO]  [18:10:30.649] Instantiating agent #1: [Planner] at depth 0
+  [INFO]  [18:10:30.649] Context built from last 3 agent output(s), 3237 chars
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [18:10:30.650] Role  : Planner
+  [INFO]  [18:10:30.650] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [18:10:30.651] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [18:10:30.651] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [18:10:30.652] Model     : oca/gpt-5.4
+  [INFO]  [18:10:30.652] Stream    : True (always)
+  [INFO]  [18:10:30.652] Chars in  : 5129
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 18:10:30.652
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | [SMOKETEST google_home @ depth -1]: URL: https://www.google.com/
+   27 | Title: Google
+   28 | HTML: logs\smoketestall_runtime\20260322_181001\html\google_home.html
+   29 | Screenshot: logs\smoketestall_runtime\20260322_181001\screenshots\google_home.png
+   30 | Notes: Google smoke test page
+   31 | Text: About
+   32 | Store
+   33 | GmailImages
+   34 | AI Mode
+   35 |  
+   36 | Google offered in: हिन्दी বাংলা తెలుగు मराठी தமிழ் ગુજરાતી ಕನ್ನಡ മലയാളം ਪੰਜਾਬੀ
+   37 | India
+   38 | Advertising
+   39 | Business
+   40 | How Search works
+   41 | Privacy
+   42 | Terms
+   43 | Settings
+   44 | 
+   45 | [SMOKETEST fiverr_home @ depth -1]: URL: https://www.fiverr.com/
+   46 | Title: It needs a human touch
+   47 | HTML: logs\smoketestall_runtime\20260322_181001\html\fiverr_home.html
+   48 | Screenshot: logs\smoketestall_runtime\20260322_181001\screenshots\fiverr_home.png
+   49 | Notes: Signed in detected: True
+   50 | Text: It needs a human touch
+   51 | 
+   52 | Complete the task and we’ll get you right back into Fiverr.
+   53 | 
+   54 | 
+   55 | 
+   56 | 
+   57 | 
+   58 | Quick fixes
+   59 | Disable any browser extensions that could be interfering with the website. This includes Ad blockers, privacy extensions, or VPNs that may modify web traffic.
+   60 | Clear your browser's cache and cookies. Outdated or corrupt cache data can cause issues with how the webpage loads and operates.
+   61 | Make sure Javascript is enabled in your browser and update your browser to the latest version.
+   62 | 
+   63 | ERRCODE PXCR10002539
+   64 | 
+   65 | Request details:
+   66 | 
+   67 | ip: 49.43.231.10
+   68 | traceId: 7a17b1ef1b4a450f98a4ad2531d44088
+   69 | 
+   70 | [SMOKETEST fiverr_search_results @ depth -1]: URL: https://www.fiverr.com/search/gigs?query=who%20is%20president%20of%20india%21
+   71 | Title: Fiverr / Search Results for 'who is president of india!'
+   72 | HTML: logs\smoketestall_runtime\20260322_181001\html\fiverr_search_results.html
+   73 | Screenshot: logs\smoketestall_runtime\20260322_181001\screenshots\fiverr_search_results.png
+   74 | Notes: Search query: who is president of india!
+   75 | Text: Skip to main content
+   76 | Enable accessibility for low vision
+   77 | Open the accessibility menu
+   78 | Orders
+   79 | Switch to Selling
+   80 | C
+   81 | Trending 🔥
+   82 | Graphics & Design
+   83 | Programming & Tech
+   84 | Digital Marketing
+   85 | Video & Animation
+   86 | Writing & Translation
+   87 | Music & Audio
+   88 | Business
+   89 | Finance
+   90 | AI Services
+   91 | Personal Growth
+   92 | Consulting
+   93 | Data
+   94 | Photography
+   95 | Results for who is resident of india
+   96 | 
+   97 | Search instead for who is president of india!
+   98 | 
+   99 | Category
+  100 | 
+  101 | Service options
+  102 | 
+  103 | Seller details
+  104 | 
+  105 | Hourly rates filter
+  106 | New
+  107 | 
+  108 | See services by freelancers who offer hourly rates.
+  109 | 
+  110 | Got it
+  111 | 
+  112 | Budget
+  113 | 
+  114 | Delivery time
+  115 | 
+  116 | 39 results
+  117 | 
+  118 | Sort by:
+  119 | 
+  120 | Relevance
+  121 | 
+  122 | T
+  123 | Tousif Akram
+  124 | 
+  125 | Level 2
+  126 | 
+  127 | I will register llc for non USA residents with ein in the USA
+  128 | 
+  129 | 4.8
+  130 | (93)
+  131 | From ₹27,632
+  132 | J
+  133 | Jayesh Bhanu
+  134 | 
+  135 | Level 2
+  136 | 
+  137 | I will file form 10f with indian income tax for non resident without pan or with pan
+  138 | 
+  139 | 5.0
+  140 | (3)
+  141 | From ₹4,935
+  142 | K
+  143 | Krsnavisuals
+  144 | 
+  145 | Level 1
+  146 | 
+  147 | I will help you with anything related to india
+  148 | 
+  149 | 5.0
+  150 | (19)
+  151 | From ₹987
+  152 | A
+  153 | Amili Georgia
+  154 | 
+  155 | I will itin application, ein registration, US bank creation mercury wise paynoeer relay
+  156 | 
+  157 | 5.0
+  158 | (1)
+  159 | From ₹2,961
+  160 | W
+  161 | Wallace F
+  162 | 
+  163 | I will create a USA bank for llc owner, setup mercury, wise bank, USA proof of address
+  164 | 
+  165 | 4.7
+  166 | (2)
+  167 | From ₹987
+  168 | S
+  169 | Seth Swansea
+  170 | 
+  171 | Level 1
+  172 | 
+  173 | I will register south african company within 48 hours
+  174 | 
+  175 | 4.8
+  176 | (11)
+  177 | From ₹494
+  178 | I
+  179 | Inam Ul Haq
+  180 | 
+  181 | Top Rated
+  182 | 
+  183 | I will register US llc company for non USA residents,business registrations and ein
+  184 | 
+  185 | 4.8
+  186 | (88)
+  187 | From ₹24,671
+  188 | N
+  189 | Nirmal
+  190 | 
+  191 | I will buy and send anything you want from sri lanka in 1 hours
+  192 | 
+  193 | From ₹494
+  194 | A
+  195 | Al Rayyan
+  196 | 
+  197 | I will form 5472,
+  198 | 
+  199 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+  200 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································

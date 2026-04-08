@@ -1,0 +1,82 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "icon-16.png",
+         "32": "icon-32.png",
+         "48": "icon-48.png"
+      }
+   },
+   "background": {
+      "service_worker": "service-worker-loader.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "exclude_matches": [ "https://outlook.office.com/*", "https://outlook.office365.com/*", "https://*.mail.office365.com/*", "https://outlook.live.com/*", "https://outlook.com/*", "https://mail.live.com/*" ],
+      "js": [ "assets/content-start.ts-DWBZemlu.js" ],
+      "match_about_blank": false,
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": true,
+      "js": [ "assets/content-start.ts-DWBZemlu.js" ],
+      "match_about_blank": true,
+      "matches": [ "https://outlook.office.com/*", "https://outlook.office365.com/*", "https://*.mail.office365.com/*", "https://outlook.live.com/*", "https://outlook.com/*", "https://mail.live.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": true,
+      "exclude_matches": [ "https://outlook.office.com/*", "https://outlook.office365.com/*", "https://*.mail.office365.com/*", "https://outlook.live.com/*", "https://outlook.com/*", "https://mail.live.com/*" ],
+      "js": [ "assets/content-end.ts-loader-CDk7HODK.js" ],
+      "match_about_blank": false,
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_end",
+      "world": "MAIN"
+   }, {
+      "all_frames": true,
+      "js": [ "assets/content-end.ts-loader-CDk7HODK.js" ],
+      "match_about_blank": true,
+      "matches": [ "https://outlook.office.com/*", "https://outlook.office365.com/*", "https://*.mail.office365.com/*", "https://outlook.live.com/*", "https://outlook.com/*", "https://mail.live.com/*" ],
+      "run_at": "document_end",
+      "world": "MAIN"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+   },
+   "description": "Proofpoint ZenWeb enables Proofpoint User Protection",
+   "externally_connectable": {
+      "ids": [  ],
+      "matches": [ "\u003Call_urls>" ]
+   },
+   "host_permissions": [ "\u003Call_urls>" ],
+   "icons": {
+      "128": "icon-128.png",
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAilDMu4UC2JVAmsbyp+h4OB5KLoYQ3inXQaMhGIB+3wd3pBf1exYkbjP729PWPKYDXLGEg+JRcySsJh5HSGofrDA7ITm5I5jB6wR9OR1TwlIDH6ifqf6bw9jH8ae3vGy5olUHPGGnyUU0TBMbi570/LUwYk7LjAF5RGU+PA2KIBduLWFF+PM5c9LV6me9grME0iiSstMjZrNqe6Rz2p1tZ1/7YQRXDjznweRDjd+63eRFjbL8CV5PT8WoPJEypO9QKyg3Vp8KM8NU0mhTiBIzMU1yEHae2LUioJfi+6Iqp6imio2EAV8qg/0NPZ3CkJlVvUqAN421kJVz0rfnITs+fwIDAQAB",
+   "manifest_version": 3,
+   "name": "Proofpoint ZenWeb",
+   "options_ui": {
+      "open_in_tab": true,
+      "page": "options/index.html"
+   },
+   "permissions": [ "webRequest", "downloads", "storage", "nativeMessaging", "tabs", "scripting", "webNavigation", "declarativeNetRequest", "alarms", "identity" ],
+   "storage": {
+      "managed_schema": "storage_manifest.json"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.3.2.3392",
+   "version_name": "2.3.2",
+   "web_accessible_resources": [ {
+      "matches": [ "http://*/*", "https://*/*" ],
+      "resources": [ "assets/content-start.ts-DWBZemlu.js", "assets/inject-genai-BwdzLklq.js", "assets/genai-main-v1.ts-IuJV64-B.js", "assets/index-B9dymXne.js", "assets/genai-injector-v1.ts-_c2rfz7H.js", "assets/genai-main-v2.ts-BIywA6xN.js", "assets/index-CFdqFowm.js", "assets/extension-BVYCSxEZ.js", "assets/genai-injector-v2.ts-CEFqOCWP.js", "assets/user-tracer-content-script.ts-C3HRFVhC.js", "assets/user-tracer-injector.ts-DM6piGm3.js", "assets/pfpt_logo-C1v-oQVd.svg", "assets/interfaces-Bw5lAzVh.js", "assets/zenweb-api-ymuvdrm_.js", "assets/_commonjsHelpers-Cpj98o6Y.js", "assets/capture.ts-Bgeu0ilC.js" ],
+      "use_dynamic_url": false
+   }, {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "assets/preload-helper-ckwbz45p.js", "assets/index-B9dymXne.js", "assets/extension-BVYCSxEZ.js", "assets/index-CFdqFowm.js", "assets/index-CEBgaQ5I.js", "assets/content-end.ts-BJCqktg8.js" ],
+      "use_dynamic_url": false
+   } ]
+}

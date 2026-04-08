@@ -1,0 +1,9 @@
+2026/03/28-03:49:03.021 c460 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/03/28-03:49:03.030 c460 Recovering log #26
+2026/03/28-03:49:03.034 c460 Reusing old log C:\OCA PROXY\chrome-debug-profile\Default\Sync Data\LevelDB/000026.log 
+2026/03/28-03:49:06.646 e188 Level-0 table #31: started
+2026/03/28-03:49:06.662 e188 Level-0 table #31: 254843 bytes OK
+2026/03/28-03:49:06.666 e188 Delete type=0 #26
+2026/03/28-18:04:07.408 a210 Level-0 table #33: started
+2026/03/28-18:04:07.424 a210 Level-0 table #33: 173459 bytes OK
+2026/03/28-18:04:07.427 a210 Delete type=0 #30

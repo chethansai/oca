@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Proofpoint ZenWeb Extension Logs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" crossorigin src="/assets/logs-vUHw0ezB.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/logs-dom-elements-DQnKZOrl.js">
+    <link rel="modulepreload" crossorigin href="/assets/zenweb-api-CcW19N93.js">
+    <link rel="modulepreload" crossorigin href="/assets/tslib.es6-CPg3Y_Z3.js">
+    <link rel="modulepreload" crossorigin href="/assets/consts-F1w3a8wX.js">
+    <link rel="modulepreload" crossorigin href="/assets/browser-adapter-UxfeRyTz.js">
+    <link rel="stylesheet" crossorigin href="/assets/logs-dom-elements-SQQLREeH.css">
+  </head>
+  <body>
+    <div id="topMenu">
+      <h2>Proofpoint ZenWeb Extension Logs</h2>
+    
+      <div class="log-controls">
+        <!-- Log Filter -->
+        <label for="logFilter">Show logs from:</label>
+        <select id="logFilter">
+          <option value="5m">Last 5 Minutes</option>
+          <option value="30m" selected>Last 30 Minutes</option>
+          <option value="60m">Last 60 Minutes</option>
+          <option value="1d">Last 1 Day</option>
+          <option value="7d">Last 7 Days</option>
+          <option value="14d">Last 14 Days</option>
+        </select>
+    
+        <!-- Search Box -->
+        <input type="text" id="logSearch" placeholder="Search logs..." />
+      </div>
+    
+      <div class="dark-mode-toggle">
+        <!-- Dark Mode Toggle -->
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider round"></span>
+        </label>
+        <span id="darkModeLabel">Dark Mode</span>
+      </div>
+    </div>
+    
+    <div id="logTableWrapper">
+      <table id="logTable" aria-describedby="table for console logs output">
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Timestamp</th>
+            <th>Log</th>
+          </tr>
+        </thead>
+        <tbody id="logPanel"></tbody>
+      </table>
+    </div>
+  </body>
+</html>

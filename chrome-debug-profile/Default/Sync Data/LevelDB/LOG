@@ -1,0 +1,21 @@
+2026/04/03-00:50:17.545 7070 Reusing MANIFEST C:\OCA PROXY\chrome-debug-profile\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/04/03-00:50:17.550 7070 Recovering log #32
+2026/04/03-00:50:17.552 7070 Reusing old log C:\OCA PROXY\chrome-debug-profile\Default\Sync Data\LevelDB/000032.log 
+2026/04/03-00:50:38.738 8430 Level-0 table #36: started
+2026/04/03-00:50:38.749 8430 Level-0 table #36: 174750 bytes OK
+2026/04/03-00:50:38.752 8430 Delete type=0 #32
+2026/04/03-01:27:06.987 8430 Level-0 table #38: started
+2026/04/03-01:27:07.002 8430 Level-0 table #38: 81250 bytes OK
+2026/04/03-01:27:07.005 8430 Delete type=0 #35
+2026/04/03-01:27:07.006 8430 Compacting 4@0 + 1@1 files
+2026/04/03-01:27:07.014 8430 Generated table #39@0: 292 keys, 117908 bytes
+2026/04/03-01:27:07.014 8430 Compacted 4@0 + 1@1 files => 117908 bytes
+2026/04/03-01:27:07.016 8430 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/04/03-01:27:07.017 8430 Delete type=2 #28
+2026/04/03-01:27:07.017 8430 Delete type=2 #31
+2026/04/03-01:27:07.017 8430 Delete type=2 #33
+2026/04/03-01:27:07.017 8430 Delete type=2 #36
+2026/04/03-01:27:07.017 8430 Delete type=2 #38
+2026/04/03-02:14:58.610 b488 Level-0 table #41: started
+2026/04/03-02:14:58.622 b488 Level-0 table #41: 105955 bytes OK
+2026/04/03-02:14:58.626 b488 Delete type=0 #37

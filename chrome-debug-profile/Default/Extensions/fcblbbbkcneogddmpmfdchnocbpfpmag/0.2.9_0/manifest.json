@@ -1,0 +1,33 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "data/icons/disabled/16.png",
+         "32": "data/icons/disabled/32.png",
+         "48": "data/icons/disabled/48.png"
+      }
+   },
+   "background": {
+      "service_worker": "worker.js"
+   },
+   "commands": {
+      "_execute_action": {
+      }
+   },
+   "description": "Prevent screen dimming or activating a screen saver by overriding power-saving settings to keep the system or display awake",
+   "homepage_url": "https://webextension.org/listing/caffeine.html",
+   "icons": {
+      "128": "data/icons/128.png",
+      "16": "data/icons/16.png",
+      "256": "data/icons/256.png",
+      "32": "data/icons/32.png",
+      "48": "data/icons/48.png",
+      "64": "data/icons/64.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArkIQ0VUgDNAWBPOXD0/143Lx+iTNhYUdoUuFgJoUEugJ5umTcc8ZZT+w+jpZ3kaWIXHmUqzpkKYwgK1Pez0BRVUupyYEdEU6p/n5G1RVPvpv4bRNkG6dK3s3Chnq+8gZUmUoPiZZvH6Huit57rv9jmYSix0ZQ6VdvMSgstA1WLZhpArMZ+Pyi1S3kStgRewxx9OvwEUM2ZKf7auisyyGoUkdrH8pgpQLIPYow6KpQc7/PovN2OqNEuFfdfMNZ/BO1H/48QTqGxlQ3+d6877pNFkL0fFIimGQ+1SRpP1KpsuQRUiAsEZetbsydJy+Oi44fMmRf4yyTHXgDlzIKKKQowIDAQAB",
+   "manifest_version": 3,
+   "name": "Caffeine - Keep Awake",
+   "optional_permissions": [ "downloads" ],
+   "permissions": [ "storage", "power", "idle", "contextMenus", "alarms", "offscreen" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.2.9"
+}

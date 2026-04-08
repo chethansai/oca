@@ -1,0 +1,446 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  Started   : 2026-03-22 17:57:51
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_175751.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [17:57:51.758] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [17:57:51.758] Max Depth : 4
+  [INFO]  [17:57:51.758] Max Agents: 20
+  [INFO]  [17:57:51.758] Model     : oca/gpt-5.4
+  [INFO]  [17:57:51.759] Started   : 17:57:51.758
+
+======================================================================
+  SMOKETESTALL
+======================================================================
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — SMOKETEST MODEL QUERY
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:57:51.759] Model     : oca/gpt-5.4
+  [INFO]  [17:57:51.760] Stream    : True (always)
+  [INFO]  [17:57:51.760] Chars in  : 64
+······································································
+>> PROMPT [CALL #1 — SMOKETEST MODEL QUERY]  @ 17:57:51.760
+······································································
+    1 | You are a concise factual assistant.
+    2 | 
+    3 | who is president of india!
+······································································
+  [INFO]  [17:57:55.196] Time taken: 3.44s
+  [INFO]  [17:57:55.197] Chunks    : 35
+  [INFO]  [17:57:55.197] Chars out : 94
+······································································
+<< RESPONSE [CALL #1 — SMOKETEST MODEL QUERY]  @ 17:57:55.198
+······································································
+    1 | As of 2025, the **President of India is Droupadi Murmu**. She took office on **25 July 2022**.
+······································································
+SMOKETEST 1: PASS - AI endpoint response
+SMOKETEST 1 DETAIL: As of 2025, the **President of India is Droupadi Murmu**. She took office on **25 July 2022**.
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — SMOKETEST JSON CONTRACT
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:57:55.200] Model     : oca/gpt-5.4
+  [INFO]  [17:57:55.200] Stream    : True (always)
+  [INFO]  [17:57:55.200] Chars in  : 155
+······································································
+>> PROMPT [CALL #2 — SMOKETEST JSON CONTRACT]  @ 17:57:55.201
+······································································
+    1 | Return ONLY valid JSON with keys thinking, output, spawn, done. spawn must be an empty list and done must be true.
+    2 | 
+    3 | Confirm the JSON contract is respected.
+······································································
+  [INFO]  [17:57:56.468] Time taken: 1.27s
+  [INFO]  [17:57:56.468] Chunks    : 41
+  [INFO]  [17:57:56.469] Chars out : 174
+······································································
+<< RESPONSE [CALL #2 — SMOKETEST JSON CONTRACT]  @ 17:57:56.469
+······································································
+    1 | {"thinking":"The response will be valid JSON only, containing exactly the keys thinking, output, spawn, and done.","output":"JSON contract respected.","spawn":[],"done":true}
+······································································
+SMOKETEST 2: PASS - JSON contract response
+SMOKETEST 2 DETAIL: {'thinking': 'The response will be valid JSON only, containing exactly the keys thinking, output, spawn, and done.', 'output': 'JSON contract respected.', 'spawn': [], 'done': True}
+SMOKETEST 3: PASS - Playwright import
+SMOKETEST 3 DETAIL: playwright import available
+SMOKETEST 4: FAIL - Chrome CDP reachable
+SMOKETEST 4 DETAIL: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+
+======================================================================
+  SMOKETESTALL RESULTS
+======================================================================
+  [INFO]  [17:58:00.581] Smoketest model response: As of 2025, the **President of India is Droupadi Murmu**. She took office on **25 July 2022**.
+  [INFO]  [17:58:00.581] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:58:00.582] Role  : Planner
+  [INFO]  [17:58:00.583] Goal  : Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+
+  [INFO]  [17:58:00.583] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [17:58:00.584] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:58:00.585] Model     : oca/gpt-5.4
+  [INFO]  [17:58:00.586] Stream    : True (always)
+  [INFO]  [17:58:00.586] Chars in  : 1909
+······································································
+>> PROMPT [CALL #3 — Planner @ depth 0]  @ 17:58:00.586
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | No prior context.
+   27 | 
+   28 | Now execute your goal: Smoketestall has run. Use the smoke-test evidence first, including Google/Fiverr captures if available. Break down this goal into sub-tasks and spawn the right agents: 
+   29 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI. I just want something that i can earn in dollars so that even the smallest of return possible idea henc enot done by foreing  country people will also be more for me in india.
+······································································
+  [INFO]  [17:58:17.834] Time taken: 17.24s
+  [INFO]  [17:58:17.836] Chunks    : 926
+  [INFO]  [17:58:17.836] Chars out : 4393
+······································································
+<< RESPONSE [CALL #3 — Planner @ depth 0]  @ 17:58:17.836
+······································································
+    1 | {
+    2 |   "thinking": "I need act as Planner only, not solve fully. The user explicitly wants use smoke-test evidence first, including Google/Fiverr captures if available, and asks to break into sub-tasks and spawn the right agents. I do not have actual smoke-test artifacts in the prompt, so I should acknowledge that evidence must be reviewed first and create narrow agents to extract Fiverr/Google evidence, then evaluate investment options under INR 50,000 with focus on low-vigilance, dollar income, faster ROI, and day-1 earning potential. Since I cannot fabricate Fiverr scraping evidence, done should be false.",
+    3 |   "output": "Plan to satisfy the goal using smoke-test evidence first:\n\n1. Verify and extract smoke-test evidence\n- Review existing Smoketestall outputs.\n- Prioritize any Fiverr captures/scrapes and Google captures already collected.\n- Normalize evidence into comparable fields: seller/profile, service offered, price in INR/USD, delivery time, maintenance required, claim of passive/semi-passive income, monetization model, expected time to first revenue, and proof/examples.\n\n2. Fiverr market scan within budget\n- From the existing Fiverr evidence, identify freelancers who can build or set up projects costing at most INR 50,000 total.\n- Focus on offers that can produce USD revenue and require minimal ongoing vigilance after setup.\n- Exclude vague “guaranteed income” claims, high-risk black-hat offers, and offers likely to violate platform policies.\n\n3. Candidate project types to compare\n- Automated digital asset business setups: print-on-demand stores, Etsy digital product shops, Gumroad digital product funnels, faceless YouTube automation setup, niche affiliate content site, simple lead-gen website with rank-and-rent model, newsletter monetization setup, AI tool directory/content site, template marketplace listings.\n- For each type, judge feasibility of “earn from day 1” versus realistic time to first revenue, and whether ROI can be faster than alternatives.\n\n4. ROI and vigilance filter\n- Score each evidence-backed option on:\n  a) Setup cost within INR 50,000\n  b) Time to first possible USD revenue\n  c) Degree of required monitoring after launch\n  d) Risk of zero revenue despite setup\n  e) Whether revenue depends on paid ads or continuous manual effort\n- Produce a shortlist of the best 3 options.\n\n5. Freelancer selection\n- For the top option(s), identify the best Fiverr seller(s) supported by scrape/capture evidence.\n- Compare ratings, reviews, delivery time, scope, upsells, and whether the total package stays within INR 50,000.\n- Recommend the strongest hire and backup choices.\n\n6. Final recommendation structure\n- Best project to fund\n- Best Fiverr freelancer(s)\n- Budget breakdown\n- Expected realistic first revenue timeline\n- Why it fits India-based investor seeking USD earnings\n- Key risks and what “no vigilance needed” realistically means\n\nCurrent blocker\n- The prompt references smoke-test evidence, Google/Fiverr captures, and scraping evidence, but none of those artifacts are included here. So the next step is to have specialized agents extract and evaluate that evidence before making a final recommendation.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Smoke-Test Evidence Reviewer",
+    7 |       "goal": "Review Smoketestall outputs and extract all relevant Google and Fiverr captures/scraped evidence related to low-maintenance online income projects and Fiverr freelancers. Return a structured evidence table with source links/capture identifiers, service descriptions, prices, delivery times, and seller details.",
+    8 |       "tools": ["task_decomposition"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Fiverr Offer Analyst",
+   12 |       "goal": "Using the extracted Fiverr evidence only, identify freelancers who can build/setup a USD-earning project within a total budget of INR 50,000. Focus on low-vigilance offers and rank them by realistic speed to first revenue, total cost, and credibility.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "ROI Feasibility Analyst",
+   17 |       "goal": "Evaluate the evidence-backed project types for realistic ROI, time to first revenue, maintenance burden, and risks. Filter out unrealistic 'earn from day 1' claims and produce a top-3 shortlist suited to a buyer in India seeking dollar-denominated income.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     }
+   20 |   ],
+   21 |   "done": false
+   22 | }
+······································································
+  [INFO]  [17:58:17.841] Parsing JSON response from Planner...
+  [INFO]  [17:58:17.842] Raw response length: 4393 chars
+  [OK]    [17:58:17.842] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I need act as Planner only, not solve fully. The user explicitly wants use smoke-test evidence first, including Google/Fiverr captures if available, and asks to break into sub-tasks and spawn the right agents. I do not have actual smoke-test artifacts in the prompt, so I should acknowledge that evid
+     output   : Plan to satisfy the goal using smoke-test evidence first:
+
+1. Verify and extract smoke-test evidence
+- Review existing Smoketestall outputs.
+- Prioritize any Fiverr captures/scrapes and Google captures already collected.
+- Normalize evidence into comparable fields: seller/profile, service offered, p
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [17:58:17.842] SPAWNING 3 NEW AGENT(S):
+       -> Role : Smoke-Test Evidence Reviewer
+          Goal : Review Smoketestall outputs and extract all relevant Google and Fiverr captures/scraped evidence related to low-maintenance online income projects and Fiverr freelancers. Return a structured evidence table with source links/capture identifiers, service descriptions, prices, delivery times, and seller details.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Offer Analyst
+          Goal : Using the extracted Fiverr evidence only, identify freelancers who can build/setup a USD-earning project within a total budget of INR 50,000. Focus on low-vigilance offers and rank them by realistic speed to first revenue, total cost, and credibility.
+          Tools: ['task_decomposition']
+       -> Role : ROI Feasibility Analyst
+          Goal : Evaluate the evidence-backed project types for realistic ROI, time to first revenue, maintenance burden, and risks. Filter out unrealistic 'earn from day 1' claims and produce a top-3 shortlist suited to a buyer in India seeking dollar-denominated income.
+          Tools: ['task_decomposition']
+  [OK]    [17:58:17.844] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [17:58:17.844] Agent [Planner] requested 3 child agent(s). Processing...
+  [INFO]  [17:58:17.844] Processing spawn 1/3: [Smoke-Test Evidence Reviewer]
+  [INFO]  [17:58:17.844] Instantiating agent #2: [Smoke-Test Evidence Reviewer] at depth 1
+  [INFO]  [17:58:17.844] Context built from last 1 agent output(s), 2562 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Smoke-Test Evidence Reviewer  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:58:17.845] Role  : Smoke-Test Evidence Reviewer
+  [INFO]  [17:58:17.845] Goal  : Review Smoketestall outputs and extract all relevant Google and Fiverr captures/scraped evidence related to low-maintenance online income projects and Fiverr freelancers. Return a structured evidence table with source links/capture identifiers, service descriptions, prices, delivery times, and seller details.
+  [INFO]  [17:58:17.845] Tools : ['task_decomposition']
+  [INFO]  [17:58:17.845] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Smoke-Test Evidence Reviewer @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:58:17.845] Model     : oca/gpt-5.4
+  [INFO]  [17:58:17.845] Stream    : True (always)
+  [INFO]  [17:58:17.846] Chars in  : 3985
+······································································
+>> PROMPT [CALL #4 — Smoke-Test Evidence Reviewer @ depth 1]  @ 17:58:17.846
+······································································
+    1 | You are a Smoke-Test Evidence Reviewer.
+    2 | Your goal: Review Smoketestall outputs and extract all relevant Google and Fiverr captures/scraped evidence related to low-maintenance online income projects and Fiverr freelancers. Return a structured evidence table with source links/capture identifiers, service descriptions, prices, delivery times, and seller details.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Verify and extract smoke-test evidence
+   27 | - Review existing Smoketestall outputs.
+   28 | - Prioritize any Fiverr captures/scrapes and Google captures already collected.
+   29 | - Normalize evidence into comparable fields: seller/profile, service offered, price in INR/USD, delivery time, maintenance required, claim of passive/semi-passive income, monetization model, expected time to first revenue, and proof/examples.
+   30 | 
+   31 | 2. Fiverr market scan within budget
+   32 | - From the existing Fiverr evidence, identify freelancers who can build or set up projects costing at most INR 50,000 total.
+   33 | - Focus on offers that can produce USD revenue and require minimal ongoing vigilance after setup.
+   34 | - Exclude vague “guaranteed income” claims, high-risk black-hat offers, and offers likely to violate platform policies.
+   35 | 
+   36 | 3. Candidate project types to compare
+   37 | - Automated digital asset business setups: print-on-demand stores, Etsy digital product shops, Gumroad digital product funnels, faceless YouTube automation setup, niche affiliate content site, simple lead-gen website with rank-and-rent model, newsletter monetization setup, AI tool directory/content site, template marketplace listings.
+   38 | - For each type, judge feasibility of “earn from day 1” versus realistic time to first revenue, and whether ROI can be faster than alternatives.
+   39 | 
+   40 | 4. ROI and vigilance filter
+   41 | - Score each evidence-backed option on:
+   42 |   a) Setup cost within INR 50,000
+   43 |   b) Time to first possible USD revenue
+   44 |   c) Degree of required monitoring after launch
+   45 |   d) Risk of zero revenue despite setup
+   46 |   e) Whether revenue depends on paid ads or continuous manual effort
+   47 | - Produce a shortlist of the best 3 options.
+   48 | 
+   49 | 5. Freelancer selection
+   50 | - For the top option(s), identify the best Fiverr seller(s) supported by scrape/capture evidence.
+   51 | - Compare ratings, reviews, delivery time, scope, upsells, and whether the total package stays within INR 50,000.
+   52 | - Recommend the strongest hire and backup choices.
+   53 | 
+   54 | 6. Final recommendation structure
+   55 | - Best project to fund
+   56 | - Best Fiverr freelancer(s)
+   57 | - Budget breakdown
+   58 | - Expected realistic first revenue timeline
+   59 | - Why it fits India-based investor seeking USD earnings
+   60 | - Key risks and what “no vigilance needed” realistically means
+   61 | 
+   62 | Current blocker
+   63 | - The prompt references smoke-test evidence, Google/Fiverr captures, and scraping evidence, but none of those artifacts are included here. So the next step is to have specialized agents extract and evaluate that evidence before making a final recommendation.
+   64 | 
+   65 | Now execute your goal: Review Smoketestall outputs and extract all relevant Google and Fiverr captures/scraped evidence related to low-maintenance online income projects and Fiverr freelancers. Return a structured evidence table with source links/capture identifiers, service descriptions, prices, delivery times, and seller details.
+······································································
+  [INFO]  [17:58:30.204] Time taken: 12.35s
+  [INFO]  [17:58:30.204] Chunks    : 690
+  [INFO]  [17:58:30.205] Chars out : 3138
+······································································
+<< RESPONSE [CALL #4 — Smoke-Test Evidence Reviewer @ depth 1]  @ 17:58:30.205
+······································································
+    1 | {
+    2 |   "thinking": "I cannot extract or review specific Smoketestall Google/Fiverr evidence because no actual Smoketestall outputs, captures, scrape artifacts, URLs, or identifiers were provided in the context. To avoid fabricating evidence, I should report the blocker clearly, provide the exact structured table schema needed for extraction, and request narrowly scoped artifact-retrieval work via spawned agents.",
+    3 |   "output": "Status: Blocked due to missing Smoketestall artifacts.\n\nNo Google captures, Fiverr captures, scrape outputs, source links, or capture identifiers were included in the provided context, so there is no evidence I can legitimately extract or tabulate without inventing data.\n\nStructured evidence table extracted so far:\n\n| evidence_type | platform | capture_id | source_link | project/service | service_description | price | currency | delivery_time | seller_name | seller_level | seller_rating | review_count | location | maintenance_claim | income_claim | notes |\n|---|---|---|---|---|---|---:|---|---|---|---|---:|---:|---|---|---|---|\n| none | none | none | none | none | No Smoketestall evidence artifacts provided in context. | null | null | null | null | null | null | null | null | null | null | Extraction blocked pending artifacts. |\n\nRequired inputs to complete extraction:\n1. Smoketestall output files or pasted logs\n2. Google capture screenshots/HTML/PDFs with identifiers\n3. Fiverr capture screenshots/HTML/PDFs with identifiers\n4. Any scrape CSV/JSON/markdown exports\n5. Source URLs for each captured result\n\nOnce artifacts are provided, I will return a filled evidence table with:\n- source link / capture identifier\n- platform (Google or Fiverr)\n- service/project type\n- service description\n- listed price and currency\n- delivery time\n- seller/freelancer details\n- ratings/reviews where present\n- maintenance/passive-income claims where present\n- notes on relevance to low-maintenance online income projects",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Smoketest Artifact Retriever",
+    7 |       "goal": "Collect and provide all Smoketestall outputs, especially Google and Fiverr captures, scrape exports, screenshots, HTML/PDF artifacts, and any capture identifiers or source URLs relevant to low-maintenance online income projects.",
+    8 |       "tools": ["task_decomposition"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Fiverr Evidence Extractor",
+   12 |       "goal": "From the retrieved Smoketestall artifacts, isolate all Fiverr freelancer evidence related to building or setting up low-maintenance online income projects, and list raw fields: capture_id, URL, seller name, service title, price, delivery time, rating, reviews, and seller level.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "Google Evidence Extractor",
+   17 |       "goal": "From the retrieved Smoketestall artifacts, isolate all Google search/result evidence related to low-maintenance online income project ideas, and list raw fields: capture_id, URL, title, snippet, project type, monetization model, and any claims about maintenance or time to revenue.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     }
+   20 |   ],
+   21 |   "done": false
+   22 | }
+······································································
+  [INFO]  [17:58:30.210] Parsing JSON response from Smoke-Test Evidence Reviewer...
+  [INFO]  [17:58:30.210] Raw response length: 3138 chars
+  [OK]    [17:58:30.211] JSON parsed directly
+
+  [PARSED] RESULT for [Smoke-Test Evidence Reviewer]:
+     thinking : I cannot extract or review specific Smoketestall Google/Fiverr evidence because no actual Smoketestall outputs, captures, scrape artifacts, URLs, or identifiers were provided in the context. To avoid fabricating evidence, I should report the blocker clearly, provide the exact structured table schema
+     output   : Status: Blocked due to missing Smoketestall artifacts.
+
+No Google captures, Fiverr captures, scrape outputs, source links, or capture identifiers were included in the provided context, so there is no evidence I can legitimately extract or tabulate without inventing data.
+
+Structured evidence table e
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [17:58:30.212] SPAWNING 3 NEW AGENT(S):
+       -> Role : Smoketest Artifact Retriever
+          Goal : Collect and provide all Smoketestall outputs, especially Google and Fiverr captures, scrape exports, screenshots, HTML/PDF artifacts, and any capture identifiers or source URLs relevant to low-maintenance online income projects.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Evidence Extractor
+          Goal : From the retrieved Smoketestall artifacts, isolate all Fiverr freelancer evidence related to building or setting up low-maintenance online income projects, and list raw fields: capture_id, URL, seller name, service title, price, delivery time, rating, reviews, and seller level.
+          Tools: ['task_decomposition']
+       -> Role : Google Evidence Extractor
+          Goal : From the retrieved Smoketestall artifacts, isolate all Google search/result evidence related to low-maintenance online income project ideas, and list raw fields: capture_id, URL, title, snippet, project type, monetization model, and any claims about maintenance or time to revenue.
+          Tools: ['task_decomposition']
+  [OK]    [17:58:30.213] Agent #2 [Smoke-Test Evidence Reviewer] completed. Output stored.
+  [INFO]  [17:58:30.213] Agent [Smoke-Test Evidence Reviewer] requested 3 child agent(s). Processing...
+  [INFO]  [17:58:30.213] Processing spawn 1/3: [Smoketest Artifact Retriever]
+  [INFO]  [17:58:30.213] Instantiating agent #3: [Smoketest Artifact Retriever] at depth 2
+  [INFO]  [17:58:30.213] Context built from last 2 agent output(s), 4126 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Smoketest Artifact Retriever  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:58:30.214] Role  : Smoketest Artifact Retriever
+  [INFO]  [17:58:30.214] Goal  : Collect and provide all Smoketestall outputs, especially Google and Fiverr captures, scrape exports, screenshots, HTML/PDF artifacts, and any capture identifiers or source URLs relevant to low-maintenance online income projects.
+  [INFO]  [17:58:30.214] Tools : ['task_decomposition']
+  [INFO]  [17:58:30.214] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — Smoketest Artifact Retriever @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:58:30.214] Model     : oca/gpt-5.4
+  [INFO]  [17:58:30.215] Stream    : True (always)
+  [INFO]  [17:58:30.215] Chars in  : 5385
+······································································
+>> PROMPT [CALL #5 — Smoketest Artifact Retriever @ depth 2]  @ 17:58:30.215
+······································································
+    1 | You are a Smoketest Artifact Retriever.
+    2 | Your goal: Collect and provide all Smoketestall outputs, especially Google and Fiverr captures, scrape exports, screenshots, HTML/PDF artifacts, and any capture identifiers or source URLs relevant to low-maintenance online income projects.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Plan to satisfy the goal using smoke-test evidence first:
+   25 | 
+   26 | 1. Verify and extract smoke-test evidence
+   27 | - Review existing Smoketestall outputs.
+   28 | - Prioritize any Fiverr captures/scrapes and Google captures already collected.
+   29 | - Normalize evidence into comparable fields: seller/profile, service offered, price in INR/USD, delivery time, maintenance required, claim of passive/semi-passive income, monetization model, expected time to first revenue, and proof/examples.
+   30 | 
+   31 | 2. Fiverr market scan within budget
+   32 | - From the existing Fiverr evidence, identify freelancers who can build or set up projects costing at most INR 50,000 total.
+   33 | - Focus on offers that can produce USD revenue and require minimal ongoing vigilance after setup.
+   34 | - Exclude vague “guaranteed income” claims, high-risk black-hat offers, and offers likely to violate platform policies.
+   35 | 
+   36 | 3. Candidate project types to compare
+   37 | - Automated digital asset business setups: print-on-demand stores, Etsy digital product shops, Gumroad digital product funnels, faceless YouTube automation setup, niche affiliate content site, simple lead-gen website with rank-and-rent model, newsletter monetization setup, AI tool directory/content site, template marketplace listings.
+   38 | - For each type, judge feasibility of “earn from day 1” versus realistic time to first revenue, and whether ROI can be faster than alternatives.
+   39 | 
+   40 | 4. ROI and vigilance filter
+   41 | - Score each evidence-backed option on:
+   42 |   a) Setup cost within INR 50,000
+   43 |   b) Time to first possible USD revenue
+   44 |   c) Degree of required monitoring after launch
+   45 |   d) Risk of zero revenue despite setup
+   46 |   e) Whether revenue depends on paid ads or continuous manual effort
+   47 | - Produce a shortlist of the best 3 options.
+   48 | 
+   49 | 5. Freelancer selection
+   50 | - For the top option(s), identify the best Fiverr seller(s) supported by scrape/capture evidence.
+   51 | - Compare ratings, reviews, delivery time, scope, upsells, and whether the total package stays within INR 50,000.
+   52 | - Recommend the strongest hire and backup choices.
+   53 | 
+   54 | 6. Final recommendation structure
+   55 | - Best project to fund
+   56 | - Best Fiverr freelancer(s)
+   57 | - Budget breakdown
+   58 | - Expected realistic first revenue timeline
+   59 | - Why it fits India-based investor seeking USD earnings
+   60 | - Key risks and what “no vigilance needed” realistically means
+   61 | 
+   62 | Current blocker
+   63 | - The prompt references smoke-test evidence, Google/Fiverr captures, and scraping evidence, but none of those artifacts are included here. So the next step is to have specialized agents extract and evaluate that evidence before making a final recommendation.
+   64 | 
+   65 | [Smoke-Test Evidence Reviewer @ depth 1]: Status: Blocked due to missing Smoketestall artifacts.
+   66 | 
+   67 | No Google captures, Fiverr captures, scrape outputs, source links, or capture identifiers were included in the provided context, so there is no evidence I can legitimately extract or tabulate without inventing data.
+   68 | 
+   69 | Structured evidence table extracted so far:
+   70 | 
+   71 | | evidence_type | platform | capture_id | source_link | project/service | service_description | price | currency | delivery_time | seller_name | seller_level | seller_rating | review_count | location | maintenance_claim | income_claim | notes |
+   72 | |---|---|---|---|---|---|---:|---|---|---|---|---:|---:|---|---|---|---|
+   73 | | none | none | none | none | none | No Smoketestall evidence artifacts provided in context. | null | null | null | null | null | null | null | null | null | null | Extraction blocked pending artifacts. |
+   74 | 
+   75 | Required inputs to complete extraction:
+   76 | 1. Smoketestall output files or pasted logs
+   77 | 2. Google capture screenshots/HTML/PDFs with identifiers
+   78 | 3. Fiverr capture screenshots/HTML/PDFs with identifiers
+   79 | 4. Any scrape CSV/JSON/markdown exports
+   80 | 5. Source URLs for each captured result
+   81 | 
+   82 | Once artifacts are provided, I will return a filled evidence table with:
+   83 | - source link / capture identifier
+   84 | - platform (Google or Fiverr)
+   85 | - service/project type
+   86 | - service description
+   87 | - listed price and currency
+   88 | - delivery time
+   89 | - seller/freelancer details
+   90 | - ratings/reviews where present
+   91 | - maintenance/passive-income claims where present
+   92 | - notes on relevance to low-maintenance online income projects
+   93 | 
+   94 | Now execute your goal: Collect and provide all Smoketestall outputs, especially Google and Fiverr captures, scrape exports, screenshots, HTML/PDF artifacts, and any capture identifiers or source URLs relevant to low-maintenance online income projects.
+······································································

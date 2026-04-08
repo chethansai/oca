@@ -1,0 +1,6 @@
+openai
+streamlit
+selenium
+webdriver-manager
+browser-use
+playwright

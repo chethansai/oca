@@ -1,0 +1,1800 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+Get proof based whats trending topic today to make a instagram reel in telugu.
+
+  Started   : 2026-03-21 15:16:24
+  Log File  : logs\get_proof_based_whats_trending_topic_today_to_make__20260321_151624.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [15:16:24.174] Goal      : 
+Get proof based whats trending topic today to make a instagram reel in telugu.
+
+  [INFO]  [15:16:24.174] Max Depth : 4
+  [INFO]  [15:16:24.175] Max Agents: 20
+  [INFO]  [15:16:24.175] Model     : oca/gpt-5.4
+  [INFO]  [15:16:24.175] Started   : 15:16:24.175
+  [INFO]  [15:16:24.175] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:16:24.176] Role  : Planner
+  [INFO]  [15:16:24.176] Goal  : Break down this goal into sub-tasks and spawn the right agents: 
+Get proof based whats trending topic today to make a instagram reel in telugu.
+
+  [INFO]  [15:16:24.177] Tools : ['task_decomposition', 'agent_spawning', 'google_search', 'fetch_url', 'browser_fetch']
+  [INFO]  [15:16:24.177] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:24.178] Model     : oca/gpt-5.4
+  [INFO]  [15:16:24.179] Stream    : True (always)
+  [INFO]  [15:16:24.179] Chars in  : 1507
+······································································
+>> PROMPT [CALL #1 — Planner @ depth 0]  @ 15:16:24.180
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal into sub-tasks and spawn the right agents: 
+    3 | Get proof based whats trending topic today to make a instagram reel in telugu.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning, google_search, fetch_url, browser_fetch
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |     "tool_calls": [
+   12 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   13 |         ...
+   14 |     ],
+   15 |   "spawn": [
+   16 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   17 |     ...
+   18 |   ],
+   19 |   "done": true or false
+   20 | }
+   21 | 
+   22 | Rules:
+   23 | - Use tool_calls when you need external evidence before finishing.
+   24 | - Only call tools that are actually available to you.
+   25 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   26 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   27 | - "done" is true only when your specific goal is fully satisfied.
+   28 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   29 | - Do NOT spawn agents for work you can do yourself.
+   30 | - Respond ONLY with the JSON. No extra text before or after.
+   31 | 
+   32 | Context so far:
+   33 | No prior context.
+   34 | 
+   35 | Now execute your goal: Break down this goal into sub-tasks and spawn the right agents: 
+   36 | Get proof based whats trending topic today to make a instagram reel in telugu.
+······································································
+  [INFO]  [15:16:36.397] Time taken: 12.21s
+  [INFO]  [15:16:36.398] Chunks    : 657
+  [INFO]  [15:16:36.398] Chars out : 3101
+······································································
+<< RESPONSE [CALL #1 — Planner @ depth 0]  @ 15:16:36.399
+······································································
+    1 | {
+    2 |   "thinking": "To satisfy the planning goal, I should decompose the user’s request into actionable sub-tasks and identify what evidence is needed. The target outcome is not yet the final trending-topic recommendation itself, but a clear plan plus the right agent assignments. Since the request explicitly asks for proof-based trending topics 'today' for an Instagram Reel in Telugu, external evidence is required from live sources. The work naturally splits into: (1) trend discovery from reliable current sources like Google Trends/news/social trend surfaces, (2) validation and proof collection with links/screenshots/snippets, and (3) Telugu reel adaptation so the final topic is usable for the target audience. Because I am acting as Planner, I should spawn narrow agents for these tasks rather than complete all research myself here. Tool calls are therefore not strictly necessary at this planning stage because the user asked me to break down and spawn the right agents; the evidence gathering should be delegated to spawned agents. I will mark done true because the planning/decomposition objective is fulfilled.",
+    3 |   "output": "Plan to get proof-based trending topics for an Instagram Reel in Telugu:\n\n1. Identify current trend sources\n- Check Google Trends daily/real-time trends.\n- Check current India news trend summaries.\n- Check social/discovery surfaces that influence reels topics.\n\n2. Collect proof for each candidate topic\n- Capture source URL.\n- Note timestamp/recency.\n- Extract headline/trend label/search interest evidence.\n- Prefer screenshot-capable browsing for dynamic pages.\n\n3. Filter topics for Instagram Reel suitability\n- Fast public interest.\n- Easy to explain in 15–45 seconds.\n- Relevant to Telugu-speaking audience.\n- Avoid unsafe/overly sensitive topics unless framed carefully.\n\n4. Convert top trends into Telugu reel angles\n- One-line Telugu hook.\n- Short explanation format.\n- Suggested caption/hashtags.\n- Why it may perform well with Telugu audience.\n\nExpected final deliverable from spawned agents:\n- 3–5 trending topics today.\n- Proof links/evidence for each.\n- Best 1–2 Telugu reel concepts derived from them.",
+    4 |   "tool_calls": [],
+    5 |   "spawn": [
+    6 |     {
+    7 |       "role": "Trend Research Agent",
+    8 |       "goal": "Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.",
+    9 |       "tools": ["google_search", "fetch_url", "browser_fetch"]
+   10 |     },
+   11 |     {
+   12 |       "role": "Evidence Validation Agent",
+   13 |       "goal": "Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.",
+   14 |       "tools": ["fetch_url", "browser_fetch"]
+   15 |     },
+   16 |     {
+   17 |       "role": "Telugu Content Strategist Agent",
+   18 |       "goal": "Convert the validated top trends into 3–5 Instagram Reel ideas in Telugu with hook, angle, brief script direction, caption idea, and Telugu-friendly hashtag suggestions.",
+   19 |       "tools": []
+   20 |     }
+   21 |   ],
+   22 |   "done": true
+   23 | }
+······································································
+  [INFO]  [15:16:36.403] Parsing JSON response from Planner...
+  [INFO]  [15:16:36.403] Raw response length: 3101 chars
+  [OK]    [15:16:36.403] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : To satisfy the planning goal, I should decompose the user’s request into actionable sub-tasks and identify what evidence is needed. The target outcome is not yet the final trending-topic recommendation itself, but a clear plan plus the right agent assignments. Since the request explicitly asks for p
+     output   : Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+
+1. Identify current trend sources
+- Check Google Trends daily/real-time trends.
+- Check current India news trend summaries.
+- Check social/discovery surfaces that influence reels topics.
+
+2. Collect proof for each candidate to
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 3 agent(s)
+
+  [SPAWN] [15:16:36.404] SPAWNING 3 NEW AGENT(S):
+       -> Role : Trend Research Agent
+          Goal : Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+          Tools: ['google_search', 'fetch_url', 'browser_fetch']
+       -> Role : Evidence Validation Agent
+          Goal : Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+          Tools: ['fetch_url', 'browser_fetch']
+       -> Role : Telugu Content Strategist Agent
+          Goal : Convert the validated top trends into 3–5 Instagram Reel ideas in Telugu with hook, angle, brief script direction, caption idea, and Telugu-friendly hashtag suggestions.
+          Tools: []
+  [OK]    [15:16:36.405] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [15:16:36.405] Agent [Planner] requested 3 child agent(s). Processing...
+  [INFO]  [15:16:36.405] Processing spawn 1/3: [Trend Research Agent]
+  [INFO]  [15:16:36.405] Instantiating agent #2: [Trend Research Agent] at depth 1
+  [INFO]  [15:16:36.405] Context built from last 1 agent output(s), 1037 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Trend Research Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:16:36.406] Role  : Trend Research Agent
+  [INFO]  [15:16:36.406] Goal  : Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+  [INFO]  [15:16:36.406] Tools : ['google_search', 'fetch_url', 'browser_fetch']
+  [INFO]  [15:16:36.406] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — Trend Research Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:36.406] Model     : oca/gpt-5.4
+  [INFO]  [15:16:36.406] Stream    : True (always)
+  [INFO]  [15:16:36.407] Chars in  : 2528
+······································································
+>> PROMPT [CALL #2 — Trend Research Agent @ depth 1]  @ 15:16:36.407
+······································································
+    1 | You are a Trend Research Agent.
+    2 | Your goal: Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+    3 | Available tools (conceptual): google_search, fetch_url, browser_fetch
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | Now execute your goal: Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+······································································
+  [INFO]  [15:16:39.975] Time taken: 3.56s
+  [INFO]  [15:16:39.976] Chunks    : 119
+  [INFO]  [15:16:39.976] Chars out : 0
+······································································
+<< RESPONSE [CALL #2 — Trend Research Agent @ depth 1]  @ 15:16:39.977
+······································································
+······································································
+  [INFO]  [15:16:39.977] Parsing JSON response from Trend Research Agent...
+  [INFO]  [15:16:39.978] Raw response length: 0 chars
+  [INFO]  [15:16:39.978] Executing 5 tool call(s) for Trend Research Agent, pass 1
+
+  [TOOL]  [15:16:40.694] EXECUTING: browser_fetch
+          Args   : {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+          Result : [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+
+  [TOOL]  [15:16:41.417] EXECUTING: browser_fetch
+          Args   : {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+          Result : [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+
+  [TOOL]  [15:16:42.479] EXECUTING: google_search
+          Args   : {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+          Result : [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+
+  [TOOL]  [15:16:43.329] EXECUTING: google_search
+          Args   : {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+          Result : [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+
+  [TOOL]  [15:16:44.143] EXECUTING: google_search
+          Args   : {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+          Result : [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+  [INFO]  [15:16:44.146] Prepared 1 evidence chunk(s) for follow-up analysis
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Trend Research Agent follow-up chunk 1 @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:44.146] Model     : oca/gpt-5.4
+  [INFO]  [15:16:44.147] Stream    : True (always)
+  [INFO]  [15:16:44.147] Chars in  : 4026
+······································································
+>> PROMPT [CALL #3 — Trend Research Agent follow-up chunk 1 @ depth 1]  @ 15:16:44.148
+······································································
+    1 | You are a Trend Research Agent.
+    2 | Your goal: Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+    3 | Available tools (conceptual): google_search, fetch_url, browser_fetch
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | Your goal: Find 5 current trending topics today from reliable live sources such as Google Trends and major India trend/news surfaces, with source links and timestamps.
+   62 | 
+   63 | You previously requested tools. Use the evidence below to continue.
+   64 | 
+   65 | Evidence chunk 1 of 1:
+   66 | Tool result 1: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 2: browser_fetch
+   72 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   73 | Summary:
+   74 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   75 | 
+   76 | Tool result 3: google_search
+   77 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 4: google_search
+   82 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | Tool result 5: google_search
+   87 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   88 | Summary:
+   89 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   90 | 
+   91 | Respond in the required JSON format. If more evidence is still needed after this chunk, use tool_calls.
+······································································
+  [INFO]  [15:16:46.790] Time taken: 2.63s
+  [INFO]  [15:16:46.790] Chunks    : 77
+  [INFO]  [15:16:46.791] Chars out : 0
+······································································
+<< RESPONSE [CALL #3 — Trend Research Agent follow-up chunk 1 @ depth 1]  @ 15:16:46.791
+······································································
+······································································
+
+  [PARSED] RESULT for [Trend Research Agent]:
+     thinking : Chunk follow-up returned no JSON content.
+     output   : Tool result 1: browser_fetch
+Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+Summary:
+raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expec
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 0 agent(s)
+  [OK]    [15:16:46.793] Agent #2 [Trend Research Agent] completed. Output stored.
+  [INFO]  [15:16:46.793] Agent [Trend Research Agent] did not spawn any children.
+  [INFO]  [15:16:46.793] Processing spawn 2/3: [Evidence Validation Agent]
+  [INFO]  [15:16:46.793] Instantiating agent #3: [Evidence Validation Agent] at depth 1
+  [INFO]  [15:16:46.793] Context built from last 2 agent output(s), 2384 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Evidence Validation Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:16:46.794] Role  : Evidence Validation Agent
+  [INFO]  [15:16:46.794] Goal  : Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+  [INFO]  [15:16:46.794] Tools : ['fetch_url', 'browser_fetch', 'google_search']
+  [INFO]  [15:16:46.794] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Evidence Validation Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:46.795] Model     : oca/gpt-5.4
+  [INFO]  [15:16:46.795] Stream    : True (always)
+  [INFO]  [15:16:46.795] Chars in  : 3944
+······································································
+>> PROMPT [CALL #4 — Evidence Validation Agent @ depth 1]  @ 15:16:46.795
+······································································
+    1 | You are a Evidence Validation Agent.
+    2 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+    3 | Available tools (conceptual): fetch_url, browser_fetch, google_search
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   62 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   63 | Summary:
+   64 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   65 | 
+   66 | Tool result 2: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 3: google_search
+   72 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   73 | Summary:
+   74 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   75 | 
+   76 | Tool result 4: google_search
+   77 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 5: google_search
+   82 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | Now execute your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+······································································
+  [INFO]  [15:16:49.640] Time taken: 2.84s
+  [INFO]  [15:16:49.640] Chunks    : 58
+  [INFO]  [15:16:49.640] Chars out : 0
+······································································
+<< RESPONSE [CALL #4 — Evidence Validation Agent @ depth 1]  @ 15:16:49.641
+······································································
+······································································
+  [INFO]  [15:16:49.641] Parsing JSON response from Evidence Validation Agent...
+  [INFO]  [15:16:49.641] Raw response length: 0 chars
+  [INFO]  [15:16:49.641] Executing 3 tool call(s) for Evidence Validation Agent, pass 1
+
+  [TOOL]  [15:16:50.495] EXECUTING: fetch_url
+          Args   : {"url": "https://trends.google.com/trending?geo=IN", "max_chars": 12000}
+          Result : Trending Now - Google Trends Trends Trends Home Home Explore Explore Trending now Trending now maps Sign in Trends Trends home Home query_stats Explore trending_up Trending now calendar_month Year in Search help_outline Help sms_failed Send feedback Trending Now - Google Trends location_on Select location Trend location search calendar_month Past 24 hours Started trending Past 4 hours Past 24 hour
+
+  [TOOL]  [15:16:51.639] EXECUTING: fetch_url
+          Args   : {"url": "https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en", "max_chars": 12000}
+          Result : Google News News Google News Advanced search Help Help Privacy Terms About Google Get the Android app Get the iOS app Send feedback Settings Settings Language & region English (India) Sign in Home For you Following News Showcase India World Local Business Technology Entertainment Sports Science Health More News Google News Your briefing Today 31&deg; 22&deg; Sun 32&deg; 22&deg; Mon 33&deg; 23&deg;
+
+  [TOOL]  [15:16:51.735] EXECUTING: fetch_url
+          Args   : {"url": "https://www.thehindu.com/news/national/feeder/default.rss", "max_chars": 12000}
+          Result : India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ 60 Sat, 21 Mar 2026 15:07:29 +0530 Copyright (C) 2026 THG PUBLISHING PVT LTD. en-US https://www.thehindu.com/ India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ https://www.thehindu.com/theme/images/th-online/OG-section
+  [INFO]  [15:16:51.736] Prepared 2 evidence chunk(s) for follow-up analysis
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — Evidence Validation Agent follow-up chunk 1 @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:51.737] Model     : oca/gpt-5.4
+  [INFO]  [15:16:51.737] Stream    : True (always)
+  [INFO]  [15:16:51.737] Chars in  : 6866
+······································································
+>> PROMPT [CALL #5 — Evidence Validation Agent follow-up chunk 1 @ depth 1]  @ 15:16:51.737
+······································································
+    1 | You are a Evidence Validation Agent.
+    2 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+    3 | Available tools (conceptual): fetch_url, browser_fetch, google_search
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   62 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   63 | Summary:
+   64 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   65 | 
+   66 | Tool result 2: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 3: google_search
+   72 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   73 | Summary:
+   74 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   75 | 
+   76 | Tool result 4: google_search
+   77 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 5: google_search
+   82 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+   87 | 
+   88 | You previously requested tools. Use the evidence below to continue.
+   89 | 
+   90 | Evidence chunk 1 of 2:
+   91 | Tool result 1: fetch_url
+   92 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "max_chars": 12000}
+   93 | Summary:
+   94 | raw_excerpt: Trending Now - Google Trends Trends Trends Home Home Explore Explore Trending now Trending now maps Sign in Trends Trends home Home query_stats Explore trending_up Trending now calendar_month Year in Search help_outline Help sms_failed Send feedback Trending Now - Google Trends location_on Select location Trend location search calendar_month Past 24 hours Started trending Past 4 hours Past 24 hours Past 48 hours Past 7 days category All categories Category All categories Autos and Vehicles Beauty and Fashion Business and Finance Climate Entertainment Food and Drink Games Health Hobbies and Leisure Jobs and Education Law and Government Other Pets and Animals Politics Science Shopping Sports Technology Travel and Transportation grid_3x3 All trends Trend status Show active trends only sort By relevance Sort by Title Search volume Recency Relevance Significant and recent trends arrow_back_ios_new arrow_forward_ios ios_share Export csv Download CSV content_copy Copy to clipboard rss_feed RSS feed ios_share Export csv Download CSV content_copy Copy to clipboard rss_feed RSS feed search Search trends Trends Sort by title Trends Search volume Sort by search volume Started Sort by recency i ... [truncated 801 chars]
+   95 | 
+   96 | Tool result 2: fetch_url
+   97 | Arguments: {"url": "https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en", "max_chars": 12000}
+   98 | Summary:
+   99 | raw_excerpt: Google News News Google News Advanced search Help Help Privacy Terms About Google Get the Android app Get the iOS app Send feedback Settings Settings Language & region English (India) Sign in Home For you Following News Showcase India World Local Business Technology Entertainment Sports Science Health More News Google News Your briefing Today 31&deg; 22&deg; Sun 32&deg; 22&deg; Mon 33&deg; 23&deg; Tue 33&deg; 23&deg; Telangana 31&deg;C Google Weather Top stories US lifts sanctions on Iranian oil to ease supply pressure chevron_right NDTV More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report 1 hour ago BBC More US lifts sanctions on some Iranian oil as gas prices soar 9 hours ago By Natalie Sherman India Today More It&#39;s back to Iranian oil for India after US waiver, but Tehran throws a spanner 3 hours ago By Abhishek De The Indian Express More US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today 18 minutes ago See more headlines and perspectives Trump on Iran military chevron_right The Times of India More Middle East crisis: Trump says US &#39;close to meeting objectives&#39;, opposes ceasefire with Iran 1 ... [truncated 856 chars]
+  100 | 
+  101 | Respond in the required JSON format. If more evidence is still needed after this chunk, use tool_calls.
+······································································
+  [INFO]  [15:16:54.027] Time taken: 2.28s
+  [INFO]  [15:16:54.027] Chunks    : 85
+  [INFO]  [15:16:54.027] Chars out : 0
+······································································
+<< RESPONSE [CALL #5 — Evidence Validation Agent follow-up chunk 1 @ depth 1]  @ 15:16:54.027
+······································································
+······································································
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #6 — Evidence Validation Agent follow-up chunk 2 @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:54.029] Model     : oca/gpt-5.4
+  [INFO]  [15:16:54.029] Stream    : True (always)
+  [INFO]  [15:16:54.029] Chars in  : 5504
+······································································
+>> PROMPT [CALL #6 — Evidence Validation Agent follow-up chunk 2 @ depth 1]  @ 15:16:54.030
+······································································
+    1 | You are a Evidence Validation Agent.
+    2 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+    3 | Available tools (conceptual): fetch_url, browser_fetch, google_search
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   62 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   63 | Summary:
+   64 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   65 | 
+   66 | Tool result 2: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 3: google_search
+   72 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   73 | Summary:
+   74 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   75 | 
+   76 | Tool result 4: google_search
+   77 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 5: google_search
+   82 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+   87 | 
+   88 | You previously requested tools. Use the evidence below to continue.
+   89 | 
+   90 | Evidence chunk 2 of 2:
+   91 | Tool result 3: fetch_url
+   92 | Arguments: {"url": "https://www.thehindu.com/news/national/feeder/default.rss", "max_chars": 12000}
+   93 | Summary:
+   94 | raw_excerpt: India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ 60 Sat, 21 Mar 2026 15:07:29 +0530 Copyright (C) 2026 THG PUBLISHING PVT LTD. en-US https://www.thehindu.com/ India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ https://www.thehindu.com/theme/images/th-online/OG-sections.png article-70768264 article-70768790 article-70768366 article-70768800 article-70768786 article-70768455 article-70768514 article-70768652 article-70768653 article-70768670 article-70768709 article-70768693 article-70768593 article-70768595 article-70768625 article-70768663 article-70768643 article-70768451 article-70768571 article-70765524 article-70768563 article-70768413 article-70768272 article-70767001 article-70766074 article-70768515 article-70768404 article-70764620 article-70768435 article-70768433 article-70768437 article-70768405 article-70768298 article-70766566 article-70765698 article-70768470 article-70768360 article-70768340 article-70761075 article-70766279 article-70760866 article-70765557 article-70767244 article-70768280 article-70729446 article-70765556 article-7076 ... [truncated 225 chars]
+   95 | 
+   96 | Respond in the required JSON format. If more evidence is still needed after this chunk, use tool_calls.
+······································································
+  [INFO]  [15:16:56.252] Time taken: 2.22s
+  [INFO]  [15:16:56.252] Chunks    : 61
+  [INFO]  [15:16:56.252] Chars out : 0
+······································································
+<< RESPONSE [CALL #6 — Evidence Validation Agent follow-up chunk 2 @ depth 1]  @ 15:16:56.253
+······································································
+······································································
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #7 — Evidence Validation Agent chunk synthesis @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:16:56.253] Model     : oca/gpt-5.4
+  [INFO]  [15:16:56.253] Stream    : True (always)
+  [INFO]  [15:16:56.254] Chars in  : 8220
+······································································
+>> PROMPT [CALL #7 — Evidence Validation Agent chunk synthesis @ depth 1]  @ 15:16:56.254
+······································································
+    1 | You are a Evidence Validation Agent.
+    2 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+    3 | Available tools (conceptual): fetch_url, browser_fetch, google_search
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   62 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   63 | Summary:
+   64 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   65 | 
+   66 | Tool result 2: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 3: google_search
+   72 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   73 | Summary:
+   74 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   75 | 
+   76 | Tool result 4: google_search
+   77 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 5: google_search
+   82 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | Your goal: Verify the shortlisted trending topics using proof from source pages, capturing direct evidence such as trend labels, rankings, headlines, recency, and screenshots where pages are dynamic.
+   87 | 
+   88 | You previously requested tools. Use the evidence below to continue.
+   89 | 
+   90 | Combine the evidence chunk analyses below into one final JSON response.
+   91 | 
+   92 | Chunk 1 output:
+   93 | 
+   94 | Tool result 1: fetch_url
+   95 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "max_chars": 12000}
+   96 | Summary:
+   97 | raw_excerpt: Trending Now - Google Trends Trends Trends Home Home Explore Explore Trending now Trending now maps Sign in Trends Trends home Home query_stats Explore trending_up Trending now calendar_month Year in Search help_outline Help sms_failed Send feedback Trending Now - Google Trends location_on Select location Trend location search calendar_month Past 24 hours Started trending Past 4 hours Past 24 hours Past 48 hours Past 7 days category All categories Category All categories Autos and Vehicles Beauty and Fashion Business and Finance Climate Entertainment Food and Drink Games Health Hobbies and Leisure Jobs and Education Law and Government Other Pets and Animals Politics Science Shopping Sports Technology Travel and Transportation grid_3x3 All trends Trend status Show active trends only sort By relevance Sort by Title Search volume Recency Relevance Significant and recent trends arrow_back_ios_new arrow_forward_ios ios_share Export csv Download CSV content_copy Copy to clipboard rss_feed RSS feed ios_share Export csv Download CSV content_copy Copy to clipboard rss_feed RSS feed search Search trends Trends Sort by title Trends Search volume Sort by search volume Started Sort by recency i ... [truncated 801 chars]
+   98 | 
+   99 | Tool result 2: fetch_url
+  100 | Arguments: {"url": "https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en", "max_chars": 12000}
+  101 | Summary:
+  102 | raw_excerpt: Google News News Google News Advanced search Help Help Privacy Terms About Google Get the Android app Get the iOS app Send feedback Settings Settings Language & region English (India) Sign in Home For you Following News Showcase India World Local Business Technology Entertainment Sports Science Health More News Google News Your briefing Today 31&deg; 22&deg; Sun 32&deg; 22&deg; Mon 33&deg; 23&deg; Tue 33&deg; 23&deg; Telangana 31&deg;C Google Weather Top stories US lifts sanctions on Iranian oil to ease supply pressure chevron_right NDTV More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report 1 hour ago BBC More US lifts sanctions on some Iranian oil as gas prices soar 9 hours ago By Natalie Sherman India Today More It&#39;s back to Iranian oil for India after US waiver, but Tehran throws a spanner 3 hours ago By Abhishek De The Indian Express More US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today 18 minutes ago See more headlines and perspectives Trump on Iran military chevron_right The Times of India More Middle East crisis: Trump says US &#39;close to meeting objectives&#39;, opposes ceasefire with Iran 1 ... [truncated 856 chars]
+  103 | 
+  104 | Chunk 2 output:
+  105 | 
+  106 | Tool result 3: fetch_url
+  107 | Arguments: {"url": "https://www.thehindu.com/news/national/feeder/default.rss", "max_chars": 12000}
+  108 | Summary:
+  109 | raw_excerpt: India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ 60 Sat, 21 Mar 2026 15:07:29 +0530 Copyright (C) 2026 THG PUBLISHING PVT LTD. en-US https://www.thehindu.com/ India Latest News: Top National Headlines Today & Breaking News | The Hindu https://www.thehindu.com/news/national/ https://www.thehindu.com/theme/images/th-online/OG-sections.png article-70768264 article-70768790 article-70768366 article-70768800 article-70768786 article-70768455 article-70768514 article-70768652 article-70768653 article-70768670 article-70768709 article-70768693 article-70768593 article-70768595 article-70768625 article-70768663 article-70768643 article-70768451 article-70768571 article-70765524 article-70768563 article-70768413 article-70768272 article-70767001 article-70766074 article-70768515 article-70768404 article-70764620 article-70768435 article-70768433 article-70768437 article-70768405 article-70768298 article-70766566 article-70765698 article-70768470 article-70768360 article-70768340 article-70761075 article-70766279 article-70760866 article-70765557 article-70767244 article-70768280 article-70729446 article-70765556 article-7076 ... [truncated 225 chars]
+······································································
+  [INFO]  [15:17:16.178] Time taken: 19.91s
+  [INFO]  [15:17:16.179] Chunks    : 1426
+  [INFO]  [15:17:16.179] Chars out : 6223
+······································································
+<< RESPONSE [CALL #7 — Evidence Validation Agent chunk synthesis @ depth 1]  @ 15:17:16.179
+······································································
+    1 | {
+    2 |   "thinking": "I need verify shortlisted trending topics using direct evidence from source pages already gathered. I should not invent unsupported specifics. The available evidence includes: (1) Google Trends India Trending Now page text proving trend labels/sorting/recency framework exists but not exposing individual topic names in the excerpt; (2) Google News Top stories India page with clear current headlines and recency; (3) The Hindu national RSS with a current timestamp proving freshness, but the excerpt does not reveal specific headlines. Therefore I can confidently validate at least the visible Google News topics as current/top-story trends, and use Google Trends only as methodological support that trends are ranked by search volume/recency in India. Since no additional tool calls are strictly necessary to summarize the evidence already obtained, I will return findings with caveats on what is directly proven versus partially proven.",
+    3 |   "output": "Evidence validation summary for current India-facing trending topics suitable for Telugu Reel ideation:\n\n1) Topic: US sanctions waiver on Iranian oil / impact on India fuel economy\n- Validation status: Strongly verified from source page.\n- Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en\n- Direct evidence from page:\n  - Section label visible: \"Top stories\"\n  - Headline cluster visible:\n    - \"US lifts sanctions on Iranian oil to ease supply pressure\" — NDTV\n    - \"More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report\" — BBC — \"1 hour ago\"\n    - \"It's back to Iranian oil for India after US waiver, but Tehran throws a spanner\" — India Today — \"3 hours ago\"\n    - \"US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today\" — The Indian Express — \"18 minutes ago\"\n- Why this counts as trending proof:\n  - Appears in Google News India \"Top stories\" cluster.\n  - Multiple publishers covering the same angle.\n  - Recency shown from 18 minutes to 9 hours.\n- Reel suitability note:\n  - High public-interest explainer topic for Telugu audience if framed around petrol/diesel prices and India impact.\n\n2) Topic: Trump / Iran military developments\n- Validation status: Strongly verified from source page.\n- Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en\n- Direct evidence from page:\n  - Topic cluster visible: \"Trump on Iran military\"\n  - Headline visible under cluster:\n    - \"Middle East crisis: Trump says US 'close to meeting objectives', opposes ceasefire with Iran\" — The Times of India\n- Why this counts as trending proof:\n  - Explicitly surfaced as a named cluster on Google News India top stories.\n  - Indicates broader public/news attention around the Iran conflict and US stance.\n- Reel suitability note:\n  - Better as a quick world-news explainer; should be handled carefully due to conflict sensitivity.\n\n3) Topic: India national news is actively updating today\n- Validation status: Partially verified as a trend source freshness signal, but specific topic names not visible in provided excerpt.\n- Source: https://www.thehindu.com/news/national/feeder/default.rss\n- Direct evidence from page:\n  - Feed title visible: \"India Latest News: Top National Headlines Today & Breaking News | The Hindu\"\n  - Timestamp visible: \"Sat, 21 Mar 2026 15:07:29 +0530\"\n- Why this matters:\n  - Confirms a current, frequently updated national-news source on the same date.\n  - Supports that India-facing news trends are fresh today, though the excerpt here does not expose headline text to validate individual topics.\n\n4) Topic discovery framework: Google Trends India Trending Now supports recency/ranking validation\n- Validation status: Source structure verified, but no individual trend names visible in excerpt.\n- Source: https://trends.google.com/trending?geo=IN\n- Direct evidence from page:\n  - Title visible: \"Trending Now - Google Trends\"\n  - Filters/labels visible:\n    - \"Past 4 hours\"\n    - \"Past 24 hours\"\n    - \"Past 48 hours\"\n    - \"Past 7 days\"\n    - \"Show active trends only\"\n    - \"Sort by Title\"\n    - \"Search volume\"\n    - \"Started\"\n    - \"Significant and recent trends\"\n- Why this matters:\n  - Confirms an authoritative trend-ranking environment for India based on search activity and recency.\n  - However, because the excerpt truncates before the actual trend list, it does not directly validate named topics from Google Trends in this evidence set.\n\nMost defensible shortlisted trending topics from the available proof:\n1. Iranian oil sanctions waiver and India fuel-price/economic implications.\n2. Trump/Iran military developments as part of the Middle East crisis.\n\nTopics that are supported only as source freshness/context, not as individually proven trend items in the current evidence:\n- Other India national topics from The Hindu RSS.\n- Any unnamed Google Trends search topics from the India Trending Now page.\n\nBest 1–2 Telugu Reel concepts derived from the verified topics:\n1. Reel concept: \"Iran oil malli vasthe mana petrol rates taggutaya?\"\n- Hook: \"US Iran oil sanctions lift chesindi… idi India petrol rates meeda effect chesthunda?\"\n- Format: 30-second explainer\n  1. US sanctions waiver\n  2. India refiners could buy Iranian oil\n  3. Brent/petrol-diesel discussion\n  4. What it may mean for common people\n- Why it may perform: Direct pocket-impact angle for Telugu viewers.\n\n2. Reel concept: \"Trump-Iran issue enti? 30 seconds lo ardham chesukondi\"\n- Hook: \"Google News top stories lo Trump-Iran military crisis enduku trending lo undi?\"\n- Format: fast timeline explainer\n  1. Current conflict context\n  2. Trump statement\n  3. Why global markets and India care\n- Why it may perform: Big global story, easy to summarize, strong curiosity factor.\n\nCaveat:\n- If the broader team needs 3–5 fully verified topic names with screenshots/rankings, more source retrieval is still needed because the current evidence only directly proves two concrete top-story topics and only structurally proves Google Trends availability.",
+    4 |   "tool_calls": [],
+    5 |   "spawn": [],
+    6 |   "done": true
+    7 | }
+······································································
+  [OK]    [15:17:16.181] JSON parsed directly
+
+  [PARSED] RESULT for [Evidence Validation Agent]:
+     thinking : I need verify shortlisted trending topics using direct evidence from source pages already gathered. I should not invent unsupported specifics. The available evidence includes: (1) Google Trends India Trending Now page text proving trend labels/sorting/recency framework exists but not exposing indivi
+     output   : Evidence validation summary for current India-facing trending topics suitable for Telugu Reel ideation:
+
+1) Topic: US sanctions waiver on Iranian oil / impact on India fuel economy
+- Validation status: Strongly verified from source page.
+- Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ce
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 0 agent(s)
+  [OK]    [15:17:16.182] Agent #3 [Evidence Validation Agent] completed. Output stored.
+  [INFO]  [15:17:16.182] Agent [Evidence Validation Agent] did not spawn any children.
+  [INFO]  [15:17:16.182] Processing spawn 3/3: [Telugu Content Strategist Agent]
+  [INFO]  [15:17:16.182] Instantiating agent #4: [Telugu Content Strategist Agent] at depth 1
+  [INFO]  [15:17:16.182] Context built from last 3 agent output(s), 7480 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Telugu Content Strategist Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:17:16.183] Role  : Telugu Content Strategist Agent
+  [INFO]  [15:17:16.183] Goal  : Convert the validated top trends into 3–5 Instagram Reel ideas in Telugu with hook, angle, brief script direction, caption idea, and Telugu-friendly hashtag suggestions.
+  [INFO]  [15:17:16.183] Tools : ['google_search', 'fetch_url', 'browser_fetch']
+  [INFO]  [15:17:16.183] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #8 — Telugu Content Strategist Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:17:16.183] Model     : oca/gpt-5.4
+  [INFO]  [15:17:16.184] Stream    : True (always)
+  [INFO]  [15:17:16.184] Chars in  : 9008
+······································································
+>> PROMPT [CALL #8 — Telugu Content Strategist Agent @ depth 1]  @ 15:17:16.184
+······································································
+    1 | You are a Telugu Content Strategist Agent.
+    2 | Your goal: Convert the validated top trends into 3–5 Instagram Reel ideas in Telugu with hook, angle, brief script direction, caption idea, and Telugu-friendly hashtag suggestions.
+    3 | Available tools (conceptual): google_search, fetch_url, browser_fetch
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+   32 | 
+   33 | 1. Identify current trend sources
+   34 | - Check Google Trends daily/real-time trends.
+   35 | - Check current India news trend summaries.
+   36 | - Check social/discovery surfaces that influence reels topics.
+   37 | 
+   38 | 2. Collect proof for each candidate topic
+   39 | - Capture source URL.
+   40 | - Note timestamp/recency.
+   41 | - Extract headline/trend label/search interest evidence.
+   42 | - Prefer screenshot-capable browsing for dynamic pages.
+   43 | 
+   44 | 3. Filter topics for Instagram Reel suitability
+   45 | - Fast public interest.
+   46 | - Easy to explain in 15–45 seconds.
+   47 | - Relevant to Telugu-speaking audience.
+   48 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   49 | 
+   50 | 4. Convert top trends into Telugu reel angles
+   51 | - One-line Telugu hook.
+   52 | - Short explanation format.
+   53 | - Suggested caption/hashtags.
+   54 | - Why it may perform well with Telugu audience.
+   55 | 
+   56 | Expected final deliverable from spawned agents:
+   57 | - 3–5 trending topics today.
+   58 | - Proof links/evidence for each.
+   59 | - Best 1–2 Telugu reel concepts derived from them.
+   60 | 
+   61 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   62 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   63 | Summary:
+   64 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   65 | 
+   66 | Tool result 2: browser_fetch
+   67 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   68 | Summary:
+   69 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   70 | 
+   71 | Tool result 3: google_search
+   72 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   73 | Summary:
+   74 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   75 | 
+   76 | Tool result 4: google_search
+   77 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   78 | Summary:
+   79 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   80 | 
+   81 | Tool result 5: google_search
+   82 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   83 | Summary:
+   84 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   85 | 
+   86 | [Evidence Validation Agent @ depth 1]: Evidence validation summary for current India-facing trending topics suitable for Telugu Reel ideation:
+   87 | 
+   88 | 1) Topic: US sanctions waiver on Iranian oil / impact on India fuel economy
+   89 | - Validation status: Strongly verified from source page.
+   90 | - Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+   91 | - Direct evidence from page:
+   92 |   - Section label visible: "Top stories"
+   93 |   - Headline cluster visible:
+   94 |     - "US lifts sanctions on Iranian oil to ease supply pressure" — NDTV
+   95 |     - "More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report" — BBC — "1 hour ago"
+   96 |     - "It's back to Iranian oil for India after US waiver, but Tehran throws a spanner" — India Today — "3 hours ago"
+   97 |     - "US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today" — The Indian Express — "18 minutes ago"
+   98 | - Why this counts as trending proof:
+   99 |   - Appears in Google News India "Top stories" cluster.
+  100 |   - Multiple publishers covering the same angle.
+  101 |   - Recency shown from 18 minutes to 9 hours.
+  102 | - Reel suitability note:
+  103 |   - High public-interest explainer topic for Telugu audience if framed around petrol/diesel prices and India impact.
+  104 | 
+  105 | 2) Topic: Trump / Iran military developments
+  106 | - Validation status: Strongly verified from source page.
+  107 | - Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+  108 | - Direct evidence from page:
+  109 |   - Topic cluster visible: "Trump on Iran military"
+  110 |   - Headline visible under cluster:
+  111 |     - "Middle East crisis: Trump says US 'close to meeting objectives', opposes ceasefire with Iran" — The Times of India
+  112 | - Why this counts as trending proof:
+  113 |   - Explicitly surfaced as a named cluster on Google News India top stories.
+  114 |   - Indicates broader public/news attention around the Iran conflict and US stance.
+  115 | - Reel suitability note:
+  116 |   - Better as a quick world-news explainer; should be handled carefully due to conflict sensitivity.
+  117 | 
+  118 | 3) Topic: India national news is actively updating today
+  119 | - Validation status: Partially verified as a trend source freshness signal, but specific topic names not visible in provided excerpt.
+  120 | - Source: https://www.thehindu.com/news/national/feeder/default.rss
+  121 | - Direct evidence from page:
+  122 |   - Feed title visible: "India Latest News: Top National Headlines Today & Breaking News | The Hindu"
+  123 |   - Timestamp visible: "Sat, 21 Mar 2026 15:07:29 +0530"
+  124 | - Why this matters:
+  125 |   - Confirms a current, frequently updated national-news source on the same date.
+  126 |   - Supports that India-facing news trends are fresh today, though the excerpt here does not expose headline text to validate individual topics.
+  127 | 
+  128 | 4) Topic discovery framework: Google Trends India Trending Now supports recency/ranking validation
+  129 | - Validation status: Source structure verified, but no individual trend names visible in excerpt.
+  130 | - Source: https://trends.google.com/trending?geo=IN
+  131 | - Direct evidence from page:
+  132 |   - Title visible: "Trending Now - Google Trends"
+  133 |   - Filters/labels visible:
+  134 |     - "Past 4 hours"
+  135 |     - "Past 24 hours"
+  136 |     - "Past 48 hours"
+  137 |     - "Past 7 days"
+  138 |     - "Show active trends only"
+  139 |     - "Sort by Title"
+  140 |     - "Search volume"
+  141 |     - "Started"
+  142 |     - "Significant and recent trends"
+  143 | - Why this matters:
+  144 |   - Confirms an authoritative trend-ranking environment for India based on search activity and recency.
+  145 |   - However, because the excerpt truncates before the actual trend list, it does not directly validate named topics from Google Trends in this evidence set.
+  146 | 
+  147 | Most defensible shortlisted trending topics from the available proof:
+  148 | 1. Iranian oil sanctions waiver and India fuel-price/economic implications.
+  149 | 2. Trump/Iran military developments as part of the Middle East crisis.
+  150 | 
+  151 | Topics that are supported only as source freshness/context, not as individually proven trend items in the current evidence:
+  152 | - Other India national topics from The Hindu RSS.
+  153 | - Any unnamed Google Trends search topics from the India Trending Now page.
+  154 | 
+  155 | Best 1–2 Telugu Reel concepts derived from the verified topics:
+  156 | 1. Reel concept: "Iran oil malli vasthe mana petrol rates taggutaya?"
+  157 | - Hook: "US Iran oil sanctions lift chesindi… idi India petrol rates meeda effect chesthunda?"
+  158 | - Format: 30-second explainer
+  159 |   1. US sanctions waiver
+  160 |   2. India refiners could buy Iranian oil
+  161 |   3. Brent/petrol-diesel discussion
+  162 |   4. What it may mean for common people
+  163 | - Why it may perform: Direct pocket-impact angle for Telugu viewers.
+  164 | 
+  165 | 2. Reel concept: "Trump-Iran issue enti? 30 seconds lo ardham chesukondi"
+  166 | - Hook: "Google News top stories lo Trump-Iran military crisis enduku trending lo undi?"
+  167 | - Format: fast timeline explainer
+  168 |   1. Current conflict context
+  169 |   2. Trump statement
+  170 |   3. Why global markets and India care
+  171 | - Why it may perform: Big global story, easy to summarize, strong curiosity factor.
+  172 | 
+  173 | Caveat:
+  174 | - If the broader team needs 3–5 fully verified topic names with screenshots/rankings, more source retrieval is still needed because the current evidence only directly proves two concrete top-story topics and only structurally proves Google Trends availability.
+  175 | 
+  176 | Now execute your goal: Convert the validated top trends into 3–5 Instagram Reel ideas in Telugu with hook, angle, brief script direction, caption idea, and Telugu-friendly hashtag suggestions.
+······································································
+  [INFO]  [15:17:47.007] Time taken: 30.81s
+  [INFO]  [15:17:47.009] Chunks    : 1537
+  [INFO]  [15:17:47.010] Chars out : 6020
+······································································
+<< RESPONSE [CALL #8 — Telugu Content Strategist Agent @ depth 1]  @ 15:17:47.011
+······································································
+    1 | {
+    2 |   "thinking": "I will use only the validated topics already available in context and avoid inventing unverified trend subjects. Since external evidence has already been gathered by prior agents and my task is content conversion, no new tool call is necessary. I will turn the two validated news trends into 5 distinct Telugu Instagram Reel ideas by varying audience angle, framing, and script treatment. I will keep them suitable for short-form Reels, avoid over-claiming sensitive geopolitical details, and make the Telugu hooks natural and scroll-stopping.",
+    3 |   "output": "1. \nTrend base: Iranian oil sanctions waiver and India fuel-price impact\nReel idea title: \"Iran oil malli vaste mana petrol rate taggutunda?\"\nHook: \"US oka big decision teesukundi… idi mana petrol bill ni tagginche chance unda?\"\nAngle: Pocket-impact explainer for common Telugu audience.\nBrief script direction: \n- Opening visual: petrol bunk shot or fuel meter graphic.\n- Line 1: \"US, Iran oil meeda konni sanctions ease chesindi.\"\n- Line 2: \"Daani valla India refiners malli Iran nunchi oil konagalara ani discussion start ayyindi.\"\n- Line 3: \"Oil supply perigithe global pressure konchem taggavachu.\"\n- Line 4: \"Kaani immediate ga petrol rate padipothundi ani guarantee ledu.\"\n- End: \"Final ga mana pocket meeda impact untunda? watch this space.\"\nCaption idea: \"Iran oil issue valla India lo petrol/diesel prices meeda impact untunda? Simple ga explain chesa.\"\nHashtags: #TeluguReels #TeluguNews #PetrolPrice #DieselPrice #IndiaNews #IranOil #FuelUpdate #TeluguExplainer #ManaTelugu #CurrentAffairs\n\n2. \nTrend base: Iranian oil sanctions waiver and India economy angle\nReel idea title: \"Mana India ki Iran oil enduku important?\"\nHook: \"Iran oil ante news lo chustham… kani mana India ki adhi enduku matter avutundo telusa?\"\nAngle: Smart explainer for viewers who like business/news breakdowns.\nBrief script direction:\n- Opening: India map + oil tanker visual.\n- Line 1: \"India huge oil importer.\"\n- Line 2: \"Cheap and steady supply dorikithe import bill meeda effect untundi.\"\n- Line 3: \"Anduke Iran oil malli market lo active ayithe India ki interest untundi.\"\n- Line 4: \"Idi direct ga petrol price, inflation, transport cost discussions lo enter avutundi.\"\n- End: \"World politics ante mana daily life ki link undi ani idi best example.\"\nCaption idea: \"Global politics anedi dooram lo jarige matter kaadu… mana daily expenses tho direct link untundi.\"\nHashtags: #TeluguBusiness #TeluguFinance #IndiaEconomy #OilMarket #IranNews #TeluguContent #NewsExplained #Inflation #PetrolRates #TeluguAudience\n\n3. \nTrend base: Trump / Iran military developments\nReel idea title: \"Trump-Iran issue enti? 30 seconds lo clear ga\"\nHook: \"Google News top stories lo Trump-Iran issue enduku full highlight lo undi?\"\nAngle: Quick world-news explainer with simple context.\nBrief script direction:\n- Opening: bold text \"Trump + Iran = why trending?\"\n- Line 1: \"Middle East crisis already tense ga undi.\"\n- Line 2: \"Ippudu Trump statements valla topic inka heat ayyindi.\"\n- Line 3: \"Anduke global media motham ee development ni closely follow chesthundi.\"\n- Line 4: \"Ilanti events oil prices, stock markets, and India discussions ni kuda affect cheyyachu.\"\n- End: \"So idi just foreign news kaadu—global impact story.\"\nCaption idea: \"Trump-Iran issue ni confusion lekunda simple Telugu lo breakdown chesa.\"\nHashtags: #WorldNews #TrumpIran #TeluguNews #GlobalUpdate #MiddleEastCrisis #TeluguExplainer #BreakingNews #CurrentNews #TeluguReelIdeas #NewsInTelugu\n\n4. \nTrend base: Trump / Iran military developments with Indian relevance\nReel idea title: \"Foreign conflict mana India ni ela touch chesthundi?\"\nHook: \"‘Adhi foreign issue kadha’ anukunte mistake… mana India ki indirect effect untundi.\"\nAngle: Relevance-first framing for Telugu audience who care only if it affects them.\nBrief script direction:\n- Opening question on screen: \"Why should Indians care?\"\n- Line 1: \"Middle East lo tension perigite oil market react avvachu.\"\n- Line 2: \"Oil move ayithe transport, inflation, fuel talks anni active avthai.\"\n- Line 3: \"Anduke Trump-Iran type developments India news lo kuda top stories avthayi.\"\n- End: \"Global news ni ignore cheyyadam easy… kani impact mana wallet daggare untundi.\"\nCaption idea: \"Foreign news anipinchina, impact mana life meeda untundi. Anduke ee reel.\"\nHashtags: #IndiaImpact #GlobalToLocal #TeluguReels #FuelPrices #WorldToIndia #TeluguCurrentAffairs #NewsForYouth #TeluguInfo #ExplainerReel #TrendingNews\n\n5. \nTrend base: Combined trending-news roundup from validated topics\nReel idea title: \"Today trending news in Telugu: 2 biggest updates\"\nHook: \"Ivvala full trend lo unna 2 news topics enti? 20 seconds lo cheptha.\"\nAngle: Fast roundup format for better Reel retention.\nBrief script direction:\n- Opening countdown graphic: \"Top 2 trending topics today\"\n- Topic 1: \"Iran oil sanctions ease — India fuel discussion ki big update.\"\n- Topic 2: \"Trump-Iran military statements — global tension and market watch.\"\n- Add quick connector: \"Rendu topics lo common point enti? Oil, markets, and India impact.\"\n- End CTA: \"Ilaanti daily Telugu trend recap kavala? follow avvu.\"\nCaption idea: \"Ivvala trend lo unna major 2 news topics ni short Telugu recap lo teesukochanu.\"\nHashtags: #DailyNewsTelugu #TrendingToday #TeluguShorts #TeluguReelsIndia #NewsRoundup #TeluguUpdates #IndiaAndWorld #QuickExplainer #ReelNews #TeluguTrend\n\nContent strategy note:\n- Best-performing angle for Telugu audience is likely Reel 1 because it connects directly to petrol/diesel cost.\n- Best retention format is Reel 5 because roundup content increases curiosity and saves.\n- Safest framing for sensitive geopolitical content: explain impact, avoid sensational war language, and use neutral wording like \"development\", \"tension\", or \"update.\"",
+    4 |   "tool_calls": [],
+    5 |   "spawn": [],
+    6 |   "done": true
+    7 | }
+······································································
+  [INFO]  [15:17:47.029] Parsing JSON response from Telugu Content Strategist Agent...
+  [INFO]  [15:17:47.030] Raw response length: 6020 chars
+  [OK]    [15:17:47.031] JSON parsed directly
+
+  [PARSED] RESULT for [Telugu Content Strategist Agent]:
+     thinking : I will use only the validated topics already available in context and avoid inventing unverified trend subjects. Since external evidence has already been gathered by prior agents and my task is content conversion, no new tool call is necessary. I will turn the two validated news trends into 5 distin
+     output   : 1. 
+Trend base: Iranian oil sanctions waiver and India fuel-price impact
+Reel idea title: "Iran oil malli vaste mana petrol rate taggutunda?"
+Hook: "US oka big decision teesukundi… idi mana petrol bill ni tagginche chance unda?"
+Angle: Pocket-impact explainer for common Telugu audience.
+Brief script
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 0 agent(s)
+  [OK]    [15:17:47.040] Agent #4 [Telugu Content Strategist Agent] completed. Output stored.
+  [INFO]  [15:17:47.041] Agent [Telugu Content Strategist Agent] did not spawn any children.
+
+██████████████████████████████████████████████████████████████████████
+  📊 FINAL SYNTHESIS
+██████████████████████████████████████████████████████████████████████
+  [INFO]  [15:17:47.047] All agents done. Running final synthesizer...
+  [INFO]  [15:17:47.047] Context built from last 4 agent output(s), 12753 chars
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #9 — FINAL SYNTHESIZER
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:17:47.055] Model     : oca/gpt-5.4
+  [INFO]  [15:17:47.056] Stream    : True (always)
+  [INFO]  [15:17:47.056] Chars in  : 13020
+······································································
+>> PROMPT [CALL #9 — FINAL SYNTHESIZER]  @ 15:17:47.058
+······································································
+    1 | You are a final report synthesizer. Combine all agent outputs into a clean, structured, detailed final answer.
+    2 | 
+    3 | Original Goal: 
+    4 | Get proof based whats trending topic today to make a instagram reel in telugu.
+    5 | 
+    6 | 
+    7 | All Agent Outputs:
+    8 | [Planner @ depth 0]: Plan to get proof-based trending topics for an Instagram Reel in Telugu:
+    9 | 
+   10 | 1. Identify current trend sources
+   11 | - Check Google Trends daily/real-time trends.
+   12 | - Check current India news trend summaries.
+   13 | - Check social/discovery surfaces that influence reels topics.
+   14 | 
+   15 | 2. Collect proof for each candidate topic
+   16 | - Capture source URL.
+   17 | - Note timestamp/recency.
+   18 | - Extract headline/trend label/search interest evidence.
+   19 | - Prefer screenshot-capable browsing for dynamic pages.
+   20 | 
+   21 | 3. Filter topics for Instagram Reel suitability
+   22 | - Fast public interest.
+   23 | - Easy to explain in 15–45 seconds.
+   24 | - Relevant to Telugu-speaking audience.
+   25 | - Avoid unsafe/overly sensitive topics unless framed carefully.
+   26 | 
+   27 | 4. Convert top trends into Telugu reel angles
+   28 | - One-line Telugu hook.
+   29 | - Short explanation format.
+   30 | - Suggested caption/hashtags.
+   31 | - Why it may perform well with Telugu audience.
+   32 | 
+   33 | Expected final deliverable from spawned agents:
+   34 | - 3–5 trending topics today.
+   35 | - Proof links/evidence for each.
+   36 | - Best 1–2 Telugu reel concepts derived from them.
+   37 | 
+   38 | [Trend Research Agent @ depth 1]: Tool result 1: browser_fetch
+   39 | Arguments: {"url": "https://trends.google.com/trending?geo=IN", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   40 | Summary:
+   41 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   42 | 
+   43 | Tool result 2: browser_fetch
+   44 | Arguments: {"url": "https://trends.google.com/trending?geo=IN&hours=24", "wait_for": "Google Trends", "extra_wait_ms": 3000, "scroll_times": 1, "max_chars": 12000}
+   45 | Summary:
+   46 | raw_excerpt: [BROWSER_FETCH_ERROR] https://trends.google.com/trending?geo=IN&hours=24 — Page.goto: wait_until: expected one of (load|domcontentloaded|networkidle|commit)
+   47 | 
+   48 | Tool result 3: google_search
+   49 | Arguments: {"query": "site:indiatoday.in trending news India today latest", "max_results": 5}
+   50 | Summary:
+   51 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   52 | 
+   53 | Tool result 4: google_search
+   54 | Arguments: {"query": "site:ndtv.com india latest news trending today", "max_results": 5}
+   55 | Summary:
+   56 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   57 | 
+   58 | Tool result 5: google_search
+   59 | Arguments: {"query": "site:timesofindia.indiatimes.com india latest news today", "max_results": 5}
+   60 | Summary:
+   61 | raw_excerpt: [SEARCH_ERROR] HTTP Error 429: Too Many Requests
+   62 | 
+   63 | [Evidence Validation Agent @ depth 1]: Evidence validation summary for current India-facing trending topics suitable for Telugu Reel ideation:
+   64 | 
+   65 | 1) Topic: US sanctions waiver on Iranian oil / impact on India fuel economy
+   66 | - Validation status: Strongly verified from source page.
+   67 | - Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+   68 | - Direct evidence from page:
+   69 |   - Section label visible: "Top stories"
+   70 |   - Headline cluster visible:
+   71 |     - "US lifts sanctions on Iranian oil to ease supply pressure" — NDTV
+   72 |     - "More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report" — BBC — "1 hour ago"
+   73 |     - "It's back to Iranian oil for India after US waiver, but Tehran throws a spanner" — India Today — "3 hours ago"
+   74 |     - "US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today" — The Indian Express — "18 minutes ago"
+   75 | - Why this counts as trending proof:
+   76 |   - Appears in Google News India "Top stories" cluster.
+   77 |   - Multiple publishers covering the same angle.
+   78 |   - Recency shown from 18 minutes to 9 hours.
+   79 | - Reel suitability note:
+   80 |   - High public-interest explainer topic for Telugu audience if framed around petrol/diesel prices and India impact.
+   81 | 
+   82 | 2) Topic: Trump / Iran military developments
+   83 | - Validation status: Strongly verified from source page.
+   84 | - Source: https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+   85 | - Direct evidence from page:
+   86 |   - Topic cluster visible: "Trump on Iran military"
+   87 |   - Headline visible under cluster:
+   88 |     - "Middle East crisis: Trump says US 'close to meeting objectives', opposes ceasefire with Iran" — The Times of India
+   89 | - Why this counts as trending proof:
+   90 |   - Explicitly surfaced as a named cluster on Google News India top stories.
+   91 |   - Indicates broader public/news attention around the Iran conflict and US stance.
+   92 | - Reel suitability note:
+   93 |   - Better as a quick world-news explainer; should be handled carefully due to conflict sensitivity.
+   94 | 
+   95 | 3) Topic: India national news is actively updating today
+   96 | - Validation status: Partially verified as a trend source freshness signal, but specific topic names not visible in provided excerpt.
+   97 | - Source: https://www.thehindu.com/news/national/feeder/default.rss
+   98 | - Direct evidence from page:
+   99 |   - Feed title visible: "India Latest News: Top National Headlines Today & Breaking News | The Hindu"
+  100 |   - Timestamp visible: "Sat, 21 Mar 2026 15:07:29 +0530"
+  101 | - Why this matters:
+  102 |   - Confirms a current, frequently updated national-news source on the same date.
+  103 |   - Supports that India-facing news trends are fresh today, though the excerpt here does not expose headline text to validate individual topics.
+  104 | 
+  105 | 4) Topic discovery framework: Google Trends India Trending Now supports recency/ranking validation
+  106 | - Validation status: Source structure verified, but no individual trend names visible in excerpt.
+  107 | - Source: https://trends.google.com/trending?geo=IN
+  108 | - Direct evidence from page:
+  109 |   - Title visible: "Trending Now - Google Trends"
+  110 |   - Filters/labels visible:
+  111 |     - "Past 4 hours"
+  112 |     - "Past 24 hours"
+  113 |     - "Past 48 hours"
+  114 |     - "Past 7 days"
+  115 |     - "Show active trends only"
+  116 |     - "Sort by Title"
+  117 |     - "Search volume"
+  118 |     - "Started"
+  119 |     - "Significant and recent trends"
+  120 | - Why this matters:
+  121 |   - Confirms an authoritative trend-ranking environment for India based on search activity and recency.
+  122 |   - However, because the excerpt truncates before the actual trend list, it does not directly validate named topics from Google Trends in this evidence set.
+  123 | 
+  124 | Most defensible shortlisted trending topics from the available proof:
+  125 | 1. Iranian oil sanctions waiver and India fuel-price/economic implications.
+  126 | 2. Trump/Iran military developments as part of the Middle East crisis.
+  127 | 
+  128 | Topics that are supported only as source freshness/context, not as individually proven trend items in the current evidence:
+  129 | - Other India national topics from The Hindu RSS.
+  130 | - Any unnamed Google Trends search topics from the India Trending Now page.
+  131 | 
+  132 | Best 1–2 Telugu Reel concepts derived from the verified topics:
+  133 | 1. Reel concept: "Iran oil malli vasthe mana petrol rates taggutaya?"
+  134 | - Hook: "US Iran oil sanctions lift chesindi… idi India petrol rates meeda effect chesthunda?"
+  135 | - Format: 30-second explainer
+  136 |   1. US sanctions waiver
+  137 |   2. India refiners could buy Iranian oil
+  138 |   3. Brent/petrol-diesel discussion
+  139 |   4. What it may mean for common people
+  140 | - Why it may perform: Direct pocket-impact angle for Telugu viewers.
+  141 | 
+  142 | 2. Reel concept: "Trump-Iran issue enti? 30 seconds lo ardham chesukondi"
+  143 | - Hook: "Google News top stories lo Trump-Iran military crisis enduku trending lo undi?"
+  144 | - Format: fast timeline explainer
+  145 |   1. Current conflict context
+  146 |   2. Trump statement
+  147 |   3. Why global markets and India care
+  148 | - Why it may perform: Big global story, easy to summarize, strong curiosity factor.
+  149 | 
+  150 | Caveat:
+  151 | - If the broader team needs 3–5 fully verified topic names with screenshots/rankings, more source retrieval is still needed because the current evidence only directly proves two concrete top-story topics and only structurally proves Google Trends availability.
+  152 | 
+  153 | [Telugu Content Strategist Agent @ depth 1]: 1. 
+  154 | Trend base: Iranian oil sanctions waiver and India fuel-price impact
+  155 | Reel idea title: "Iran oil malli vaste mana petrol rate taggutunda?"
+  156 | Hook: "US oka big decision teesukundi… idi mana petrol bill ni tagginche chance unda?"
+  157 | Angle: Pocket-impact explainer for common Telugu audience.
+  158 | Brief script direction: 
+  159 | - Opening visual: petrol bunk shot or fuel meter graphic.
+  160 | - Line 1: "US, Iran oil meeda konni sanctions ease chesindi."
+  161 | - Line 2: "Daani valla India refiners malli Iran nunchi oil konagalara ani discussion start ayyindi."
+  162 | - Line 3: "Oil supply perigithe global pressure konchem taggavachu."
+  163 | - Line 4: "Kaani immediate ga petrol rate padipothundi ani guarantee ledu."
+  164 | - End: "Final ga mana pocket meeda impact untunda? watch this space."
+  165 | Caption idea: "Iran oil issue valla India lo petrol/diesel prices meeda impact untunda? Simple ga explain chesa."
+  166 | Hashtags: #TeluguReels #TeluguNews #PetrolPrice #DieselPrice #IndiaNews #IranOil #FuelUpdate #TeluguExplainer #ManaTelugu #CurrentAffairs
+  167 | 
+  168 | 2. 
+  169 | Trend base: Iranian oil sanctions waiver and India economy angle
+  170 | Reel idea title: "Mana India ki Iran oil enduku important?"
+  171 | Hook: "Iran oil ante news lo chustham… kani mana India ki adhi enduku matter avutundo telusa?"
+  172 | Angle: Smart explainer for viewers who like business/news breakdowns.
+  173 | Brief script direction:
+  174 | - Opening: India map + oil tanker visual.
+  175 | - Line 1: "India huge oil importer."
+  176 | - Line 2: "Cheap and steady supply dorikithe import bill meeda effect untundi."
+  177 | - Line 3: "Anduke Iran oil malli market lo active ayithe India ki interest untundi."
+  178 | - Line 4: "Idi direct ga petrol price, inflation, transport cost discussions lo enter avutundi."
+  179 | - End: "World politics ante mana daily life ki link undi ani idi best example."
+  180 | Caption idea: "Global politics anedi dooram lo jarige matter kaadu… mana daily expenses tho direct link untundi."
+  181 | Hashtags: #TeluguBusiness #TeluguFinance #IndiaEconomy #OilMarket #IranNews #TeluguContent #NewsExplained #Inflation #PetrolRates #TeluguAudience
+  182 | 
+  183 | 3. 
+  184 | Trend base: Trump / Iran military developments
+  185 | Reel idea title: "Trump-Iran issue enti? 30 seconds lo clear ga"
+  186 | Hook: "Google News top stories lo Trump-Iran issue enduku full highlight lo undi?"
+  187 | Angle: Quick world-news explainer with simple context.
+  188 | Brief script direction:
+  189 | - Opening: bold text "Trump + Iran = why trending?"
+  190 | - Line 1: "Middle East crisis already tense ga undi."
+  191 | - Line 2: "Ippudu Trump statements valla topic inka heat ayyindi."
+  192 | - Line 3: "Anduke global media motham ee development ni closely follow chesthundi."
+  193 | - Line 4: "Ilanti events oil prices, stock markets, and India discussions ni kuda affect cheyyachu."
+  194 | - End: "So idi just foreign news kaadu—global impact story."
+  195 | Caption idea: "Trump-Iran issue ni confusion lekunda simple Telugu lo breakdown chesa."
+  196 | Hashtags: #WorldNews #TrumpIran #TeluguNews #GlobalUpdate #MiddleEastCrisis #TeluguExplainer #BreakingNews #CurrentNews #TeluguReelIdeas #NewsInTelugu
+  197 | 
+  198 | 4. 
+  199 | Trend base: Trump / Iran military developments with Indian relevance
+  200 | Reel idea title: "Foreign conflict mana India ni ela touch chesthundi?"
+  201 | Hook: "‘Adhi foreign issue kadha’ anukunte mistake… mana India ki indirect effect untundi."
+  202 | Angle: Relevance-first framing for Telugu audience who care only if it affects them.
+  203 | Brief script direction:
+  204 | - Opening question on screen: "Why should Indians care?"
+  205 | - Line 1: "Middle East lo tension perigite oil market react avvachu."
+  206 | - Line 2: "Oil move ayithe transport, inflation, fuel talks anni active avthai."
+  207 | - Line 3: "Anduke Trump-Iran type developments India news lo kuda top stories avthayi."
+  208 | - End: "Global news ni ignore cheyyadam easy… kani impact mana wallet daggare untundi."
+  209 | Caption idea: "Foreign news anipinchina, impact mana life meeda untundi. Anduke ee reel."
+  210 | Hashtags: #IndiaImpact #GlobalToLocal #TeluguReels #FuelPrices #WorldToIndia #TeluguCurrentAffairs #NewsForYouth #TeluguInfo #ExplainerReel #TrendingNews
+  211 | 
+  212 | 5. 
+  213 | Trend base: Combined trending-news roundup from validated topics
+  214 | Reel idea title: "Today trending news in Telugu: 2 biggest updates"
+  215 | Hook: "Ivvala full trend lo unna 2 news topics enti? 20 seconds lo cheptha."
+  216 | Angle: Fast roundup format for better Reel retention.
+  217 | Brief script direction:
+  218 | - Opening countdown graphic: "Top 2 trending topics today"
+  219 | - Topic 1: "Iran oil sanctions ease — India fuel discussion ki big update."
+  220 | - Topic 2: "Trump-Iran military statements — global tension and market watch."
+  221 | - Add quick connector: "Rendu topics lo common point enti? Oil, markets, and India impact."
+  222 | - End CTA: "Ilaanti daily Telugu trend recap kavala? follow avvu."
+  223 | Caption idea: "Ivvala trend lo unna major 2 news topics ni short Telugu recap lo teesukochanu."
+  224 | Hashtags: #DailyNewsTelugu #TrendingToday #TeluguShorts #TeluguReelsIndia #NewsRoundup #TeluguUpdates #IndiaAndWorld #QuickExplainer #ReelNews #TeluguTrend
+  225 | 
+  226 | Content strategy note:
+  227 | - Best-performing angle for Telugu audience is likely Reel 1 because it connects directly to petrol/diesel cost.
+  228 | - Best retention format is Reel 5 because roundup content increases curiosity and saves.
+  229 | - Safest framing for sensitive geopolitical content: explain impact, avoid sensational war language, and use neutral wording like "development", "tension", or "update."
+  230 | 
+  231 | Write a clean, complete final result.
+······································································
+
+  [STREAM] LIVE OUTPUT [FINAL SYNTHESIZER]:
+  ------------------------------------------------------------
+  ## Final Report: Proof-Based Trending Topics Today for an Instagram Reel in Telugu
+
+Below is a **clean, proof-backed shortlist** of topics that are visibly trending today and can be turned into Telugu Instagram Reels.
+
+---
+
+## 1) What is actually verified as trending today
+
+### Topic 1: **Iran oil sanctions waiver / impact on India fuel prices**
+**Why this is strongly verified**
+This topic appears in **Google News India Top Stories** with multiple major publishers covering the same story within the last few hours.
+
+**Proof source**
+- Google News India Top Stories:  
+  https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+
+**Evidence seen**
+- “US lifts sanctions on Iranian oil to ease supply pressure” — NDTV
+- “More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report” — BBC — **1 hour ago**
+- “It’s back to Iranian oil for India after US waiver, but Tehran throws a spanner” — India Today — **3 hours ago**
+- “US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today” — The Indian Express — **18 minutes ago**
+
+**Why this matters for a Telugu reel**
+- Directly connects to **petrol/diesel prices**
+- Easy to explain in **20–30 seconds**
+- Strong “How does this affect us?” angle for Telugu audience
+
+---
+
+### Topic 2: **Trump / Iran military developments**
+**Why this is strongly verified**
+This appears as a named topic cluster in **Google News India Top Stories**, which means it is currently receiving broad attention.
+
+**Proof source**
+- Google News India Top Stories:  
+  https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+
+**Evidence seen**
+- Cluster label: **“Trump on Iran military”**
+- Headline under cluster:
+  - “Middle East crisis: Trump says US ‘close to meeting objectives’, opposes ceasefire with Iran” — The Times of India
+
+**Why this matters for a Telugu reel**
+- Big curiosity factor
+- Good for a quick world-news explainer
+- Can be localized by explaining **impact on oil, markets, and India**
+
+**Caution**
+- This is a conflict-related topic, so use **neutral wording**
+- Avoid sensational or war-glorifying framing
+
+---
+
+## 2) Trend-source freshness confirmation
+
+These sources confirm that trend feeds are current today, though they do **not fully prove additional named topics** in the available evidence.
+
+### A. Google Trends India exists as a valid recency source
+**Source**
+- https://trends.google.com/trending?geo=IN
+
+**Visible structure/evidence**
+- “Trending Now - Google Trends”
+- Filters shown:
+  - Past 4 hours
+  - Past 24 hours
+  - Past 48 hours
+  - Past 7 days
+  - Show active trends only
+  - Search volume
+  - Started
+  - Significant and recent trends
+
+**Note**
+- The page structure was visible, but the actual topic list was not captured in the available output, so it cannot be used to prove specific additional trend names.
+
+### B. The Hindu national feed is fresh today
+**Source**
+- https://www.thehindu.com/news/national/feeder/default.rss
+
+**Evidence**
+- Feed title visible:
+  - “India Latest News: Top National Headlines Today & Breaking News | The Hindu”
+- Timestamp visible:
+  - **Sat, 21 Mar 2026 15:07:29 +0530**
+
+**Note**
+- Confirms freshness of the day’s news cycle, but not a specific trend topic by itself.
+
+---
+
+## 3) Most defensible trending topics today
+
+Based on the evidence available, these are the **most safely provable topics**:
+
+1. **Iranian oil sanctions waiver and India fuel-price/economic impact**
+2. **Trump / Iran military developments**
+
+If you want strictly proof-backed topics only, these **2 are the strongest** from the gathered evidence.
+
+---
+
+## 4) Best Telugu Reel ideas from these trends
+
+## Best Reel Idea #1
+### **“Iran oil malli vaste mana petrol rates taggutaya?”**
+**Why this is the best option**
+- Most relatable
+- Pocket-impact topic
+- Broad audience appeal
+- Safer and stronger than pure conflict content
+
+**Telugu hook**
+> “US oka big decision teesukundi… idi mana petrol bill ni tagginche chance unda?”
+
+**Short reel structure**
+1. “US, Iran oil meeda konni sanctions ease chesindi.”
+2. “Daani valla India refiners malli Iran nunchi oil konagalara ani discussion start ayyindi.”
+3. “Oil supply perigithe global pressure konchem taggavachu.”
+4. “Kaani immediate ga petrol rates padipothayi ani guarantee ledu.”
+5. “Kani idi mana wallet meeda impact create cheyse topic.”
+
+**Caption**
+> Iran oil issue valla India lo petrol/diesel prices meeda impact untunda? Simple ga explain chesa.
+
+**Hashtags**
+#TeluguReels #TeluguNews #PetrolPrice #DieselPrice #IndiaNews #IranOil #FuelUpdate #TeluguExplainer #CurrentAffairs #ManaTelugu
+
+---
+
+## Best Reel Idea #2
+### **“Trump-Iran issue enti? 30 seconds lo clear ga”**
+**Why this can work**
+- High curiosity
+- Feels urgent/current
+- Good for audience interested in global updates
+
+**Telugu hook**
+> “Google News top stories lo Trump-Iran issue enduku full highlight lo undi?”
+
+**Short reel structure**
+1. “Middle East crisis already tense ga undi.”
+2. “Ippudu Trump statements valla topic inka heat ayyindi.”
+3. “Anduke global media motham ee development ni closely follow chesthundi.”
+4. “Idi oil prices, markets, India discussions ni kuda affect cheyyachu.”
+5. “So idi just foreign news kaadu—global impact story.”
+
+**Caption**
+> Trump-Iran issue ni confusion lekunda simple Telugu lo breakdown chesa.
+
+**Hashtags**
+#WorldNews #TrumpIran #TeluguNews #GlobalUpdate #MiddleEastCrisis #TeluguExplainer #BreakingNews #CurrentNews #TeluguReelIdeas
+
+---
+
+## 5) Best quick roundup format
+
+If you want a **daily trend-style reel**, this is a strong option:
+
+### Reel title:
+**“Ivvala trending lo unna 2 biggest updates”**
+
+**Hook**
+> “Ivvala full trend lo unna 2 news topics enti? 20 seconds lo cheptha.”
+
+**Format**
+- Topic 1: Iran oil sanctions ease → India fuel discussion
+- Topic 2: Trump-Iran military developments → global tension and market watch
+- End line:
+  > “Rendu topics lo common point enti? Oil, markets, and India impact.”
+
+**CTA**
+> “Ilaanti daily Telugu trend recap kavala? Follow avvu.”
+
+---
+
+## 6) Recommendation: What you should post today
+
+### Best choice to post:
+## **Iran oil + petrol price impact reel**
+
+**Reason**
+- Highest relevance to Telugu audience
+- More practical than political
+- Easier to understand
+- Better chance of shares/saves/comments
+
+### Best hook to use
+> **“Iran oil malli market lo vaste mana petrol rates taggutaya?”**
+
+### Best format
+- 25–35 seconds
+- Bold on-screen text
+- Petrol bunk / fuel meter visuals
+- End with a question for engagement:
+  > “Meeru anukuntunnara petrol rates meeda effect untundani?”
+
+---
+
+## 7) Important caution
+Because the available evidence directly proves only **2 concrete trending topics**, avoid claiming “Top 5 proven trends today” unless you gather more live screenshots or trend-list captures from Google Trends/YouTube/Instagram discovery pages.
+
+So the most honest final takeaway is:
+
+## Proven trending topics today:
+1. **Iran oil sanctions waiver and India fuel-price angle**
+2. **Trump / Iran military developments**
+
+---
+
+If you want, I can now turn **the best topic into a full Telugu reel script with voiceover, on-screen text, caption, and thumbnail line**.
+  ------------------------------------------------------------
+  [INFO]  [15:18:10.363] Time taken: 23.19s
+  [INFO]  [15:18:10.363] Chunks    : 1742
+  [INFO]  [15:18:10.363] Chars out : 7163
+······································································
+<< RESPONSE [CALL #9 — FINAL SYNTHESIZER]  @ 15:18:10.364
+······································································
+    1 | ## Final Report: Proof-Based Trending Topics Today for an Instagram Reel in Telugu
+    2 | 
+    3 | Below is a **clean, proof-backed shortlist** of topics that are visibly trending today and can be turned into Telugu Instagram Reels.
+    4 | 
+    5 | ---
+    6 | 
+    7 | ## 1) What is actually verified as trending today
+    8 | 
+    9 | ### Topic 1: **Iran oil sanctions waiver / impact on India fuel prices**
+   10 | **Why this is strongly verified**
+   11 | This topic appears in **Google News India Top Stories** with multiple major publishers covering the same story within the last few hours.
+   12 | 
+   13 | **Proof source**
+   14 | - Google News India Top Stories:  
+   15 |   https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+   16 | 
+   17 | **Evidence seen**
+   18 | - “US lifts sanctions on Iranian oil to ease supply pressure” — NDTV
+   19 | - “More Indian Refiners Look To Buy Iranian Oil As US Waives Sanctions: Report” — BBC — **1 hour ago**
+   20 | - “It’s back to Iranian oil for India after US waiver, but Tehran throws a spanner” — India Today — **3 hours ago**
+   21 | - “US eases Iran oil sale sanctions, Brent holds steady at $112; Check petrol, diesel prices in India today” — The Indian Express — **18 minutes ago**
+   22 | 
+   23 | **Why this matters for a Telugu reel**
+   24 | - Directly connects to **petrol/diesel prices**
+   25 | - Easy to explain in **20–30 seconds**
+   26 | - Strong “How does this affect us?” angle for Telugu audience
+   27 | 
+   28 | ---
+   29 | 
+   30 | ### Topic 2: **Trump / Iran military developments**
+   31 | **Why this is strongly verified**
+   32 | This appears as a named topic cluster in **Google News India Top Stories**, which means it is currently receiving broad attention.
+   33 | 
+   34 | **Proof source**
+   35 | - Google News India Top Stories:  
+   36 |   https://news.google.com/topstories?hl=en-IN&gl=IN&ceid=IN:en
+   37 | 
+   38 | **Evidence seen**
+   39 | - Cluster label: **“Trump on Iran military”**
+   40 | - Headline under cluster:
+   41 |   - “Middle East crisis: Trump says US ‘close to meeting objectives’, opposes ceasefire with Iran” — The Times of India
+   42 | 
+   43 | **Why this matters for a Telugu reel**
+   44 | - Big curiosity factor
+   45 | - Good for a quick world-news explainer
+   46 | - Can be localized by explaining **impact on oil, markets, and India**
+   47 | 
+   48 | **Caution**
+   49 | - This is a conflict-related topic, so use **neutral wording**
+   50 | - Avoid sensational or war-glorifying framing
+   51 | 
+   52 | ---
+   53 | 
+   54 | ## 2) Trend-source freshness confirmation
+   55 | 
+   56 | These sources confirm that trend feeds are current today, though they do **not fully prove additional named topics** in the available evidence.
+   57 | 
+   58 | ### A. Google Trends India exists as a valid recency source
+   59 | **Source**
+   60 | - https://trends.google.com/trending?geo=IN
+   61 | 
+   62 | **Visible structure/evidence**
+   63 | - “Trending Now - Google Trends”
+   64 | - Filters shown:
+   65 |   - Past 4 hours
+   66 |   - Past 24 hours
+   67 |   - Past 48 hours
+   68 |   - Past 7 days
+   69 |   - Show active trends only
+   70 |   - Search volume
+   71 |   - Started
+   72 |   - Significant and recent trends
+   73 | 
+   74 | **Note**
+   75 | - The page structure was visible, but the actual topic list was not captured in the available output, so it cannot be used to prove specific additional trend names.
+   76 | 
+   77 | ### B. The Hindu national feed is fresh today
+   78 | **Source**
+   79 | - https://www.thehindu.com/news/national/feeder/default.rss
+   80 | 
+   81 | **Evidence**
+   82 | - Feed title visible:
+   83 |   - “India Latest News: Top National Headlines Today & Breaking News | The Hindu”
+   84 | - Timestamp visible:
+   85 |   - **Sat, 21 Mar 2026 15:07:29 +0530**
+   86 | 
+   87 | **Note**
+   88 | - Confirms freshness of the day’s news cycle, but not a specific trend topic by itself.
+   89 | 
+   90 | ---
+   91 | 
+   92 | ## 3) Most defensible trending topics today
+   93 | 
+   94 | Based on the evidence available, these are the **most safely provable topics**:
+   95 | 
+   96 | 1. **Iranian oil sanctions waiver and India fuel-price/economic impact**
+   97 | 2. **Trump / Iran military developments**
+   98 | 
+   99 | If you want strictly proof-backed topics only, these **2 are the strongest** from the gathered evidence.
+  100 | 
+  101 | ---
+  102 | 
+  103 | ## 4) Best Telugu Reel ideas from these trends
+  104 | 
+  105 | ## Best Reel Idea #1
+  106 | ### **“Iran oil malli vaste mana petrol rates taggutaya?”**
+  107 | **Why this is the best option**
+  108 | - Most relatable
+  109 | - Pocket-impact topic
+  110 | - Broad audience appeal
+  111 | - Safer and stronger than pure conflict content
+  112 | 
+  113 | **Telugu hook**
+  114 | > “US oka big decision teesukundi… idi mana petrol bill ni tagginche chance unda?”
+  115 | 
+  116 | **Short reel structure**
+  117 | 1. “US, Iran oil meeda konni sanctions ease chesindi.”
+  118 | 2. “Daani valla India refiners malli Iran nunchi oil konagalara ani discussion start ayyindi.”
+  119 | 3. “Oil supply perigithe global pressure konchem taggavachu.”
+  120 | 4. “Kaani immediate ga petrol rates padipothayi ani guarantee ledu.”
+  121 | 5. “Kani idi mana wallet meeda impact create cheyse topic.”
+  122 | 
+  123 | **Caption**
+  124 | > Iran oil issue valla India lo petrol/diesel prices meeda impact untunda? Simple ga explain chesa.
+  125 | 
+  126 | **Hashtags**
+  127 | #TeluguReels #TeluguNews #PetrolPrice #DieselPrice #IndiaNews #IranOil #FuelUpdate #TeluguExplainer #CurrentAffairs #ManaTelugu
+  128 | 
+  129 | ---
+  130 | 
+  131 | ## Best Reel Idea #2
+  132 | ### **“Trump-Iran issue enti? 30 seconds lo clear ga”**
+  133 | **Why this can work**
+  134 | - High curiosity
+  135 | - Feels urgent/current
+  136 | - Good for audience interested in global updates
+  137 | 
+  138 | **Telugu hook**
+  139 | > “Google News top stories lo Trump-Iran issue enduku full highlight lo undi?”
+  140 | 
+  141 | **Short reel structure**
+  142 | 1. “Middle East crisis already tense ga undi.”
+  143 | 2. “Ippudu Trump statements valla topic inka heat ayyindi.”
+  144 | 3. “Anduke global media motham ee development ni closely follow chesthundi.”
+  145 | 4. “Idi oil prices, markets, India discussions ni kuda affect cheyyachu.”
+  146 | 5. “So idi just foreign news kaadu—global impact story.”
+  147 | 
+  148 | **Caption**
+  149 | > Trump-Iran issue ni confusion lekunda simple Telugu lo breakdown chesa.
+  150 | 
+  151 | **Hashtags**
+  152 | #WorldNews #TrumpIran #TeluguNews #GlobalUpdate #MiddleEastCrisis #TeluguExplainer #BreakingNews #CurrentNews #TeluguReelIdeas
+  153 | 
+  154 | ---
+  155 | 
+  156 | ## 5) Best quick roundup format
+  157 | 
+  158 | If you want a **daily trend-style reel**, this is a strong option:
+  159 | 
+  160 | ### Reel title:
+  161 | **“Ivvala trending lo unna 2 biggest updates”**
+  162 | 
+  163 | **Hook**
+  164 | > “Ivvala full trend lo unna 2 news topics enti? 20 seconds lo cheptha.”
+  165 | 
+  166 | **Format**
+  167 | - Topic 1: Iran oil sanctions ease → India fuel discussion
+  168 | - Topic 2: Trump-Iran military developments → global tension and market watch
+  169 | - End line:
+  170 |   > “Rendu topics lo common point enti? Oil, markets, and India impact.”
+  171 | 
+  172 | **CTA**
+  173 | > “Ilaanti daily Telugu trend recap kavala? Follow avvu.”
+  174 | 
+  175 | ---
+  176 | 
+  177 | ## 6) Recommendation: What you should post today
+  178 | 
+  179 | ### Best choice to post:
+  180 | ## **Iran oil + petrol price impact reel**
+  181 | 
+  182 | **Reason**
+  183 | - Highest relevance to Telugu audience
+  184 | - More practical than political
+  185 | - Easier to understand
+  186 | - Better chance of shares/saves/comments
+  187 | 
+  188 | ### Best hook to use
+  189 | > **“Iran oil malli market lo vaste mana petrol rates taggutaya?”**
+  190 | 
+  191 | ### Best format
+  192 | - 25–35 seconds
+  193 | - Bold on-screen text
+  194 | - Petrol bunk / fuel meter visuals
+  195 | - End with a question for engagement:
+  196 |   > “Meeru anukuntunnara petrol rates meeda effect untundani?”
+  197 | 
+  198 | ---
+  199 | 
+  200 | ## 7) Important caution
+  201 | Because the available evidence directly proves only **2 concrete trending topics**, avoid claiming “Top 5 proven trends today” unless you gather more live screenshots or trend-list captures from Google Trends/YouTube/Instagram discovery pages.
+  202 | 
+  203 | So the most honest final takeaway is:
+  204 | 
+  205 | ## Proven trending topics today:
+  206 | 1. **Iran oil sanctions waiver and India fuel-price angle**
+  207 | 2. **Trump / Iran military developments**
+  208 | 
+  209 | ---
+  210 | 
+  211 | If you want, I can now turn **the best topic into a full Telugu reel script with voiceover, on-screen text, caption, and thumbnail line**.
+······································································
+  [OK]    [15:18:10.387] Orchestration complete in 106.22s
+
+======================================================================
+  LOG CLOSED : 2026-03-21 15:18:10
+======================================================================

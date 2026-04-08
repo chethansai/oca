@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8669/v1/responses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer dummy"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "oca/gpt-5.4"
+            },
+            {
+              "name": "input",
+              "value": "Hello"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "oca-proxy-request",
+      "name": "OCA Proxy - Chat1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.data || $input.first().json;\nconst text = typeof raw === 'string' ? raw : JSON.stringify(raw);\nconst lines = text.split('\\n').filter(l => l.startsWith('data: '));\n\nlet fullText = '';\nfor (const line of lines) {\n  const payload = line.replace('data: ', '').trim();\n  if (payload === '[DONE]') break;\n  try {\n    const chunk = JSON.parse(payload);\n    const content = chunk?.choices?.[0]?.delta?.content || '';\n    fullText += content;\n  } catch (e) {}\n}\n\nreturn [{ json: { response: fullText } }];"
+      },
+      "id": "parse-sse-response",
+      "name": "Parse SSE Stream",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "OCA Proxy - Chat1": {
+      "main": [[{ "node": "Parse SSE Stream", "type": "main", "index": 0 }]]
+    }
+  }
+}

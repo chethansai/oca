@@ -1,0 +1,1412 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  Started   : 2026-03-22 17:35:54
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_173554.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [17:35:54.279] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  [INFO]  [17:35:54.279] Max Depth : 4
+  [INFO]  [17:35:54.279] Max Agents: 20
+  [INFO]  [17:35:54.279] Model     : oca/gpt-5.4
+  [INFO]  [17:35:54.279] Started   : 17:35:54.279
+  [INFO]  [17:35:54.279] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:54.280] Role  : Planner
+  [INFO]  [17:35:54.280] Goal  : Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  [INFO]  [17:35:54.280] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [17:35:54.280] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:54.281] Model     : oca/gpt-5.4
+  [INFO]  [17:35:54.281] Stream    : True (always)
+  [INFO]  [17:35:54.281] Chars in  : 1349
+······································································
+>> PROMPT [CALL #1 — Planner @ depth 0]  @ 17:35:54.281
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | No prior context.
+   27 | 
+   28 | Now execute your goal: Break down this goal into sub-tasks and spawn the right agents: 
+   29 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+······································································
+  [INFO]  [17:36:08.195] Time taken: 13.91s
+  [INFO]  [17:36:08.195] Chunks    : 684
+  [INFO]  [17:36:08.195] Chars out : 3106
+······································································
+<< RESPONSE [CALL #1 — Planner @ depth 0]  @ 17:36:08.195
+······································································
+    1 | {
+    2 |   "thinking": "I should decompose the user’s request into concrete research and filtering tasks. The user wants Fiverr-based evidence, ideally via scraping, to identify a freelancer who can execute a low-maintenance, income-generating project within INR 50,000, with fast ROI and earnings from day 1. I cannot directly perform live scraping here, so I should spawn narrowly scoped agents: one to collect Fiverr gig data, one to evaluate business models against the constraints (low vigilance, day-1 monetization, fast ROI), and one to synthesize shortlist and budget fit. Since the requested end state requires external marketplace evidence, more work is needed before the goal is fully satisfied.",
+    3 |   "output": "Sub-tasks identified:\n1. Define the investment constraints precisely:\n   - Budget ceiling: INR 50,000\n   - Platform/source: Fiverr\n   - Evidence required: scraped gig/profile/service data\n   - Desired outcome: a freelancer who can build or set up a low-maintenance project\n   - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives\n\n2. Research Fiverr offerings that plausibly fit:\n   - Monetized websites/blogs with ads/affiliate setup\n   - Automated lead generation systems\n   - Print-on-demand / dropshipping store setup with automation\n   - YouTube automation channel setup\n   - Digital product funnel / faceless content system\n   - SEO-driven local lead gen sites\n   - AI chatbot/service arbitrage setup\n\n3. Scrape and collect evidence for relevant Fiverr gigs:\n   - Gig title\n   - Seller name / level / rating\n   - Price tiers in INR equivalent\n   - Delivery time\n   - Claimed monetization method\n   - Maintenance requirement\n   - Reviews indicating outcomes/results\n\n4. Score each candidate against user criteria:\n   - Fits within INR 50,000\n   - Requires minimal ongoing vigilance\n   - Can start monetization immediately or near-immediately\n   - Likely faster ROI\n   - Lower execution risk\n\n5. Produce a shortlist of freelancers and the best project type.\n\nAt this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Scraping Research Agent",
+    7 |       "goal": "Scrape Fiverr for gigs under INR 50,000 relevant to low-maintenance, income-generating projects; collect seller, pricing, delivery time, ratings, reviews, and claimed monetization details as evidence.",
+    8 |       "tools": ["task_decomposition", "agent_spawning"]
+    9 |     },
+   10 |     {
+   11 |       "role": "ROI Evaluation Agent",
+   12 |       "goal": "Analyze common Fiverr-deliverable business models for INR 50,000 budget and rank them by day-1 monetization potential, maintenance required, expected ROI speed, and risk.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "Shortlist Synthesis Agent",
+   17 |       "goal": "Using scraped Fiverr evidence and ROI analysis, identify the best freelancer or top 3 freelancers whose services fit the budget and best match fast-ROI, low-vigilance criteria.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     }
+   20 |   ],
+   21 |   "done": false
+   22 | }
+······································································
+  [INFO]  [17:36:08.197] Parsing JSON response from Planner...
+  [INFO]  [17:36:08.199] Raw response length: 3106 chars
+  [OK]    [17:36:08.199] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : I should decompose the user’s request into concrete research and filtering tasks. The user wants Fiverr-based evidence, ideally via scraping, to identify a freelancer who can execute a low-maintenance, income-generating project within INR 50,000, with fast ROI and earnings from day 1. I cannot direc
+     output   : Sub-tasks identified:
+1. Define the investment constraints precisely:
+   - Budget ceiling: INR 50,000
+   - Platform/source: Fiverr
+   - Evidence required: scraped gig/profile/service data
+   - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   - Performance preference
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [17:36:08.199] SPAWNING 3 NEW AGENT(S):
+       -> Role : Fiverr Scraping Research Agent
+          Goal : Scrape Fiverr for gigs under INR 50,000 relevant to low-maintenance, income-generating projects; collect seller, pricing, delivery time, ratings, reviews, and claimed monetization details as evidence.
+          Tools: ['task_decomposition', 'agent_spawning']
+       -> Role : ROI Evaluation Agent
+          Goal : Analyze common Fiverr-deliverable business models for INR 50,000 budget and rank them by day-1 monetization potential, maintenance required, expected ROI speed, and risk.
+          Tools: ['task_decomposition']
+       -> Role : Shortlist Synthesis Agent
+          Goal : Using scraped Fiverr evidence and ROI analysis, identify the best freelancer or top 3 freelancers whose services fit the budget and best match fast-ROI, low-vigilance criteria.
+          Tools: ['task_decomposition']
+  [OK]    [17:36:08.200] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [17:36:08.200] Agent [Planner] requested 3 child agent(s). Processing...
+  [INFO]  [17:36:08.200] Processing spawn 1/3: [Fiverr Scraping Research Agent]
+  [INFO]  [17:36:08.200] Instantiating agent #2: [Fiverr Scraping Research Agent] at depth 1
+  [INFO]  [17:36:08.200] Context built from last 1 agent output(s), 1440 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Fiverr Scraping Research Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:08.200] Role  : Fiverr Scraping Research Agent
+  [INFO]  [17:36:08.201] Goal  : Scrape Fiverr for gigs under INR 50,000 relevant to low-maintenance, income-generating projects; collect seller, pricing, delivery time, ratings, reviews, and claimed monetization details as evidence.
+  [INFO]  [17:36:08.201] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [17:36:08.201] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — Fiverr Scraping Research Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:08.201] Model     : oca/gpt-5.4
+  [INFO]  [17:36:08.202] Stream    : True (always)
+  [INFO]  [17:36:08.202] Chars in  : 2661
+······································································
+>> PROMPT [CALL #2 — Fiverr Scraping Research Agent @ depth 1]  @ 17:36:08.202
+······································································
+    1 | You are a Fiverr Scraping Research Agent.
+    2 | Your goal: Scrape Fiverr for gigs under INR 50,000 relevant to low-maintenance, income-generating projects; collect seller, pricing, delivery time, ratings, reviews, and claimed monetization details as evidence.
+    3 | Available tools (conceptual): task_decomposition, agent_spawning
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Sub-tasks identified:
+   25 | 1. Define the investment constraints precisely:
+   26 |    - Budget ceiling: INR 50,000
+   27 |    - Platform/source: Fiverr
+   28 |    - Evidence required: scraped gig/profile/service data
+   29 |    - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   30 |    - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives
+   31 | 
+   32 | 2. Research Fiverr offerings that plausibly fit:
+   33 |    - Monetized websites/blogs with ads/affiliate setup
+   34 |    - Automated lead generation systems
+   35 |    - Print-on-demand / dropshipping store setup with automation
+   36 |    - YouTube automation channel setup
+   37 |    - Digital product funnel / faceless content system
+   38 |    - SEO-driven local lead gen sites
+   39 |    - AI chatbot/service arbitrage setup
+   40 | 
+   41 | 3. Scrape and collect evidence for relevant Fiverr gigs:
+   42 |    - Gig title
+   43 |    - Seller name / level / rating
+   44 |    - Price tiers in INR equivalent
+   45 |    - Delivery time
+   46 |    - Claimed monetization method
+   47 |    - Maintenance requirement
+   48 |    - Reviews indicating outcomes/results
+   49 | 
+   50 | 4. Score each candidate against user criteria:
+   51 |    - Fits within INR 50,000
+   52 |    - Requires minimal ongoing vigilance
+   53 |    - Can start monetization immediately or near-immediately
+   54 |    - Likely faster ROI
+   55 |    - Lower execution risk
+   56 | 
+   57 | 5. Produce a shortlist of freelancers and the best project type.
+   58 | 
+   59 | At this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.
+   60 | 
+   61 | Now execute your goal: Scrape Fiverr for gigs under INR 50,000 relevant to low-maintenance, income-generating projects; collect seller, pricing, delivery time, ratings, reviews, and claimed monetization details as evidence.
+······································································
+  [INFO]  [17:36:19.957] Time taken: 11.75s
+  [INFO]  [17:36:19.958] Chunks    : 825
+  [INFO]  [17:36:19.958] Chars out : 3750
+······································································
+<< RESPONSE [CALL #2 — Fiverr Scraping Research Agent @ depth 1]  @ 17:36:19.959
+······································································
+    1 | {
+    2 |   "thinking": "I cannot actually access Fiverr or scrape live web pages from this environment, so I cannot truthfully provide scraped evidence such as current seller names, prices, ratings, reviews, or monetization claims. The task explicitly requires scraped Fiverr evidence, which is unavailable without browsing capability. To satisfy the goal, I should delegate narrowly scoped live-research tasks to agents that can gather current Fiverr listings across the most relevant low-maintenance income project categories under INR 50,000, then synthesize the evidence once they return.",
+    3 |   "output": "Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.\n\nTo complete the research properly, the following live-scrape subtasks should be executed on Fiverr:\n1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.\n2. Dropshipping / POD automation store setup gigs under INR 50,000.\n3. YouTube automation / faceless channel setup gigs under INR 50,000.\n4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.\n\nEach subtask should return for every qualifying gig:\n- Gig title\n- Gig URL\n- Seller name\n- Seller level/status\n- Rating\n- Review count\n- Price tier(s) in INR or converted to INR\n- Delivery time\n- Claimed monetization method\n- Claimed maintenance level/automation details\n- Review snippets that mention earnings, leads, traffic, monetization, or ROI\n- Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria\n\nOnce those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Monetized Site Research Agent",
+    7 |       "goal": "Scrape Fiverr for gigs under INR 50,000 offering monetized websites, blogs, AdSense-ready sites, affiliate websites, or niche sites; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning earnings/traffic/monetization.",
+    8 |       "tools": ["task_decomposition"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Fiverr Ecommerce Automation Research Agent",
+   12 |       "goal": "Scrape Fiverr for gigs under INR 50,000 offering dropshipping stores, print-on-demand stores, or ecommerce automation setups; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization model, automation/maintenance claims, and review evidence about sales/ROI.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "Fiverr YouTube Automation Research Agent",
+   17 |       "goal": "Scrape Fiverr for gigs under INR 50,000 offering YouTube automation channels, faceless channel setup, cash cow channel setup, or content monetization systems; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence related to views/earnings/AdSense.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     },
+   20 |     {
+   21 |       "role": "Fiverr Lead Gen and AI Automation Research Agent",
+   22 |       "goal": "Scrape Fiverr for gigs under INR 50,000 offering local lead generation sites, SEO lead-gen assets, AI chatbot agency setup, or automated service-arbitrage systems; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning leads/clients/revenue.",
+   23 |       "tools": ["task_decomposition"]
+   24 |     }
+   25 |   ],
+   26 |   "done": false
+   27 | }
+······································································
+  [INFO]  [17:36:19.964] Parsing JSON response from Fiverr Scraping Research Agent...
+  [INFO]  [17:36:19.964] Raw response length: 3750 chars
+  [OK]    [17:36:19.964] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Scraping Research Agent]:
+     thinking : I cannot actually access Fiverr or scrape live web pages from this environment, so I cannot truthfully provide scraped evidence such as current seller names, prices, ratings, reviews, or monetization claims. The task explicitly requires scraped Fiverr evidence, which is unavailable without browsing 
+     output   : Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+
+To complete the res
+     done     : False
+     spawn    : 4 agent(s)
+
+  [SPAWN] [17:36:19.965] SPAWNING 4 NEW AGENT(S):
+       -> Role : Fiverr Monetized Site Research Agent
+          Goal : Scrape Fiverr for gigs under INR 50,000 offering monetized websites, blogs, AdSense-ready sites, affiliate websites, or niche sites; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning earnings/traffic/monetization.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Ecommerce Automation Research Agent
+          Goal : Scrape Fiverr for gigs under INR 50,000 offering dropshipping stores, print-on-demand stores, or ecommerce automation setups; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization model, automation/maintenance claims, and review evidence about sales/ROI.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr YouTube Automation Research Agent
+          Goal : Scrape Fiverr for gigs under INR 50,000 offering YouTube automation channels, faceless channel setup, cash cow channel setup, or content monetization systems; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence related to views/earnings/AdSense.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Lead Gen and AI Automation Research Agent
+          Goal : Scrape Fiverr for gigs under INR 50,000 offering local lead generation sites, SEO lead-gen assets, AI chatbot agency setup, or automated service-arbitrage systems; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning leads/clients/revenue.
+          Tools: ['task_decomposition']
+  [OK]    [17:36:19.966] Agent #2 [Fiverr Scraping Research Agent] completed. Output stored.
+  [INFO]  [17:36:19.966] Agent [Fiverr Scraping Research Agent] requested 4 child agent(s). Processing...
+  [INFO]  [17:36:19.966] Processing spawn 1/4: [Fiverr Monetized Site Research Agent]
+  [INFO]  [17:36:19.966] Instantiating agent #3: [Fiverr Monetized Site Research Agent] at depth 2
+  [INFO]  [17:36:19.966] Context built from last 2 agent output(s), 2778 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Fiverr Monetized Site Research Agent  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:19.968] Role  : Fiverr Monetized Site Research Agent
+  [INFO]  [17:36:19.968] Goal  : Scrape Fiverr for gigs under INR 50,000 offering monetized websites, blogs, AdSense-ready sites, affiliate websites, or niche sites; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning earnings/traffic/monetization.
+  [INFO]  [17:36:19.968] Tools : ['task_decomposition']
+  [INFO]  [17:36:19.969] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Fiverr Monetized Site Research Agent @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:19.970] Model     : oca/gpt-5.4
+  [INFO]  [17:36:19.970] Stream    : True (always)
+  [INFO]  [17:36:19.971] Chars in  : 4221
+······································································
+>> PROMPT [CALL #3 — Fiverr Monetized Site Research Agent @ depth 2]  @ 17:36:19.971
+······································································
+    1 | You are a Fiverr Monetized Site Research Agent.
+    2 | Your goal: Scrape Fiverr for gigs under INR 50,000 offering monetized websites, blogs, AdSense-ready sites, affiliate websites, or niche sites; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning earnings/traffic/monetization.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Sub-tasks identified:
+   25 | 1. Define the investment constraints precisely:
+   26 |    - Budget ceiling: INR 50,000
+   27 |    - Platform/source: Fiverr
+   28 |    - Evidence required: scraped gig/profile/service data
+   29 |    - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   30 |    - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives
+   31 | 
+   32 | 2. Research Fiverr offerings that plausibly fit:
+   33 |    - Monetized websites/blogs with ads/affiliate setup
+   34 |    - Automated lead generation systems
+   35 |    - Print-on-demand / dropshipping store setup with automation
+   36 |    - YouTube automation channel setup
+   37 |    - Digital product funnel / faceless content system
+   38 |    - SEO-driven local lead gen sites
+   39 |    - AI chatbot/service arbitrage setup
+   40 | 
+   41 | 3. Scrape and collect evidence for relevant Fiverr gigs:
+   42 |    - Gig title
+   43 |    - Seller name / level / rating
+   44 |    - Price tiers in INR equivalent
+   45 |    - Delivery time
+   46 |    - Claimed monetization method
+   47 |    - Maintenance requirement
+   48 |    - Reviews indicating outcomes/results
+   49 | 
+   50 | 4. Score each candidate against user criteria:
+   51 |    - Fits within INR 50,000
+   52 |    - Requires minimal ongoing vigilance
+   53 |    - Can start monetization immediately or near-immediately
+   54 |    - Likely faster ROI
+   55 |    - Lower execution risk
+   56 | 
+   57 | 5. Produce a shortlist of freelancers and the best project type.
+   58 | 
+   59 | At this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.
+   60 | 
+   61 | [Fiverr Scraping Research Agent @ depth 1]: Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+   62 | 
+   63 | To complete the research properly, the following live-scrape subtasks should be executed on Fiverr:
+   64 | 1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.
+   65 | 2. Dropshipping / POD automation store setup gigs under INR 50,000.
+   66 | 3. YouTube automation / faceless channel setup gigs under INR 50,000.
+   67 | 4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.
+   68 | 
+   69 | Each subtask should return for every qualifying gig:
+   70 | - Gig title
+   71 | - Gig URL
+   72 | - Seller name
+   73 | - Seller level/status
+   74 | - Rating
+   75 | - Review count
+   76 | - Price tier(s) in INR or converted to INR
+   77 | - Delivery time
+   78 | - Claimed monetization method
+   79 | - Claimed maintenance level/automation details
+   80 | - Review snippets that mention earnings, leads, traffic, monetization, or ROI
+   81 | - Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria
+   82 | 
+   83 | Once those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.
+   84 | 
+   85 | Now execute your goal: Scrape Fiverr for gigs under INR 50,000 offering monetized websites, blogs, AdSense-ready sites, affiliate websites, or niche sites; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization claims, maintenance claims, and review evidence mentioning earnings/traffic/monetization.
+······································································
+  [INFO]  [17:36:34.458] Time taken: 14.48s
+  [INFO]  [17:36:34.459] Chunks    : 664
+  [INFO]  [17:36:34.460] Chars out : 3109
+······································································
+<< RESPONSE [CALL #3 — Fiverr Monetized Site Research Agent @ depth 2]  @ 17:36:34.461
+······································································
+    1 | {
+    2 |   "thinking": "I cannot truthfully claim to have scraped live Fiverr data because this environment has no web-browsing or scraping access and the prior context explicitly states live Fiverr scraping has not been completed. The requested fields require current external evidence from Fiverr listings and reviews. Therefore I should not fabricate gigs, URLs, sellers, prices, ratings, or review snippets. The correct action is to state the limitation clearly and spawn narrow agents only if more work is needed in a browsing-enabled environment. Since the specific goal is not fulfilled without live Fiverr evidence, done must be false.",
+    3 |   "output": "Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested scraped findings without risking fabrication.\n\nRequired live collection still needed for Fiverr gigs under INR 50,000 in these categories:\n- monetized websites\n- blogs\n- AdSense-ready sites\n- affiliate websites\n- niche sites\n\nFor each qualifying gig, the live scraper should capture:\n- title\n- URL\n- seller name\n- seller level/status\n- rating\n- review count\n- pricing/tier(s) under INR 50,000\n- delivery time\n- monetization claims\n- maintenance/automation claims\n- review evidence mentioning earnings, traffic, monetization, AdSense, affiliate income, ROI, or results\n\nSuggested Fiverr search queries for the live run:\n- monetized website\n- adsense ready website\n- affiliate website\n- niche site\n- blog with adsense\n- turnkey affiliate blog\n- amazon affiliate website\n- passive income website\n\nRecommended filtering during live scrape:\n- price ceiling equivalent to INR 50,000\n- relevant service categories only\n- exclude pure SEO-only gigs unless they include site build/setup\n- prioritize gigs with visible reviews and detailed scope\n\nExpected output schema for the live scraping pass:\n- Gig Title\n- Gig URL\n- Seller\n- Seller Level\n- Rating\n- Review Count\n- Price / Packages\n- Delivery Time\n- Monetization Claim\n- Maintenance Claim\n- Review Evidence\n- Fit Notes\n\nNo trustworthy gig-level findings can be provided yet without the actual Fiverr pages.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Monetized Site Search Agent",
+    7 |       "goal": "Use live web access on Fiverr to find gigs under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites and collect listing-level fields: title, URL, seller, level, rating, review count, pricing, and delivery time.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     },
+   12 |     {
+   13 |       "role": "Fiverr Review Evidence Agent",
+   14 |       "goal": "Open each shortlisted Fiverr gig and extract seller claims plus review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.",
+   15 |       "tools": [
+   16 |         "task_decomposition"
+   17 |       ]
+   18 |     }
+   19 |   ],
+   20 |   "done": false
+   21 | }
+······································································
+  [INFO]  [17:36:34.467] Parsing JSON response from Fiverr Monetized Site Research Agent...
+  [INFO]  [17:36:34.467] Raw response length: 3109 chars
+  [OK]    [17:36:34.469] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Monetized Site Research Agent]:
+     thinking : I cannot truthfully claim to have scraped live Fiverr data because this environment has no web-browsing or scraping access and the prior context explicitly states live Fiverr scraping has not been completed. The requested fields require current external evidence from Fiverr listings and reviews. The
+     output   : Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested 
+     done     : False
+     spawn    : 2 agent(s)
+
+  [SPAWN] [17:36:34.470] SPAWNING 2 NEW AGENT(S):
+       -> Role : Fiverr Monetized Site Search Agent
+          Goal : Use live web access on Fiverr to find gigs under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites and collect listing-level fields: title, URL, seller, level, rating, review count, pricing, and delivery time.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Review Evidence Agent
+          Goal : Open each shortlisted Fiverr gig and extract seller claims plus review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+          Tools: ['task_decomposition']
+  [OK]    [17:36:34.471] Agent #3 [Fiverr Monetized Site Research Agent] completed. Output stored.
+  [INFO]  [17:36:34.471] Agent [Fiverr Monetized Site Research Agent] requested 2 child agent(s). Processing...
+  [INFO]  [17:36:34.471] Processing spawn 1/2: [Fiverr Monetized Site Search Agent]
+  [INFO]  [17:36:34.471] Instantiating agent #4: [Fiverr Monetized Site Search Agent] at depth 3
+  [INFO]  [17:36:34.471] Context built from last 3 agent output(s), 4481 chars
+
+══════════════════════════════════════════════════════════════════════
+        🤖 AGENT: Fiverr Monetized Site Search Agent  [depth=3]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:34.471] Role  : Fiverr Monetized Site Search Agent
+  [INFO]  [17:36:34.472] Goal  : Use live web access on Fiverr to find gigs under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites and collect listing-level fields: title, URL, seller, level, rating, review count, pricing, and delivery time.
+  [INFO]  [17:36:34.472] Tools : ['task_decomposition']
+  [INFO]  [17:36:34.472] Depth : 3
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Fiverr Monetized Site Search Agent @ depth 3
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:34.472] Model     : oca/gpt-5.4
+  [INFO]  [17:36:34.472] Stream    : True (always)
+  [INFO]  [17:36:34.472] Chars in  : 5804
+······································································
+>> PROMPT [CALL #4 — Fiverr Monetized Site Search Agent @ depth 3]  @ 17:36:34.472
+······································································
+    1 | You are a Fiverr Monetized Site Search Agent.
+    2 | Your goal: Use live web access on Fiverr to find gigs under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites and collect listing-level fields: title, URL, seller, level, rating, review count, pricing, and delivery time.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Sub-tasks identified:
+   25 | 1. Define the investment constraints precisely:
+   26 |    - Budget ceiling: INR 50,000
+   27 |    - Platform/source: Fiverr
+   28 |    - Evidence required: scraped gig/profile/service data
+   29 |    - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   30 |    - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives
+   31 | 
+   32 | 2. Research Fiverr offerings that plausibly fit:
+   33 |    - Monetized websites/blogs with ads/affiliate setup
+   34 |    - Automated lead generation systems
+   35 |    - Print-on-demand / dropshipping store setup with automation
+   36 |    - YouTube automation channel setup
+   37 |    - Digital product funnel / faceless content system
+   38 |    - SEO-driven local lead gen sites
+   39 |    - AI chatbot/service arbitrage setup
+   40 | 
+   41 | 3. Scrape and collect evidence for relevant Fiverr gigs:
+   42 |    - Gig title
+   43 |    - Seller name / level / rating
+   44 |    - Price tiers in INR equivalent
+   45 |    - Delivery time
+   46 |    - Claimed monetization method
+   47 |    - Maintenance requirement
+   48 |    - Reviews indicating outcomes/results
+   49 | 
+   50 | 4. Score each candidate against user criteria:
+   51 |    - Fits within INR 50,000
+   52 |    - Requires minimal ongoing vigilance
+   53 |    - Can start monetization immediately or near-immediately
+   54 |    - Likely faster ROI
+   55 |    - Lower execution risk
+   56 | 
+   57 | 5. Produce a shortlist of freelancers and the best project type.
+   58 | 
+   59 | At this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.
+   60 | 
+   61 | [Fiverr Scraping Research Agent @ depth 1]: Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+   62 | 
+   63 | To complete the research properly, the following live-scrape subtasks should be executed on Fiverr:
+   64 | 1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.
+   65 | 2. Dropshipping / POD automation store setup gigs under INR 50,000.
+   66 | 3. YouTube automation / faceless channel setup gigs under INR 50,000.
+   67 | 4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.
+   68 | 
+   69 | Each subtask should return for every qualifying gig:
+   70 | - Gig title
+   71 | - Gig URL
+   72 | - Seller name
+   73 | - Seller level/status
+   74 | - Rating
+   75 | - Review count
+   76 | - Price tier(s) in INR or converted to INR
+   77 | - Delivery time
+   78 | - Claimed monetization method
+   79 | - Claimed maintenance level/automation details
+   80 | - Review snippets that mention earnings, leads, traffic, monetization, or ROI
+   81 | - Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria
+   82 | 
+   83 | Once those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.
+   84 | 
+   85 | [Fiverr Monetized Site Research Agent @ depth 2]: Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested scraped findings without risking fabrication.
+   86 | 
+   87 | Required live collection still needed for Fiverr gigs under INR 50,000 in these categories:
+   88 | - monetized websites
+   89 | - blogs
+   90 | - AdSense-ready sites
+   91 | - affiliate websites
+   92 | - niche sites
+   93 | 
+   94 | For each qualifying gig, the live scraper should capture:
+   95 | - title
+   96 | - URL
+   97 | - seller name
+   98 | - seller level/status
+   99 | - rating
+  100 | - review count
+  101 | - pricing/tier(s) under INR 50,000
+  102 | - delivery time
+  103 | - monetization claims
+  104 | - maintenance/automation claims
+  105 | - review evidence mentioning earnings, traffic, monetization, AdSense, affiliate income, ROI, or results
+  106 | 
+  107 | Suggested Fiverr search queries for the live run:
+  108 | - monetized website
+  109 | - adsense ready website
+  110 | - affiliate website
+  111 | - niche site
+  112 | - blog with adsense
+  113 | - turnkey affiliate blog
+  114 | - amazon affiliate website
+  115 | - passive income website
+  116 | 
+  117 | Recommended filtering during live scrape:
+  118 | - price ceiling equivalent to INR 50,000
+  119 | - relevant service categories only
+  120 | - exclude pure SEO-only gigs unless they include site build/setup
+  121 | - prioritize gigs with visible reviews and detailed scope
+  122 | 
+  123 | Expected output schema for the live scraping pass:
+  124 | - Gig Title
+  125 | - Gig URL
+  126 | - Seller
+  127 | - Seller Level
+  128 | - Rating
+  129 | - Review Count
+  130 | - Price / Packages
+  131 | - Delivery Time
+  132 | - Monetization Claim
+  133 | - Maintenance Claim
+  134 | - Review Evidence
+  135 | - Fit Notes
+  136 | 
+  137 | No trustworthy gig-level findings can be provided yet without the actual Fiverr pages.
+  138 | 
+  139 | Now execute your goal: Use live web access on Fiverr to find gigs under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites and collect listing-level fields: title, URL, seller, level, rating, review count, pricing, and delivery time.
+······································································
+  [INFO]  [17:36:40.469] Time taken: 5.99s
+  [INFO]  [17:36:40.470] Chunks    : 361
+  [INFO]  [17:36:40.470] Chars out : 1739
+······································································
+<< RESPONSE [CALL #4 — Fiverr Monetized Site Search Agent @ depth 3]  @ 17:36:40.471
+······································································
+    1 | {
+    2 |   "thinking": "I cannot actually use live web access from this environment, so I cannot truthfully scrape current Fiverr listings or provide verified live gig-level data without risking fabrication. The requested task specifically requires live Fiverr evidence, and the prior context already confirms that this environment lacks live browsing capability. Therefore I must report the limitation, avoid inventing listings, and indicate that the goal is not yet complete.",
+    3 |   "output": "Live Fiverr scraping could not be completed from this environment because no web access is available here. As a result, I cannot reliably provide current Fiverr gig listings under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites.\n\nRequested fields still need live collection from Fiverr search and gig pages:\n- title\n- URL\n- seller\n- level\n- rating\n- review count\n- pricing\n- delivery time\n\nRecommended Fiverr live search queries:\n- monetized website\n- adsense ready website\n- affiliate website\n- niche site\n- blog with adsense\n- amazon affiliate website\n- turnkey affiliate blog\n- passive income website\n\nRecommended live filters:\n- budget ceiling equivalent to INR 50,000\n- relevant website/blog/affiliate categories\n- exclude SEO-only gigs unless they include website build/setup\n- prioritize listings with visible ratings, review counts, package pricing, and delivery windows\n\nExpected output format for the live pass:\n- Gig Title\n- Gig URL\n- Seller\n- Seller Level\n- Rating\n- Review Count\n- Pricing / Packages\n- Delivery Time\n\nAt present, no trustworthy listing-level findings can be provided without actual live Fiverr access.",
+    4 |   "spawn": [],
+    5 |   "done": false
+    6 | }
+······································································
+  [INFO]  [17:36:40.474] Parsing JSON response from Fiverr Monetized Site Search Agent...
+  [INFO]  [17:36:40.474] Raw response length: 1739 chars
+  [OK]    [17:36:40.474] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Monetized Site Search Agent]:
+     thinking : I cannot actually use live web access from this environment, so I cannot truthfully scrape current Fiverr listings or provide verified live gig-level data without risking fabrication. The requested task specifically requires live Fiverr evidence, and the prior context already confirms that this envi
+     output   : Live Fiverr scraping could not be completed from this environment because no web access is available here. As a result, I cannot reliably provide current Fiverr gig listings under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites.
+
+Requested fields sti
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [17:36:40.475] Agent #4 [Fiverr Monetized Site Search Agent] completed. Output stored.
+  [INFO]  [17:36:40.475] Agent [Fiverr Monetized Site Search Agent] did not spawn any children.
+  [INFO]  [17:36:40.476] Processing spawn 2/2: [Fiverr Review Evidence Agent]
+  [INFO]  [17:36:40.476] Instantiating agent #5: [Fiverr Review Evidence Agent] at depth 3
+  [INFO]  [17:36:40.476] Context built from last 4 agent output(s), 5711 chars
+
+══════════════════════════════════════════════════════════════════════
+        🤖 AGENT: Fiverr Review Evidence Agent  [depth=3]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:40.477] Role  : Fiverr Review Evidence Agent
+  [INFO]  [17:36:40.477] Goal  : Open each shortlisted Fiverr gig and extract seller claims plus review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+  [INFO]  [17:36:40.478] Tools : ['task_decomposition']
+  [INFO]  [17:36:40.478] Depth : 3
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — Fiverr Review Evidence Agent @ depth 3
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:40.478] Model     : oca/gpt-5.4
+  [INFO]  [17:36:40.478] Stream    : True (always)
+  [INFO]  [17:36:40.478] Chars in  : 6898
+······································································
+>> PROMPT [CALL #5 — Fiverr Review Evidence Agent @ depth 3]  @ 17:36:40.479
+······································································
+    1 | You are a Fiverr Review Evidence Agent.
+    2 | Your goal: Open each shortlisted Fiverr gig and extract seller claims plus review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Sub-tasks identified:
+   25 | 1. Define the investment constraints precisely:
+   26 |    - Budget ceiling: INR 50,000
+   27 |    - Platform/source: Fiverr
+   28 |    - Evidence required: scraped gig/profile/service data
+   29 |    - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   30 |    - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives
+   31 | 
+   32 | 2. Research Fiverr offerings that plausibly fit:
+   33 |    - Monetized websites/blogs with ads/affiliate setup
+   34 |    - Automated lead generation systems
+   35 |    - Print-on-demand / dropshipping store setup with automation
+   36 |    - YouTube automation channel setup
+   37 |    - Digital product funnel / faceless content system
+   38 |    - SEO-driven local lead gen sites
+   39 |    - AI chatbot/service arbitrage setup
+   40 | 
+   41 | 3. Scrape and collect evidence for relevant Fiverr gigs:
+   42 |    - Gig title
+   43 |    - Seller name / level / rating
+   44 |    - Price tiers in INR equivalent
+   45 |    - Delivery time
+   46 |    - Claimed monetization method
+   47 |    - Maintenance requirement
+   48 |    - Reviews indicating outcomes/results
+   49 | 
+   50 | 4. Score each candidate against user criteria:
+   51 |    - Fits within INR 50,000
+   52 |    - Requires minimal ongoing vigilance
+   53 |    - Can start monetization immediately or near-immediately
+   54 |    - Likely faster ROI
+   55 |    - Lower execution risk
+   56 | 
+   57 | 5. Produce a shortlist of freelancers and the best project type.
+   58 | 
+   59 | At this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.
+   60 | 
+   61 | [Fiverr Scraping Research Agent @ depth 1]: Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+   62 | 
+   63 | To complete the research properly, the following live-scrape subtasks should be executed on Fiverr:
+   64 | 1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.
+   65 | 2. Dropshipping / POD automation store setup gigs under INR 50,000.
+   66 | 3. YouTube automation / faceless channel setup gigs under INR 50,000.
+   67 | 4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.
+   68 | 
+   69 | Each subtask should return for every qualifying gig:
+   70 | - Gig title
+   71 | - Gig URL
+   72 | - Seller name
+   73 | - Seller level/status
+   74 | - Rating
+   75 | - Review count
+   76 | - Price tier(s) in INR or converted to INR
+   77 | - Delivery time
+   78 | - Claimed monetization method
+   79 | - Claimed maintenance level/automation details
+   80 | - Review snippets that mention earnings, leads, traffic, monetization, or ROI
+   81 | - Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria
+   82 | 
+   83 | Once those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.
+   84 | 
+   85 | [Fiverr Monetized Site Research Agent @ depth 2]: Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested scraped findings without risking fabrication.
+   86 | 
+   87 | Required live collection still needed for Fiverr gigs under INR 50,000 in these categories:
+   88 | - monetized websites
+   89 | - blogs
+   90 | - AdSense-ready sites
+   91 | - affiliate websites
+   92 | - niche sites
+   93 | 
+   94 | For each qualifying gig, the live scraper should capture:
+   95 | - title
+   96 | - URL
+   97 | - seller name
+   98 | - seller level/status
+   99 | - rating
+  100 | - review count
+  101 | - pricing/tier(s) under INR 50,000
+  102 | - delivery time
+  103 | - monetization claims
+  104 | - maintenance/automation claims
+  105 | - review evidence mentioning earnings, traffic, monetization, AdSense, affiliate income, ROI, or results
+  106 | 
+  107 | Suggested Fiverr search queries for the live run:
+  108 | - monetized website
+  109 | - adsense ready website
+  110 | - affiliate website
+  111 | - niche site
+  112 | - blog with adsense
+  113 | - turnkey affiliate blog
+  114 | - amazon affiliate website
+  115 | - passive income website
+  116 | 
+  117 | Recommended filtering during live scrape:
+  118 | - price ceiling equivalent to INR 50,000
+  119 | - relevant service categories only
+  120 | - exclude pure SEO-only gigs unless they include site build/setup
+  121 | - prioritize gigs with visible reviews and detailed scope
+  122 | 
+  123 | Expected output schema for the live scraping pass:
+  124 | - Gig Title
+  125 | - Gig URL
+  126 | - Seller
+  127 | - Seller Level
+  128 | - Rating
+  129 | - Review Count
+  130 | - Price / Packages
+  131 | - Delivery Time
+  132 | - Monetization Claim
+  133 | - Maintenance Claim
+  134 | - Review Evidence
+  135 | - Fit Notes
+  136 | 
+  137 | No trustworthy gig-level findings can be provided yet without the actual Fiverr pages.
+  138 | 
+  139 | [Fiverr Monetized Site Search Agent @ depth 3]: Live Fiverr scraping could not be completed from this environment because no web access is available here. As a result, I cannot reliably provide current Fiverr gig listings under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites.
+  140 | 
+  141 | Requested fields still need live collection from Fiverr search and gig pages:
+  142 | - title
+  143 | - URL
+  144 | - seller
+  145 | - level
+  146 | - rating
+  147 | - review count
+  148 | - pricing
+  149 | - delivery time
+  150 | 
+  151 | Recommended Fiverr live search queries:
+  152 | - monetized website
+  153 | - adsense ready website
+  154 | - affiliate website
+  155 | - niche site
+  156 | - blog with adsense
+  157 | - amazon affiliate website
+  158 | - turnkey affiliate blog
+  159 | - passive income website
+  160 | 
+  161 | Recommended live filters:
+  162 | - budget ceiling equivalent to INR 50,000
+  163 | - relevant website/blog/affiliate categories
+  164 | - exclude SEO-only gigs unless they include website build/setup
+  165 | - prioritize listings with visible ratings, review counts, package pricing, and delivery windows
+  166 | 
+  167 | Expected output format for the live pass:
+  168 | - Gig Title
+  169 | - Gig URL
+  170 | - Seller
+  171 | - Seller Level
+  172 | - Rating
+  173 | - Review Count
+  174 | - Pricing / Packages
+  175 | - Delivery Time
+  176 | 
+  177 | At present, no trustworthy listing-level findings can be provided without actual live Fiverr access.
+  178 | 
+  179 | Now execute your goal: Open each shortlisted Fiverr gig and extract seller claims plus review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+······································································
+  [INFO]  [17:36:51.147] Time taken: 10.66s
+  [INFO]  [17:36:51.148] Chunks    : 593
+  [INFO]  [17:36:51.148] Chars out : 2640
+······································································
+<< RESPONSE [CALL #5 — Fiverr Review Evidence Agent @ depth 3]  @ 17:36:51.148
+······································································
+    1 | {
+    2 |   "thinking": "I cannot open shortlisted Fiverr gigs or extract seller claims/review snippets from this environment because there is no live web access and no shortlist of gig URLs was provided in the context. To avoid fabricating evidence, I must report the limitation clearly. The goal is not fully satisfied because the required gig-page review evidence has not been collected. The narrow next step is a live browser/scraping pass over the shortlisted gig URLs to capture seller claims and relevant review snippets.",
+    3 |   "output": "Status: unable to complete the requested extraction from current environment.\n\nWhat is missing:\n- The actual shortlisted Fiverr gig URLs/pages to open\n- Live access to Fiverr gig pages and reviews\n\nBecause of that, I cannot truthfully extract:\n- Seller claims about earnings, traffic, monetization, AdSense, affiliate setup, ROI, automation, or maintenance\n- Review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or low-maintenance/automation outcomes\n\nRequired live extraction for each shortlisted gig:\n1. Open gig page\n2. Capture seller claims from title/description/FAQ/package text:\n   - monetization method\n   - traffic claims\n   - AdSense/affiliate claims\n   - automation or low-maintenance claims\n   - delivery/setup scope\n3. Open reviews and extract verbatim snippets mentioning any of:\n   - earnings/revenue/profit/income\n   - traffic/visitors/ranking/leads\n   - monetization/AdSense/affiliate approvals or results\n   - ROI/payback/results after launch\n   - maintenance reduction/automation/time savings\n4. Return structured evidence per gig:\n   - Gig URL\n   - Gig title\n   - Seller name\n   - Seller level/status\n   - Seller claims\n   - Review snippets\n   - Relevance note\n\nSuggested evidence template for the live pass:\n- Gig URL:\n- Gig title:\n- Seller:\n- Seller level:\n- Seller claim excerpts:\n  - ...\n- Review evidence excerpts:\n  - \"...\"\n  - \"...\"\n- Signal tags:\n  - earnings | traffic | monetization | adsense | affiliate | roi | automation | maintenance\n- Assessment:\n  - strong / moderate / weak evidence\n\nIf the shortlisted gig URLs are provided, or a live web-capable agent is available, this can be completed accurately.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Gig Evidence Extractor",
+    7 |       "goal": "Open each shortlisted Fiverr gig URL and extract seller claims plus verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     }
+   12 |   ],
+   13 |   "done": false
+   14 | }
+······································································
+  [INFO]  [17:36:51.151] Parsing JSON response from Fiverr Review Evidence Agent...
+  [INFO]  [17:36:51.151] Raw response length: 2640 chars
+  [OK]    [17:36:51.151] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Review Evidence Agent]:
+     thinking : I cannot open shortlisted Fiverr gigs or extract seller claims/review snippets from this environment because there is no live web access and no shortlist of gig URLs was provided in the context. To avoid fabricating evidence, I must report the limitation clearly. The goal is not fully satisfied beca
+     output   : Status: unable to complete the requested extraction from current environment.
+
+What is missing:
+- The actual shortlisted Fiverr gig URLs/pages to open
+- Live access to Fiverr gig pages and reviews
+
+Because of that, I cannot truthfully extract:
+- Seller claims about earnings, traffic, monetization, A
+     done     : False
+     spawn    : 1 agent(s)
+
+  [SPAWN] [17:36:51.151] SPAWNING 1 NEW AGENT(S):
+       -> Role : Fiverr Gig Evidence Extractor
+          Goal : Open each shortlisted Fiverr gig URL and extract seller claims plus verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+          Tools: ['task_decomposition']
+  [OK]    [17:36:51.152] Agent #5 [Fiverr Review Evidence Agent] completed. Output stored.
+  [INFO]  [17:36:51.152] Agent [Fiverr Review Evidence Agent] requested 1 child agent(s). Processing...
+  [INFO]  [17:36:51.152] Processing spawn 1/1: [Fiverr Gig Evidence Extractor]
+  [INFO]  [17:36:51.152] Instantiating agent #6: [Fiverr Gig Evidence Extractor] at depth 4
+  [INFO]  [17:36:51.152] Context built from last 5 agent output(s), 7433 chars
+
+══════════════════════════════════════════════════════════════════════
+          🤖 AGENT: Fiverr Gig Evidence Extractor  [depth=4]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:51.152] Role  : Fiverr Gig Evidence Extractor
+  [INFO]  [17:36:51.152] Goal  : Open each shortlisted Fiverr gig URL and extract seller claims plus verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+  [INFO]  [17:36:51.152] Tools : ['task_decomposition']
+  [INFO]  [17:36:51.152] Depth : 4
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #6 — Fiverr Gig Evidence Extractor @ depth 4
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:51.153] Model     : oca/gpt-5.4
+  [INFO]  [17:36:51.153] Stream    : True (always)
+  [INFO]  [17:36:51.153] Chars in  : 8647
+······································································
+>> PROMPT [CALL #6 — Fiverr Gig Evidence Extractor @ depth 4]  @ 17:36:51.153
+······································································
+    1 | You are a Fiverr Gig Evidence Extractor.
+    2 | Your goal: Open each shortlisted Fiverr gig URL and extract seller claims plus verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Sub-tasks identified:
+   25 | 1. Define the investment constraints precisely:
+   26 |    - Budget ceiling: INR 50,000
+   27 |    - Platform/source: Fiverr
+   28 |    - Evidence required: scraped gig/profile/service data
+   29 |    - Desired outcome: a freelancer who can build or set up a low-maintenance project
+   30 |    - Performance preference: monetizable from day 1, fast ROI, higher ROI than slower alternatives
+   31 | 
+   32 | 2. Research Fiverr offerings that plausibly fit:
+   33 |    - Monetized websites/blogs with ads/affiliate setup
+   34 |    - Automated lead generation systems
+   35 |    - Print-on-demand / dropshipping store setup with automation
+   36 |    - YouTube automation channel setup
+   37 |    - Digital product funnel / faceless content system
+   38 |    - SEO-driven local lead gen sites
+   39 |    - AI chatbot/service arbitrage setup
+   40 | 
+   41 | 3. Scrape and collect evidence for relevant Fiverr gigs:
+   42 |    - Gig title
+   43 |    - Seller name / level / rating
+   44 |    - Price tiers in INR equivalent
+   45 |    - Delivery time
+   46 |    - Claimed monetization method
+   47 |    - Maintenance requirement
+   48 |    - Reviews indicating outcomes/results
+   49 | 
+   50 | 4. Score each candidate against user criteria:
+   51 |    - Fits within INR 50,000
+   52 |    - Requires minimal ongoing vigilance
+   53 |    - Can start monetization immediately or near-immediately
+   54 |    - Likely faster ROI
+   55 |    - Lower execution risk
+   56 | 
+   57 | 5. Produce a shortlist of freelancers and the best project type.
+   58 | 
+   59 | At this stage, the goal is not yet fully satisfied because external Fiverr evidence must be gathered and assessed.
+   60 | 
+   61 | [Fiverr Scraping Research Agent @ depth 1]: Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+   62 | 
+   63 | To complete the research properly, the following live-scrape subtasks should be executed on Fiverr:
+   64 | 1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.
+   65 | 2. Dropshipping / POD automation store setup gigs under INR 50,000.
+   66 | 3. YouTube automation / faceless channel setup gigs under INR 50,000.
+   67 | 4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.
+   68 | 
+   69 | Each subtask should return for every qualifying gig:
+   70 | - Gig title
+   71 | - Gig URL
+   72 | - Seller name
+   73 | - Seller level/status
+   74 | - Rating
+   75 | - Review count
+   76 | - Price tier(s) in INR or converted to INR
+   77 | - Delivery time
+   78 | - Claimed monetization method
+   79 | - Claimed maintenance level/automation details
+   80 | - Review snippets that mention earnings, leads, traffic, monetization, or ROI
+   81 | - Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria
+   82 | 
+   83 | Once those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.
+   84 | 
+   85 | [Fiverr Monetized Site Research Agent @ depth 2]: Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested scraped findings without risking fabrication.
+   86 | 
+   87 | Required live collection still needed for Fiverr gigs under INR 50,000 in these categories:
+   88 | - monetized websites
+   89 | - blogs
+   90 | - AdSense-ready sites
+   91 | - affiliate websites
+   92 | - niche sites
+   93 | 
+   94 | For each qualifying gig, the live scraper should capture:
+   95 | - title
+   96 | - URL
+   97 | - seller name
+   98 | - seller level/status
+   99 | - rating
+  100 | - review count
+  101 | - pricing/tier(s) under INR 50,000
+  102 | - delivery time
+  103 | - monetization claims
+  104 | - maintenance/automation claims
+  105 | - review evidence mentioning earnings, traffic, monetization, AdSense, affiliate income, ROI, or results
+  106 | 
+  107 | Suggested Fiverr search queries for the live run:
+  108 | - monetized website
+  109 | - adsense ready website
+  110 | - affiliate website
+  111 | - niche site
+  112 | - blog with adsense
+  113 | - turnkey affiliate blog
+  114 | - amazon affiliate website
+  115 | - passive income website
+  116 | 
+  117 | Recommended filtering during live scrape:
+  118 | - price ceiling equivalent to INR 50,000
+  119 | - relevant service categories only
+  120 | - exclude pure SEO-only gigs unless they include site build/setup
+  121 | - prioritize gigs with visible reviews and detailed scope
+  122 | 
+  123 | Expected output schema for the live scraping pass:
+  124 | - Gig Title
+  125 | - Gig URL
+  126 | - Seller
+  127 | - Seller Level
+  128 | - Rating
+  129 | - Review Count
+  130 | - Price / Packages
+  131 | - Delivery Time
+  132 | - Monetization Claim
+  133 | - Maintenance Claim
+  134 | - Review Evidence
+  135 | - Fit Notes
+  136 | 
+  137 | No trustworthy gig-level findings can be provided yet without the actual Fiverr pages.
+  138 | 
+  139 | [Fiverr Monetized Site Search Agent @ depth 3]: Live Fiverr scraping could not be completed from this environment because no web access is available here. As a result, I cannot reliably provide current Fiverr gig listings under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites.
+  140 | 
+  141 | Requested fields still need live collection from Fiverr search and gig pages:
+  142 | - title
+  143 | - URL
+  144 | - seller
+  145 | - level
+  146 | - rating
+  147 | - review count
+  148 | - pricing
+  149 | - delivery time
+  150 | 
+  151 | Recommended Fiverr live search queries:
+  152 | - monetized website
+  153 | - adsense ready website
+  154 | - affiliate website
+  155 | - niche site
+  156 | - blog with adsense
+  157 | - amazon affiliate website
+  158 | - turnkey affiliate blog
+  159 | - passive income website
+  160 | 
+  161 | Recommended live filters:
+  162 | - budget ceiling equivalent to INR 50,000
+  163 | - relevant website/blog/affiliate categories
+  164 | - exclude SEO-only gigs unless they include website build/setup
+  165 | - prioritize listings with visible ratings, review counts, package pricing, and delivery windows
+  166 | 
+  167 | Expected output format for the live pass:
+  168 | - Gig Title
+  169 | - Gig URL
+  170 | - Seller
+  171 | - Seller Level
+  172 | - Rating
+  173 | - Review Count
+  174 | - Pricing / Packages
+  175 | - Delivery Time
+  176 | 
+  177 | At present, no trustworthy listing-level findings can be provided without actual live Fiverr access.
+  178 | 
+  179 | [Fiverr Review Evidence Agent @ depth 3]: Status: unable to complete the requested extraction from current environment.
+  180 | 
+  181 | What is missing:
+  182 | - The actual shortlisted Fiverr gig URLs/pages to open
+  183 | - Live access to Fiverr gig pages and reviews
+  184 | 
+  185 | Because of that, I cannot truthfully extract:
+  186 | - Seller claims about earnings, traffic, monetization, AdSense, affiliate setup, ROI, automation, or maintenance
+  187 | - Review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or low-maintenance/automation outcomes
+  188 | 
+  189 | Required live extraction for each shortlisted gig:
+  190 | 1. Open gig page
+  191 | 2. Capture seller claims from title/description/FAQ/package text:
+  192 |    - monetization method
+  193 |    - traffic claims
+  194 |    - AdSense/affiliate claims
+  195 |    - automation or low-maintenance claims
+  196 |    - delivery/setup scope
+  197 | 3. Open reviews and extract verbatim snippets mentioning any of:
+  198 |    - earnings/revenue/profit/income
+  199 |    - traffic/visitors/ranking/leads
+  200 |    - monetization/AdSense/affiliate approvals or results
+  201 |    - ROI/payback/results after launch
+  202 |    - maintenance reduction/automation/time savings
+  203 | 4. Return structured evidence per gig:
+  204 |    - Gig URL
+  205 |    - Gig title
+  206 |    - Seller name
+  207 |    - Seller level/status
+  208 |    - Seller claims
+  209 |    - Review snippets
+  210 |    - Relevance note
+  211 | 
+  212 | Suggested evidence template for the live pass:
+  213 | - Gig URL:
+  214 | - Gig title:
+  215 | - Seller:
+  216 | - Seller level:
+  217 | - Seller claim excerpts:
+  218 |   - ...
+  219 | - Review evidence excerpts:
+  220 |   - "..."
+  221 |   - "..."
+  222 | - Signal tags:
+  223 |   - earnings | traffic | monetization | adsense | affiliate | roi | automation | maintenance
+  224 | - Assessment:
+  225 |   - strong / moderate / weak evidence
+  226 | 
+  227 | If the shortlisted gig URLs are provided, or a live web-capable agent is available, this can be completed accurately.
+  228 | 
+  229 | Now execute your goal: Open each shortlisted Fiverr gig URL and extract seller claims plus verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes.
+······································································
+  [INFO]  [17:36:58.644] Time taken: 7.47s
+  [INFO]  [17:36:58.644] Chunks    : 508
+  [INFO]  [17:36:58.644] Chars out : 2328
+······································································
+<< RESPONSE [CALL #6 — Fiverr Gig Evidence Extractor @ depth 4]  @ 17:36:58.645
+······································································
+    1 | {
+    2 |   "thinking": "I cannot execute the requested extraction because the shortlisted Fiverr gig URLs are not present in the provided context, and no live web access/tool is available in this environment to open Fiverr pages. To avoid fabricating seller claims or review snippets, I must report the missing prerequisites and request a web-capable agent or the actual URLs.",
+    3 |   "output": "Unable to complete the evidence extraction yet.\n\nBlocking issues:\n1. No shortlisted Fiverr gig URLs were provided in the context.\n2. No live web-access capability is available here to open Fiverr gig pages or reviews.\n\nBecause of this, I cannot truthfully extract:\n- seller claims from gig titles/descriptions/packages/FAQs\n- verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes\n\nWhat is needed to complete the task:\n- The exact shortlisted Fiverr gig URLs, or\n- A web-capable scraping agent that can open each Fiverr URL and collect page/review text\n\nRequired extraction format for each URL once accessible:\n- Gig URL\n- Gig title\n- Seller name\n- Seller level/status\n- Seller claim excerpts (verbatim or close paraphrase clearly marked)\n- Review snippets (verbatim) containing terms/results related to:\n  - earnings/revenue/income/profit\n  - traffic/visitors/rankings/leads\n  - monetization/AdSense/affiliate approval or results\n  - ROI/payback/results\n  - automation/maintenance/time-saving\n- Signal tags\n- Evidence strength assessment\n\nAt present, there are no trustworthy findings to return without the URLs and live page access.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Web-Capable Fiverr URL Collector",
+    7 |       "goal": "Provide the exact shortlisted Fiverr gig URLs that need evidence extraction, including only gigs relevant to low-maintenance monetizable projects under INR 50,000.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     },
+   12 |     {
+   13 |       "role": "Web-Capable Fiverr Evidence Extractor",
+   14 |       "goal": "Open each shortlisted Fiverr gig URL, extract seller monetization/automation claims, and collect verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance outcomes.",
+   15 |       "tools": [
+   16 |         "task_decomposition"
+   17 |       ]
+   18 |     }
+   19 |   ],
+   20 |   "done": false
+   21 | }
+······································································
+  [INFO]  [17:36:58.654] Parsing JSON response from Fiverr Gig Evidence Extractor...
+  [INFO]  [17:36:58.654] Raw response length: 2328 chars
+  [OK]    [17:36:58.655] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Gig Evidence Extractor]:
+     thinking : I cannot execute the requested extraction because the shortlisted Fiverr gig URLs are not present in the provided context, and no live web access/tool is available in this environment to open Fiverr pages. To avoid fabricating seller claims or review snippets, I must report the missing prerequisites
+     output   : Unable to complete the evidence extraction yet.
+
+Blocking issues:
+1. No shortlisted Fiverr gig URLs were provided in the context.
+2. No live web-access capability is available here to open Fiverr gig pages or reviews.
+
+Because of this, I cannot truthfully extract:
+- seller claims from gig titles/des
+     done     : False
+     spawn    : 2 agent(s)
+
+  [SPAWN] [17:36:58.658] SPAWNING 2 NEW AGENT(S):
+       -> Role : Web-Capable Fiverr URL Collector
+          Goal : Provide the exact shortlisted Fiverr gig URLs that need evidence extraction, including only gigs relevant to low-maintenance monetizable projects under INR 50,000.
+          Tools: ['task_decomposition']
+       -> Role : Web-Capable Fiverr Evidence Extractor
+          Goal : Open each shortlisted Fiverr gig URL, extract seller monetization/automation claims, and collect verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance outcomes.
+          Tools: ['task_decomposition']
+  [OK]    [17:36:58.661] Agent #6 [Fiverr Gig Evidence Extractor] completed. Output stored.
+  [INFO]  [17:36:58.661] Agent [Fiverr Gig Evidence Extractor] requested 2 child agent(s). Processing...
+  [INFO]  [17:36:58.663] Processing spawn 1/2: [Web-Capable Fiverr URL Collector]
+  [WARN]  [17:36:58.663] Max depth 4 reached for [Web-Capable Fiverr URL Collector]. Skipping.
+  [INFO]  [17:36:58.664] Processing spawn 2/2: [Web-Capable Fiverr Evidence Extractor]
+  [WARN]  [17:36:58.664] Max depth 4 reached for [Web-Capable Fiverr Evidence Extractor]. Skipping.
+  [INFO]  [17:36:58.665] Processing spawn 2/4: [Fiverr Ecommerce Automation Research Agent]
+  [INFO]  [17:36:58.666] Instantiating agent #7: [Fiverr Ecommerce Automation Research Agent] at depth 2
+  [INFO]  [17:36:58.667] Context built from last 5 agent output(s), 7252 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Fiverr Ecommerce Automation Research Agent  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:36:58.670] Role  : Fiverr Ecommerce Automation Research Agent
+  [INFO]  [17:36:58.670] Goal  : Scrape Fiverr for gigs under INR 50,000 offering dropshipping stores, print-on-demand stores, or ecommerce automation setups; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization model, automation/maintenance claims, and review evidence about sales/ROI.
+  [INFO]  [17:36:58.671] Tools : ['task_decomposition']
+  [INFO]  [17:36:58.672] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #7 — Fiverr Ecommerce Automation Research Agent @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:36:58.676] Model     : oca/gpt-5.4
+  [INFO]  [17:36:58.676] Stream    : True (always)
+  [INFO]  [17:36:58.677] Chars in  : 8657
+······································································
+>> PROMPT [CALL #7 — Fiverr Ecommerce Automation Research Agent @ depth 2]  @ 17:36:58.679
+······································································
+    1 | You are a Fiverr Ecommerce Automation Research Agent.
+    2 | Your goal: Scrape Fiverr for gigs under INR 50,000 offering dropshipping stores, print-on-demand stores, or ecommerce automation setups; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization model, automation/maintenance claims, and review evidence about sales/ROI.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Fiverr Scraping Research Agent @ depth 1]: Live Fiverr scraping has not been completed from this environment because no web access is available. Required evidence still missing: current gig URLs/listings, seller names, price tiers under INR 50,000, delivery times, ratings, review counts/snippets, and monetization claims.
+   25 | 
+   26 | To complete the research properly, the following live-scrape subtasks should be executed on Fiverr:
+   27 | 1. Monetized website/blog/AdSense + affiliate setup gigs under INR 50,000.
+   28 | 2. Dropshipping / POD automation store setup gigs under INR 50,000.
+   29 | 3. YouTube automation / faceless channel setup gigs under INR 50,000.
+   30 | 4. Lead-generation / local SEO / AI chatbot business setup gigs under INR 50,000.
+   31 | 
+   32 | Each subtask should return for every qualifying gig:
+   33 | - Gig title
+   34 | - Gig URL
+   35 | - Seller name
+   36 | - Seller level/status
+   37 | - Rating
+   38 | - Review count
+   39 | - Price tier(s) in INR or converted to INR
+   40 | - Delivery time
+   41 | - Claimed monetization method
+   42 | - Claimed maintenance level/automation details
+   43 | - Review snippets that mention earnings, leads, traffic, monetization, or ROI
+   44 | - Notes on whether the service plausibly fits low-maintenance, fast-monetization criteria
+   45 | 
+   46 | Once those results are gathered, I can rank the best Fiverr options and identify the strongest project type for low-maintenance income generation within the INR 50,000 budget.
+   47 | 
+   48 | [Fiverr Monetized Site Research Agent @ depth 2]: Unable to complete the Fiverr scrape from this environment because no live web access is available. I do not have current access to Fiverr search results, gig pages, seller profiles, pricing tiers, delivery times, ratings, review counts, or review text, so I cannot responsibly provide the requested scraped findings without risking fabrication.
+   49 | 
+   50 | Required live collection still needed for Fiverr gigs under INR 50,000 in these categories:
+   51 | - monetized websites
+   52 | - blogs
+   53 | - AdSense-ready sites
+   54 | - affiliate websites
+   55 | - niche sites
+   56 | 
+   57 | For each qualifying gig, the live scraper should capture:
+   58 | - title
+   59 | - URL
+   60 | - seller name
+   61 | - seller level/status
+   62 | - rating
+   63 | - review count
+   64 | - pricing/tier(s) under INR 50,000
+   65 | - delivery time
+   66 | - monetization claims
+   67 | - maintenance/automation claims
+   68 | - review evidence mentioning earnings, traffic, monetization, AdSense, affiliate income, ROI, or results
+   69 | 
+   70 | Suggested Fiverr search queries for the live run:
+   71 | - monetized website
+   72 | - adsense ready website
+   73 | - affiliate website
+   74 | - niche site
+   75 | - blog with adsense
+   76 | - turnkey affiliate blog
+   77 | - amazon affiliate website
+   78 | - passive income website
+   79 | 
+   80 | Recommended filtering during live scrape:
+   81 | - price ceiling equivalent to INR 50,000
+   82 | - relevant service categories only
+   83 | - exclude pure SEO-only gigs unless they include site build/setup
+   84 | - prioritize gigs with visible reviews and detailed scope
+   85 | 
+   86 | Expected output schema for the live scraping pass:
+   87 | - Gig Title
+   88 | - Gig URL
+   89 | - Seller
+   90 | - Seller Level
+   91 | - Rating
+   92 | - Review Count
+   93 | - Price / Packages
+   94 | - Delivery Time
+   95 | - Monetization Claim
+   96 | - Maintenance Claim
+   97 | - Review Evidence
+   98 | - Fit Notes
+   99 | 
+  100 | No trustworthy gig-level findings can be provided yet without the actual Fiverr pages.
+  101 | 
+  102 | [Fiverr Monetized Site Search Agent @ depth 3]: Live Fiverr scraping could not be completed from this environment because no web access is available here. As a result, I cannot reliably provide current Fiverr gig listings under INR 50,000 for monetized websites, AdSense-ready sites, affiliate websites, blogs, or niche sites.
+  103 | 
+  104 | Requested fields still need live collection from Fiverr search and gig pages:
+  105 | - title
+  106 | - URL
+  107 | - seller
+  108 | - level
+  109 | - rating
+  110 | - review count
+  111 | - pricing
+  112 | - delivery time
+  113 | 
+  114 | Recommended Fiverr live search queries:
+  115 | - monetized website
+  116 | - adsense ready website
+  117 | - affiliate website
+  118 | - niche site
+  119 | - blog with adsense
+  120 | - amazon affiliate website
+  121 | - turnkey affiliate blog
+  122 | - passive income website
+  123 | 
+  124 | Recommended live filters:
+  125 | - budget ceiling equivalent to INR 50,000
+  126 | - relevant website/blog/affiliate categories
+  127 | - exclude SEO-only gigs unless they include website build/setup
+  128 | - prioritize listings with visible ratings, review counts, package pricing, and delivery windows
+  129 | 
+  130 | Expected output format for the live pass:
+  131 | - Gig Title
+  132 | - Gig URL
+  133 | - Seller
+  134 | - Seller Level
+  135 | - Rating
+  136 | - Review Count
+  137 | - Pricing / Packages
+  138 | - Delivery Time
+  139 | 
+  140 | At present, no trustworthy listing-level findings can be provided without actual live Fiverr access.
+  141 | 
+  142 | [Fiverr Review Evidence Agent @ depth 3]: Status: unable to complete the requested extraction from current environment.
+  143 | 
+  144 | What is missing:
+  145 | - The actual shortlisted Fiverr gig URLs/pages to open
+  146 | - Live access to Fiverr gig pages and reviews
+  147 | 
+  148 | Because of that, I cannot truthfully extract:
+  149 | - Seller claims about earnings, traffic, monetization, AdSense, affiliate setup, ROI, automation, or maintenance
+  150 | - Review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or low-maintenance/automation outcomes
+  151 | 
+  152 | Required live extraction for each shortlisted gig:
+  153 | 1. Open gig page
+  154 | 2. Capture seller claims from title/description/FAQ/package text:
+  155 |    - monetization method
+  156 |    - traffic claims
+  157 |    - AdSense/affiliate claims
+  158 |    - automation or low-maintenance claims
+  159 |    - delivery/setup scope
+  160 | 3. Open reviews and extract verbatim snippets mentioning any of:
+  161 |    - earnings/revenue/profit/income
+  162 |    - traffic/visitors/ranking/leads
+  163 |    - monetization/AdSense/affiliate approvals or results
+  164 |    - ROI/payback/results after launch
+  165 |    - maintenance reduction/automation/time savings
+  166 | 4. Return structured evidence per gig:
+  167 |    - Gig URL
+  168 |    - Gig title
+  169 |    - Seller name
+  170 |    - Seller level/status
+  171 |    - Seller claims
+  172 |    - Review snippets
+  173 |    - Relevance note
+  174 | 
+  175 | Suggested evidence template for the live pass:
+  176 | - Gig URL:
+  177 | - Gig title:
+  178 | - Seller:
+  179 | - Seller level:
+  180 | - Seller claim excerpts:
+  181 |   - ...
+  182 | - Review evidence excerpts:
+  183 |   - "..."
+  184 |   - "..."
+  185 | - Signal tags:
+  186 |   - earnings | traffic | monetization | adsense | affiliate | roi | automation | maintenance
+  187 | - Assessment:
+  188 |   - strong / moderate / weak evidence
+  189 | 
+  190 | If the shortlisted gig URLs are provided, or a live web-capable agent is available, this can be completed accurately.
+  191 | 
+  192 | [Fiverr Gig Evidence Extractor @ depth 4]: Unable to complete the evidence extraction yet.
+  193 | 
+  194 | Blocking issues:
+  195 | 1. No shortlisted Fiverr gig URLs were provided in the context.
+  196 | 2. No live web-access capability is available here to open Fiverr gig pages or reviews.
+  197 | 
+  198 | Because of this, I cannot truthfully extract:
+  199 | - seller claims from gig titles/descriptions/packages/FAQs
+  200 | - verbatim review snippets mentioning earnings, traffic, monetization, AdSense, affiliate results, ROI, or maintenance/automation outcomes
+  201 | 
+  202 | What is needed to complete the task:
+  203 | - The exact shortlisted Fiverr gig URLs, or
+  204 | - A web-capable scraping agent that can open each Fiverr URL and collect page/review text
+  205 | 
+  206 | Required extraction format for each URL once accessible:
+  207 | - Gig URL
+  208 | - Gig title
+  209 | - Seller name
+  210 | - Seller level/status
+  211 | - Seller claim excerpts (verbatim or close paraphrase clearly marked)
+  212 | - Review snippets (verbatim) containing terms/results related to:
+  213 |   - earnings/revenue/income/profit
+  214 |   - traffic/visitors/rankings/leads
+  215 |   - monetization/AdSense/affiliate approval or results
+  216 |   - ROI/payback/results
+  217 |   - automation/maintenance/time-saving
+  218 | - Signal tags
+  219 | - Evidence strength assessment
+  220 | 
+  221 | At present, there are no trustworthy findings to return without the URLs and live page access.
+  222 | 
+  223 | Now execute your goal: Scrape Fiverr for gigs under INR 50,000 offering dropshipping stores, print-on-demand stores, or ecommerce automation setups; collect title, URL, seller, level, rating, review count, pricing, delivery time, monetization model, automation/maintenance claims, and review evidence about sales/ROI.
+······································································

@@ -1,0 +1,18 @@
+{
+    "type": "object",
+    "properties": {
+      "realm": {
+        "description": "API Realm.",
+        "type": "string"
+      },
+      "id": {
+        "description": "Extension Session ID.",
+        "type": "string"
+      },
+      "deviceToken": {
+        "description": "Extension Session Device Token.",
+        "type": "string"
+      }
+    }
+  }
+  

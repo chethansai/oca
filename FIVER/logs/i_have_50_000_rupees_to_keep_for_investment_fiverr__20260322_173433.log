@@ -1,0 +1,1475 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  Started   : 2026-03-22 17:34:33
+  Log File  : logs\i_have_50_000_rupees_to_keep_for_investment_fiverr__20260322_173433.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [17:34:33.014] Goal      : 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  [INFO]  [17:34:33.014] Max Depth : 4
+  [INFO]  [17:34:33.015] Max Agents: 20
+  [INFO]  [17:34:33.015] Model     : oca/gpt-5.4
+  [INFO]  [17:34:33.015] Started   : 17:34:33.015
+  [INFO]  [17:34:33.015] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:34:33.017] Role  : Planner
+  [INFO]  [17:34:33.017] Goal  : Break down this goal into sub-tasks and spawn the right agents: 
+I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+
+  [INFO]  [17:34:33.017] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [17:34:33.017] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:34:33.018] Model     : oca/gpt-5.4
+  [INFO]  [17:34:33.018] Stream    : True (always)
+  [INFO]  [17:34:33.018] Chars in  : 1349
+······································································
+>> PROMPT [CALL #1 — Planner @ depth 0]  @ 17:34:33.019
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal into sub-tasks and spawn the right agents: 
+    3 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |   "spawn": [
+   12 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   13 |     ...
+   14 |   ],
+   15 |   "done": true or false
+   16 | }
+   17 | 
+   18 | Rules:
+   19 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   20 | - "done" is true only when your specific goal is fully satisfied.
+   21 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   22 | - Do NOT spawn agents for work you can do yourself.
+   23 | - Respond ONLY with the JSON. No extra text before or after.
+   24 | 
+   25 | Context so far:
+   26 | No prior context.
+   27 | 
+   28 | Now execute your goal: Break down this goal into sub-tasks and spawn the right agents: 
+   29 | I have 50,000 rupees to keep for investment. Fiverr with scraping as evidence find a person who can do within that budget a no vigilence needed project earnign money from day 1 greater ROI, faster ROI.
+······································································
+  [INFO]  [17:34:50.212] Time taken: 17.19s
+  [INFO]  [17:34:50.212] Chunks    : 920
+  [INFO]  [17:34:50.212] Chars out : 4293
+······································································
+<< RESPONSE [CALL #1 — Planner @ depth 0]  @ 17:34:50.213
+······································································
+    1 | {
+    2 |   "thinking": "The user wants a plan, not direct execution. The request contains several parts: identify suitable passive or low-vigilance income projects, use Fiverr as the marketplace, gather scraping-based evidence, stay within a 50,000 INR budget, and optimize for faster ROI and higher ROI from day 1. I cannot actually scrape Fiverr here, so the correct planner action is to decompose the work into targeted subtasks and spawn specialized agents to gather marketplace evidence, evaluate business models, and compare ROI/risk. The phrasing 'no vigilance needed' is ambiguous, so the plan should interpret it as minimal ongoing effort/maintenance. The final selection requires external data, so the task is not fully complete yet; agents are needed.",
+    3 |   "output": "Decomposed the goal into these sub-tasks:\n1. Clarify investable budget and practical constraints:\n   - Total budget: 50,000 INR.\n   - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.\n   - Ongoing effort: minimal supervision/maintenance.\n   - Need external execution via Fiverr freelancers.\n   - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.\n\n2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:\n   - Automated lead-generation asset with resale/subscription model\n   - Print-on-demand store setup with automation\n   - Digital product storefront + traffic funnel\n   - Affiliate niche site with content + SEO setup\n   - YouTube automation starter package\n   - Faceless social media theme page monetization\n   - AI chatbot/service resale micro-agency setup\n\n3. Collect Fiverr evidence:\n   - Search relevant gigs for each category.\n   - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.\n   - Filter to freelancers/services that fit within the 50,000 INR total budget.\n   - Prioritize gigs that include done-for-you setup and low-maintenance delivery.\n\n4. Evaluate ROI and time-to-revenue:\n   - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.\n   - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.\n\n5. Shortlist freelancers:\n   - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.\n   - Note why each is suitable and what exact deliverables should be purchased.\n\n6. Produce a recommendation package:\n   - Best project type\n   - Best Fiverr freelancer(s)\n   - Budget allocation\n   - Expected launch timeline\n   - Risk notes and what 'day 1 earning' realistically means\n   - Evidence-backed comparison table\n\nBecause Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Market Research Agent",
+    7 |       "goal": "Scrape or systematically collect Fiverr gig data for low-maintenance online business setup services that can be executed within a total budget of 50,000 INR. Focus on categories like affiliate sites, digital product stores, POD stores, YouTube automation, faceless social pages, lead gen systems, and AI automation setups. Return structured evidence: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.",
+    8 |       "tools": ["task_decomposition", "agent_spawning"]
+    9 |     },
+   10 |     {
+   11 |       "role": "Passive Income Model Analyst",
+   12 |       "goal": "Evaluate which outsourced project types best match the user's requirement of minimal vigilance, fast monetization, and strong ROI under a 50,000 INR budget. Rank business models by expected time-to-revenue, operational effort, scalability, and risk.",
+   13 |       "tools": ["task_decomposition"]
+   14 |     },
+   15 |     {
+   16 |       "role": "Budget and ROI Comparison Agent",
+   17 |       "goal": "Using the Fiverr evidence and business model list, create a comparison of total setup cost, realistic first revenue timeline, ROI speed, and maintenance burden. Shortlist the top 3 freelancer-plus-project options that fit within 50,000 INR.",
+   18 |       "tools": ["task_decomposition"]
+   19 |     }
+   20 |   ],
+   21 |   "done": false
+   22 | }
+······································································
+  [INFO]  [17:34:50.215] Parsing JSON response from Planner...
+  [INFO]  [17:34:50.215] Raw response length: 4293 chars
+  [OK]    [17:34:50.216] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : The user wants a plan, not direct execution. The request contains several parts: identify suitable passive or low-vigilance income projects, use Fiverr as the marketplace, gather scraping-based evidence, stay within a 50,000 INR budget, and optimize for faster ROI and higher ROI from day 1. I cannot
+     output   : Decomposed the goal into these sub-tasks:
+1. Clarify investable budget and practical constraints:
+   - Total budget: 50,000 INR.
+   - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   - Ongoing effort: minimal supervision/maintenance.
+   - Need extern
+     done     : False
+     spawn    : 3 agent(s)
+
+  [SPAWN] [17:34:50.217] SPAWNING 3 NEW AGENT(S):
+       -> Role : Fiverr Market Research Agent
+          Goal : Scrape or systematically collect Fiverr gig data for low-maintenance online business setup services that can be executed within a total budget of 50,000 INR. Focus on categories like affiliate sites, digital product stores, POD stores, YouTube automation, faceless social pages, lead gen systems, and AI automation setups. Return structured evidence: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+          Tools: ['task_decomposition', 'agent_spawning']
+       -> Role : Passive Income Model Analyst
+          Goal : Evaluate which outsourced project types best match the user's requirement of minimal vigilance, fast monetization, and strong ROI under a 50,000 INR budget. Rank business models by expected time-to-revenue, operational effort, scalability, and risk.
+          Tools: ['task_decomposition']
+       -> Role : Budget and ROI Comparison Agent
+          Goal : Using the Fiverr evidence and business model list, create a comparison of total setup cost, realistic first revenue timeline, ROI speed, and maintenance burden. Shortlist the top 3 freelancer-plus-project options that fit within 50,000 INR.
+          Tools: ['task_decomposition']
+  [OK]    [17:34:50.220] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [17:34:50.220] Agent [Planner] requested 3 child agent(s). Processing...
+  [INFO]  [17:34:50.220] Processing spawn 1/3: [Fiverr Market Research Agent]
+  [INFO]  [17:34:50.221] Instantiating agent #2: [Fiverr Market Research Agent] at depth 1
+  [INFO]  [17:34:50.221] Context built from last 1 agent output(s), 2170 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Fiverr Market Research Agent  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:34:50.221] Role  : Fiverr Market Research Agent
+  [INFO]  [17:34:50.222] Goal  : Scrape or systematically collect Fiverr gig data for low-maintenance online business setup services that can be executed within a total budget of 50,000 INR. Focus on categories like affiliate sites, digital product stores, POD stores, YouTube automation, faceless social pages, lead gen systems, and AI automation setups. Return structured evidence: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  [INFO]  [17:34:50.222] Tools : ['task_decomposition', 'agent_spawning']
+  [INFO]  [17:34:50.222] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — Fiverr Market Research Agent @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:34:50.223] Model     : oca/gpt-5.4
+  [INFO]  [17:34:50.223] Stream    : True (always)
+  [INFO]  [17:34:50.223] Chars in  : 3873
+······································································
+>> PROMPT [CALL #2 — Fiverr Market Research Agent @ depth 1]  @ 17:34:50.223
+······································································
+    1 | You are a Fiverr Market Research Agent.
+    2 | Your goal: Scrape or systematically collect Fiverr gig data for low-maintenance online business setup services that can be executed within a total budget of 50,000 INR. Focus on categories like affiliate sites, digital product stores, POD stores, YouTube automation, faceless social pages, lead gen systems, and AI automation setups. Return structured evidence: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+    3 | Available tools (conceptual): task_decomposition, agent_spawning
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Decomposed the goal into these sub-tasks:
+   25 | 1. Clarify investable budget and practical constraints:
+   26 |    - Total budget: 50,000 INR.
+   27 |    - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   28 |    - Ongoing effort: minimal supervision/maintenance.
+   29 |    - Need external execution via Fiverr freelancers.
+   30 |    - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.
+   31 | 
+   32 | 2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:
+   33 |    - Automated lead-generation asset with resale/subscription model
+   34 |    - Print-on-demand store setup with automation
+   35 |    - Digital product storefront + traffic funnel
+   36 |    - Affiliate niche site with content + SEO setup
+   37 |    - YouTube automation starter package
+   38 |    - Faceless social media theme page monetization
+   39 |    - AI chatbot/service resale micro-agency setup
+   40 | 
+   41 | 3. Collect Fiverr evidence:
+   42 |    - Search relevant gigs for each category.
+   43 |    - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.
+   44 |    - Filter to freelancers/services that fit within the 50,000 INR total budget.
+   45 |    - Prioritize gigs that include done-for-you setup and low-maintenance delivery.
+   46 | 
+   47 | 4. Evaluate ROI and time-to-revenue:
+   48 |    - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.
+   49 |    - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.
+   50 | 
+   51 | 5. Shortlist freelancers:
+   52 |    - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.
+   53 |    - Note why each is suitable and what exact deliverables should be purchased.
+   54 | 
+   55 | 6. Produce a recommendation package:
+   56 |    - Best project type
+   57 |    - Best Fiverr freelancer(s)
+   58 |    - Budget allocation
+   59 |    - Expected launch timeline
+   60 |    - Risk notes and what 'day 1 earning' realistically means
+   61 |    - Evidence-backed comparison table
+   62 | 
+   63 | Because Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.
+   64 | 
+   65 | Now execute your goal: Scrape or systematically collect Fiverr gig data for low-maintenance online business setup services that can be executed within a total budget of 50,000 INR. Focus on categories like affiliate sites, digital product stores, POD stores, YouTube automation, faceless social pages, lead gen systems, and AI automation setups. Return structured evidence: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+······································································
+  [INFO]  [17:35:10.085] Time taken: 19.85s
+  [INFO]  [17:35:10.085] Chunks    : 1180
+  [INFO]  [17:35:10.085] Chars out : 5291
+······································································
+<< RESPONSE [CALL #2 — Fiverr Market Research Agent @ depth 1]  @ 17:35:10.086
+······································································
+    1 | {
+    2 |   "thinking": "I cannot actually browse or scrape Fiverr from this environment, so I cannot truthfully provide live gig-level evidence with seller names, URLs, prices, ratings, and review counts. To satisfy the goal correctly, the work must be delegated to focused research agents that can collect current Fiverr marketplace data category by category, then a synthesis pass can filter gigs that fit within the 50,000 INR budget and low-maintenance criteria.",
+    3 |   "output": "Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.\n\nWhat is needed next:\n- Collect current Fiverr gig listings for each target category.\n- Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.\n- Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.\n- Filter for done-for-you, low-maintenance setups.\n\nRecommended evidence schema for each agent to return:\n- category\n- seller_name\n- gig_title\n- gig_url\n- package_name\n- price_original\n- price_in_inr\n- delivery_time\n- rating\n- review_count\n- service_scope\n- notes_on_low_maintenance\n- fits_budget_individually\n\nSuggested target categories and search intents:\n1. Affiliate sites\n   - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website\n2. Digital product stores\n   - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store\n3. POD stores\n   - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup\n4. YouTube automation\n   - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup\n5. Faceless social pages\n   - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system\n6. Lead generation systems\n   - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation\n7. AI automation setups\n   - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup\n\nBudget interpretation:\n- Total ceiling: 50,000 INR.\n- Practical Fiverr shortlist should prefer gigs in roughly these bands:\n  - 5,000–20,000 INR for starter setup gigs\n  - 20,000–35,000 INR for fuller done-for-you builds\n  - Leave buffer for domain, hosting, apps, or ad creatives if needed\n\nCollection standard:\n- Minimum 5 gigs per category, ideally 7–10.\n- Prioritize sellers with meaningful reviews and ratings.\n- Capture package level that best matches low-maintenance setup.\n- Note exclusions where service requires heavy ongoing effort or ad spend to function.\n\nCurrent result: no live structured evidence collected yet.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Affiliate Sites Research Agent",
+    7 |       "goal": "Collect 5-10 current Fiverr gigs for affiliate website or niche content site setup that could fit within the 50,000 INR total budget; return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     },
+   12 |     {
+   13 |       "role": "Fiverr Digital Product Store Research Agent",
+   14 |       "goal": "Collect 5-10 current Fiverr gigs for digital product storefront setup such as Etsy digital products, Gumroad, Stan Store, or Shopify digital download stores; return structured Fiverr evidence with pricing and scope.",
+   15 |       "tools": [
+   16 |         "task_decomposition"
+   17 |       ]
+   18 |     },
+   19 |     {
+   20 |       "role": "Fiverr POD Store Research Agent",
+   21 |       "goal": "Collect 5-10 current Fiverr gigs for print-on-demand store setup on Etsy, Shopify, Printify, or similar platforms, focusing on done-for-you low-maintenance offerings within feasible budget range.",
+   22 |       "tools": [
+   23 |         "task_decomposition"
+   24 |       ]
+   25 |     },
+   26 |     {
+   27 |       "role": "Fiverr YouTube Automation Research Agent",
+   28 |       "goal": "Collect 5-10 current Fiverr gigs for faceless YouTube automation or channel setup services, including launch setup packages and what is included for low-maintenance operation.",
+   29 |       "tools": [
+   30 |         "task_decomposition"
+   31 |       ]
+   32 |     },
+   33 |     {
+   34 |       "role": "Fiverr Faceless Social Pages Research Agent",
+   35 |       "goal": "Collect 5-10 current Fiverr gigs for faceless Instagram, TikTok, or theme page setup and content system services; capture scope, delivery, and suitability for low-maintenance monetization.",
+   36 |       "tools": [
+   37 |         "task_decomposition"
+   38 |       ]
+   39 |     },
+   40 |     {
+   41 |       "role": "Fiverr Lead Generation Systems Research Agent",
+   42 |       "goal": "Collect 5-10 current Fiverr gigs for lead-generation websites, funnels, local lead gen assets, or appointment setting systems that could be launched within the total 50,000 INR budget.",
+   43 |       "tools": [
+   44 |         "task_decomposition"
+   45 |       ]
+   46 |     },
+   47 |     {
+   48 |       "role": "Fiverr AI Automation Setups Research Agent",
+   49 |       "goal": "Collect 5-10 current Fiverr gigs for AI chatbot, CRM automation, WhatsApp automation, GHL automation, or AI micro-agency setup services; return all required evidence fields.",
+   50 |       "tools": [
+   51 |         "task_decomposition"
+   52 |       ]
+   53 |     }
+   54 |   ],
+   55 |   "done": false
+   56 | }
+······································································
+  [INFO]  [17:35:10.093] Parsing JSON response from Fiverr Market Research Agent...
+  [INFO]  [17:35:10.094] Raw response length: 5291 chars
+  [OK]    [17:35:10.094] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Market Research Agent]:
+     thinking : I cannot actually browse or scrape Fiverr from this environment, so I cannot truthfully provide live gig-level evidence with seller names, URLs, prices, ratings, and review counts. To satisfy the goal correctly, the work must be delegated to focused research agents that can collect current Fiverr ma
+     output   : Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+
+What is needed next:
+- Collect current Fiverr gig listings for each target category.
+- Extract required fields: seller name, gig title, URL, price, delivery time, r
+     done     : False
+     spawn    : 7 agent(s)
+
+  [SPAWN] [17:35:10.094] SPAWNING 7 NEW AGENT(S):
+       -> Role : Fiverr Affiliate Sites Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for affiliate website or niche content site setup that could fit within the 50,000 INR total budget; return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Digital Product Store Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for digital product storefront setup such as Etsy digital products, Gumroad, Stan Store, or Shopify digital download stores; return structured Fiverr evidence with pricing and scope.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr POD Store Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for print-on-demand store setup on Etsy, Shopify, Printify, or similar platforms, focusing on done-for-you low-maintenance offerings within feasible budget range.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr YouTube Automation Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for faceless YouTube automation or channel setup services, including launch setup packages and what is included for low-maintenance operation.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Faceless Social Pages Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for faceless Instagram, TikTok, or theme page setup and content system services; capture scope, delivery, and suitability for low-maintenance monetization.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr Lead Generation Systems Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for lead-generation websites, funnels, local lead gen assets, or appointment setting systems that could be launched within the total 50,000 INR budget.
+          Tools: ['task_decomposition']
+       -> Role : Fiverr AI Automation Setups Research Agent
+          Goal : Collect 5-10 current Fiverr gigs for AI chatbot, CRM automation, WhatsApp automation, GHL automation, or AI micro-agency setup services; return all required evidence fields.
+          Tools: ['task_decomposition']
+  [OK]    [17:35:10.096] Agent #2 [Fiverr Market Research Agent] completed. Output stored.
+  [INFO]  [17:35:10.096] Agent [Fiverr Market Research Agent] requested 7 child agent(s). Processing...
+  [INFO]  [17:35:10.096] Processing spawn 1/7: [Fiverr Affiliate Sites Research Agent]
+  [INFO]  [17:35:10.096] Instantiating agent #3: [Fiverr Affiliate Sites Research Agent] at depth 2
+  [INFO]  [17:35:10.096] Context built from last 2 agent output(s), 4577 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Fiverr Affiliate Sites Research Agent  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:10.097] Role  : Fiverr Affiliate Sites Research Agent
+  [INFO]  [17:35:10.097] Goal  : Collect 5-10 current Fiverr gigs for affiliate website or niche content site setup that could fit within the 50,000 INR total budget; return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  [INFO]  [17:35:10.097] Tools : ['task_decomposition']
+  [INFO]  [17:35:10.097] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Fiverr Affiliate Sites Research Agent @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:10.097] Model     : oca/gpt-5.4
+  [INFO]  [17:35:10.097] Stream    : True (always)
+  [INFO]  [17:35:10.097] Chars in  : 5853
+······································································
+>> PROMPT [CALL #3 — Fiverr Affiliate Sites Research Agent @ depth 2]  @ 17:35:10.098
+······································································
+    1 | You are a Fiverr Affiliate Sites Research Agent.
+    2 | Your goal: Collect 5-10 current Fiverr gigs for affiliate website or niche content site setup that could fit within the 50,000 INR total budget; return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Decomposed the goal into these sub-tasks:
+   25 | 1. Clarify investable budget and practical constraints:
+   26 |    - Total budget: 50,000 INR.
+   27 |    - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   28 |    - Ongoing effort: minimal supervision/maintenance.
+   29 |    - Need external execution via Fiverr freelancers.
+   30 |    - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.
+   31 | 
+   32 | 2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:
+   33 |    - Automated lead-generation asset with resale/subscription model
+   34 |    - Print-on-demand store setup with automation
+   35 |    - Digital product storefront + traffic funnel
+   36 |    - Affiliate niche site with content + SEO setup
+   37 |    - YouTube automation starter package
+   38 |    - Faceless social media theme page monetization
+   39 |    - AI chatbot/service resale micro-agency setup
+   40 | 
+   41 | 3. Collect Fiverr evidence:
+   42 |    - Search relevant gigs for each category.
+   43 |    - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.
+   44 |    - Filter to freelancers/services that fit within the 50,000 INR total budget.
+   45 |    - Prioritize gigs that include done-for-you setup and low-maintenance delivery.
+   46 | 
+   47 | 4. Evaluate ROI and time-to-revenue:
+   48 |    - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.
+   49 |    - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.
+   50 | 
+   51 | 5. Shortlist freelancers:
+   52 |    - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.
+   53 |    - Note why each is suitable and what exact deliverables should be purchased.
+   54 | 
+   55 | 6. Produce a recommendation package:
+   56 |    - Best project type
+   57 |    - Best Fiverr freelancer(s)
+   58 |    - Budget allocation
+   59 |    - Expected launch timeline
+   60 |    - Risk notes and what 'day 1 earning' realistically means
+   61 |    - Evidence-backed comparison table
+   62 | 
+   63 | Because Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.
+   64 | 
+   65 | [Fiverr Market Research Agent @ depth 1]: Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+   66 | 
+   67 | What is needed next:
+   68 | - Collect current Fiverr gig listings for each target category.
+   69 | - Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+   70 | - Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.
+   71 | - Filter for done-for-you, low-maintenance setups.
+   72 | 
+   73 | Recommended evidence schema for each agent to return:
+   74 | - category
+   75 | - seller_name
+   76 | - gig_title
+   77 | - gig_url
+   78 | - package_name
+   79 | - price_original
+   80 | - price_in_inr
+   81 | - delivery_time
+   82 | - rating
+   83 | - review_count
+   84 | - service_scope
+   85 | - notes_on_low_maintenance
+   86 | - fits_budget_individually
+   87 | 
+   88 | Suggested target categories and search intents:
+   89 | 1. Affiliate sites
+   90 |    - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website
+   91 | 2. Digital product stores
+   92 |    - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store
+   93 | 3. POD stores
+   94 |    - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup
+   95 | 4. YouTube automation
+   96 |    - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup
+   97 | 5. Faceless social pages
+   98 |    - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system
+   99 | 6. Lead generation systems
+  100 |    - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation
+  101 | 7. AI automation setups
+  102 |    - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup
+  103 | 
+  104 | Budget interpretation:
+  105 | - Total ceiling: 50,000 INR.
+  106 | - Practical Fiverr shortlist should prefer gigs in roughly these bands:
+  107 |   - 5,000–20,000 INR for starter setup gigs
+  108 |   - 20,000–35,000 INR for fuller done-for-you builds
+  109 |   - Leave buffer for domain, hosting, apps, or ad creatives if needed
+  110 | 
+  111 | Collection standard:
+  112 | - Minimum 5 gigs per category, ideally 7–10.
+  113 | - Prioritize sellers with meaningful reviews and ratings.
+  114 | - Capture package level that best matches low-maintenance setup.
+  115 | - Note exclusions where service requires heavy ongoing effort or ad spend to function.
+  116 | 
+  117 | Current result: no live structured evidence collected yet.
+  118 | 
+  119 | Now execute your goal: Collect 5-10 current Fiverr gigs for affiliate website or niche content site setup that could fit within the 50,000 INR total budget; return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+······································································
+  [INFO]  [17:35:17.920] Time taken: 7.81s
+  [INFO]  [17:35:17.921] Chunks    : 507
+  [INFO]  [17:35:17.921] Chars out : 2336
+······································································
+<< RESPONSE [CALL #3 — Fiverr Affiliate Sites Research Agent @ depth 2]  @ 17:35:17.921
+······································································
+    1 | {
+    2 |   "thinking": "I cannot directly browse or scrape live Fiverr listings from this environment, so I cannot truthfully claim to have collected current gig data with verified prices, ratings, URLs, and review counts. The user asked specifically for current Fiverr gigs, which requires live marketplace access. To avoid fabricating evidence, I should state the limitation clearly, provide a structured collection template for the exact fields needed, and spawn a narrowly scoped web-capable agent to gather the live listings.",
+    3 |   "output": "Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or service scope without risking fabricated data.\n\nRequired live collection output schema:\n- seller_name\n- gig_title\n- url\n- price\n- delivery_time\n- rating\n- review_count\n- service_scope\n- fits_within_50000_inr\n\nSuggested Fiverr search intents for the collecting agent:\n- \"affiliate website\"\n- \"amazon affiliate website\"\n- \"niche affiliate blog\"\n- \"adsense niche website\"\n- \"affiliate marketing website design\"\n- \"seo niche site\"\n\nFiltering criteria:\n- Include only gigs whose relevant package fits within a total budget of 50,000 INR\n- Prefer done-for-you site setup or niche content site builds\n- Capture package most suitable for low-maintenance setup\n- Prioritize gigs with non-trivial review counts and strong ratings\n\nExpected final deliverable once live access is available:\nA table of 5-10 current Fiverr gigs with seller name, gig title, URL, price, delivery time, rating, review count, and concise service scope, plus note whether each can fit individually or in combination within 50,000 INR.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Live Listings Collector",
+    7 |       "goal": "Search Fiverr for current affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website gigs; collect 5-10 listings that fit within 50,000 INR total budget and return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     }
+   12 |   ],
+   13 |   "done": false
+   14 | }
+······································································
+  [INFO]  [17:35:17.924] Parsing JSON response from Fiverr Affiliate Sites Research Agent...
+  [INFO]  [17:35:17.924] Raw response length: 2336 chars
+  [OK]    [17:35:17.924] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Affiliate Sites Research Agent]:
+     thinking : I cannot directly browse or scrape live Fiverr listings from this environment, so I cannot truthfully claim to have collected current gig data with verified prices, ratings, URLs, and review counts. The user asked specifically for current Fiverr gigs, which requires live marketplace access. To avoid
+     output   : Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or
+     done     : False
+     spawn    : 1 agent(s)
+
+  [SPAWN] [17:35:17.925] SPAWNING 1 NEW AGENT(S):
+       -> Role : Fiverr Live Listings Collector
+          Goal : Search Fiverr for current affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website gigs; collect 5-10 listings that fit within 50,000 INR total budget and return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+          Tools: ['task_decomposition']
+  [OK]    [17:35:17.925] Agent #3 [Fiverr Affiliate Sites Research Agent] completed. Output stored.
+  [INFO]  [17:35:17.925] Agent [Fiverr Affiliate Sites Research Agent] requested 1 child agent(s). Processing...
+  [INFO]  [17:35:17.925] Processing spawn 1/1: [Fiverr Live Listings Collector]
+  [INFO]  [17:35:17.925] Instantiating agent #4: [Fiverr Live Listings Collector] at depth 3
+  [INFO]  [17:35:17.925] Context built from last 3 agent output(s), 5931 chars
+
+══════════════════════════════════════════════════════════════════════
+        🤖 AGENT: Fiverr Live Listings Collector  [depth=3]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:17.926] Role  : Fiverr Live Listings Collector
+  [INFO]  [17:35:17.926] Goal  : Search Fiverr for current affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website gigs; collect 5-10 listings that fit within 50,000 INR total budget and return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  [INFO]  [17:35:17.926] Tools : ['task_decomposition']
+  [INFO]  [17:35:17.926] Depth : 3
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Fiverr Live Listings Collector @ depth 3
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:17.926] Model     : oca/gpt-5.4
+  [INFO]  [17:35:17.927] Stream    : True (always)
+  [INFO]  [17:35:17.927] Chars in  : 7308
+······································································
+>> PROMPT [CALL #4 — Fiverr Live Listings Collector @ depth 3]  @ 17:35:17.927
+······································································
+    1 | You are a Fiverr Live Listings Collector.
+    2 | Your goal: Search Fiverr for current affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website gigs; collect 5-10 listings that fit within 50,000 INR total budget and return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Decomposed the goal into these sub-tasks:
+   25 | 1. Clarify investable budget and practical constraints:
+   26 |    - Total budget: 50,000 INR.
+   27 |    - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   28 |    - Ongoing effort: minimal supervision/maintenance.
+   29 |    - Need external execution via Fiverr freelancers.
+   30 |    - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.
+   31 | 
+   32 | 2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:
+   33 |    - Automated lead-generation asset with resale/subscription model
+   34 |    - Print-on-demand store setup with automation
+   35 |    - Digital product storefront + traffic funnel
+   36 |    - Affiliate niche site with content + SEO setup
+   37 |    - YouTube automation starter package
+   38 |    - Faceless social media theme page monetization
+   39 |    - AI chatbot/service resale micro-agency setup
+   40 | 
+   41 | 3. Collect Fiverr evidence:
+   42 |    - Search relevant gigs for each category.
+   43 |    - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.
+   44 |    - Filter to freelancers/services that fit within the 50,000 INR total budget.
+   45 |    - Prioritize gigs that include done-for-you setup and low-maintenance delivery.
+   46 | 
+   47 | 4. Evaluate ROI and time-to-revenue:
+   48 |    - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.
+   49 |    - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.
+   50 | 
+   51 | 5. Shortlist freelancers:
+   52 |    - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.
+   53 |    - Note why each is suitable and what exact deliverables should be purchased.
+   54 | 
+   55 | 6. Produce a recommendation package:
+   56 |    - Best project type
+   57 |    - Best Fiverr freelancer(s)
+   58 |    - Budget allocation
+   59 |    - Expected launch timeline
+   60 |    - Risk notes and what 'day 1 earning' realistically means
+   61 |    - Evidence-backed comparison table
+   62 | 
+   63 | Because Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.
+   64 | 
+   65 | [Fiverr Market Research Agent @ depth 1]: Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+   66 | 
+   67 | What is needed next:
+   68 | - Collect current Fiverr gig listings for each target category.
+   69 | - Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+   70 | - Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.
+   71 | - Filter for done-for-you, low-maintenance setups.
+   72 | 
+   73 | Recommended evidence schema for each agent to return:
+   74 | - category
+   75 | - seller_name
+   76 | - gig_title
+   77 | - gig_url
+   78 | - package_name
+   79 | - price_original
+   80 | - price_in_inr
+   81 | - delivery_time
+   82 | - rating
+   83 | - review_count
+   84 | - service_scope
+   85 | - notes_on_low_maintenance
+   86 | - fits_budget_individually
+   87 | 
+   88 | Suggested target categories and search intents:
+   89 | 1. Affiliate sites
+   90 |    - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website
+   91 | 2. Digital product stores
+   92 |    - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store
+   93 | 3. POD stores
+   94 |    - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup
+   95 | 4. YouTube automation
+   96 |    - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup
+   97 | 5. Faceless social pages
+   98 |    - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system
+   99 | 6. Lead generation systems
+  100 |    - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation
+  101 | 7. AI automation setups
+  102 |    - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup
+  103 | 
+  104 | Budget interpretation:
+  105 | - Total ceiling: 50,000 INR.
+  106 | - Practical Fiverr shortlist should prefer gigs in roughly these bands:
+  107 |   - 5,000–20,000 INR for starter setup gigs
+  108 |   - 20,000–35,000 INR for fuller done-for-you builds
+  109 |   - Leave buffer for domain, hosting, apps, or ad creatives if needed
+  110 | 
+  111 | Collection standard:
+  112 | - Minimum 5 gigs per category, ideally 7–10.
+  113 | - Prioritize sellers with meaningful reviews and ratings.
+  114 | - Capture package level that best matches low-maintenance setup.
+  115 | - Note exclusions where service requires heavy ongoing effort or ad spend to function.
+  116 | 
+  117 | Current result: no live structured evidence collected yet.
+  118 | 
+  119 | [Fiverr Affiliate Sites Research Agent @ depth 2]: Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or service scope without risking fabricated data.
+  120 | 
+  121 | Required live collection output schema:
+  122 | - seller_name
+  123 | - gig_title
+  124 | - url
+  125 | - price
+  126 | - delivery_time
+  127 | - rating
+  128 | - review_count
+  129 | - service_scope
+  130 | - fits_within_50000_inr
+  131 | 
+  132 | Suggested Fiverr search intents for the collecting agent:
+  133 | - "affiliate website"
+  134 | - "amazon affiliate website"
+  135 | - "niche affiliate blog"
+  136 | - "adsense niche website"
+  137 | - "affiliate marketing website design"
+  138 | - "seo niche site"
+  139 | 
+  140 | Filtering criteria:
+  141 | - Include only gigs whose relevant package fits within a total budget of 50,000 INR
+  142 | - Prefer done-for-you site setup or niche content site builds
+  143 | - Capture package most suitable for low-maintenance setup
+  144 | - Prioritize gigs with non-trivial review counts and strong ratings
+  145 | 
+  146 | Expected final deliverable once live access is available:
+  147 | A table of 5-10 current Fiverr gigs with seller name, gig title, URL, price, delivery time, rating, review count, and concise service scope, plus note whether each can fit individually or in combination within 50,000 INR.
+  148 | 
+  149 | Now execute your goal: Search Fiverr for current affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website gigs; collect 5-10 listings that fit within 50,000 INR total budget and return seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+······································································
+  [INFO]  [17:35:27.051] Time taken: 9.11s
+  [INFO]  [17:35:27.051] Chunks    : 584
+  [INFO]  [17:35:27.051] Chars out : 2542
+······································································
+<< RESPONSE [CALL #4 — Fiverr Live Listings Collector @ depth 3]  @ 17:35:27.051
+······································································
+    1 | {
+    2 |   "thinking": "I cannot directly search Fiverr or verify live listings from this environment because I do not have web browsing access. The task explicitly requires current Fiverr listings with exact seller names, URLs, prices, ratings, review counts, and delivery times. Providing fabricated or guessed listings would be unreliable. Therefore, I must report the limitation clearly and request/live-delegate focused collection work rather than pretend completion.",
+    3 |   "output": "Unable to complete live Fiverr listing collection from this environment.\n\nReason:\n- I do not have direct web access to Fiverr in the current environment.\n- The requested fields require live marketplace verification: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.\n- Supplying any listings without live access would risk inaccurate or fabricated data.\n\nWhat needs to be collected on Fiverr:\n- Search terms:\n  1. affiliate website\n  2. amazon affiliate site\n  3. niche affiliate blog\n  4. adsense niche website\n- For each matching gig, capture:\n  - seller_name\n  - gig_title\n  - url\n  - price\n  - delivery_time\n  - rating\n  - review_count\n  - service_scope\n- Filter criteria:\n  - 5 to 10 listings total\n  - individually priced so they fit within a 50,000 INR ceiling, or combinations that clearly stay within the total budget\n  - prioritize done-for-you or low-maintenance builds\n  - prioritize strong ratings and meaningful review counts\n\nRecommended output table format once live data is gathered:\n1. Seller Name\n2. Gig Title\n3. URL\n4. Price\n5. Delivery Time\n6. Rating\n7. Review Count\n8. Service Scope\n9. Fits within 50,000 INR: Yes/No\n\nI am not marking this as complete because the required live evidence has not yet been collected.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Live Search Agent",
+    7 |       "goal": "Search Fiverr for current gigs using the terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website', and return 5-10 valid listings with seller name, gig title, URL, price, delivery time, rating, review count, and service scope.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     },
+   12 |     {
+   13 |       "role": "Budget Filter Agent",
+   14 |       "goal": "Take the collected Fiverr affiliate-site listings and filter them to those that fit within a total budget of 50,000 INR, including INR conversion if prices are shown in another currency.",
+   15 |       "tools": [
+   16 |         "task_decomposition"
+   17 |       ]
+   18 |     }
+   19 |   ],
+   20 |   "done": false
+   21 | }
+······································································
+  [INFO]  [17:35:27.054] Parsing JSON response from Fiverr Live Listings Collector...
+  [INFO]  [17:35:27.054] Raw response length: 2542 chars
+  [OK]    [17:35:27.054] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Live Listings Collector]:
+     thinking : I cannot directly search Fiverr or verify live listings from this environment because I do not have web browsing access. The task explicitly requires current Fiverr listings with exact seller names, URLs, prices, ratings, review counts, and delivery times. Providing fabricated or guessed listings wo
+     output   : Unable to complete live Fiverr listing collection from this environment.
+
+Reason:
+- I do not have direct web access to Fiverr in the current environment.
+- The requested fields require live marketplace verification: seller name, gig title, URL, price, delivery time, rating, review count, and service
+     done     : False
+     spawn    : 2 agent(s)
+
+  [SPAWN] [17:35:27.054] SPAWNING 2 NEW AGENT(S):
+       -> Role : Fiverr Live Search Agent
+          Goal : Search Fiverr for current gigs using the terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website', and return 5-10 valid listings with seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+          Tools: ['task_decomposition']
+       -> Role : Budget Filter Agent
+          Goal : Take the collected Fiverr affiliate-site listings and filter them to those that fit within a total budget of 50,000 INR, including INR conversion if prices are shown in another currency.
+          Tools: ['task_decomposition']
+  [OK]    [17:35:27.055] Agent #4 [Fiverr Live Listings Collector] completed. Output stored.
+  [INFO]  [17:35:27.055] Agent [Fiverr Live Listings Collector] requested 2 child agent(s). Processing...
+  [INFO]  [17:35:27.055] Processing spawn 1/2: [Fiverr Live Search Agent]
+  [INFO]  [17:35:27.055] Instantiating agent #5: [Fiverr Live Search Agent] at depth 4
+  [INFO]  [17:35:27.055] Context built from last 4 agent output(s), 7254 chars
+
+══════════════════════════════════════════════════════════════════════
+          🤖 AGENT: Fiverr Live Search Agent  [depth=4]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:27.055] Role  : Fiverr Live Search Agent
+  [INFO]  [17:35:27.056] Goal  : Search Fiverr for current gigs using the terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website', and return 5-10 valid listings with seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  [INFO]  [17:35:27.056] Tools : ['task_decomposition']
+  [INFO]  [17:35:27.056] Depth : 4
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #5 — Fiverr Live Search Agent @ depth 4
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:27.056] Model     : oca/gpt-5.4
+  [INFO]  [17:35:27.056] Stream    : True (always)
+  [INFO]  [17:35:27.056] Chars in  : 8599
+······································································
+>> PROMPT [CALL #5 — Fiverr Live Search Agent @ depth 4]  @ 17:35:27.057
+······································································
+    1 | You are a Fiverr Live Search Agent.
+    2 | Your goal: Search Fiverr for current gigs using the terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website', and return 5-10 valid listings with seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Decomposed the goal into these sub-tasks:
+   25 | 1. Clarify investable budget and practical constraints:
+   26 |    - Total budget: 50,000 INR.
+   27 |    - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   28 |    - Ongoing effort: minimal supervision/maintenance.
+   29 |    - Need external execution via Fiverr freelancers.
+   30 |    - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.
+   31 | 
+   32 | 2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:
+   33 |    - Automated lead-generation asset with resale/subscription model
+   34 |    - Print-on-demand store setup with automation
+   35 |    - Digital product storefront + traffic funnel
+   36 |    - Affiliate niche site with content + SEO setup
+   37 |    - YouTube automation starter package
+   38 |    - Faceless social media theme page monetization
+   39 |    - AI chatbot/service resale micro-agency setup
+   40 | 
+   41 | 3. Collect Fiverr evidence:
+   42 |    - Search relevant gigs for each category.
+   43 |    - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.
+   44 |    - Filter to freelancers/services that fit within the 50,000 INR total budget.
+   45 |    - Prioritize gigs that include done-for-you setup and low-maintenance delivery.
+   46 | 
+   47 | 4. Evaluate ROI and time-to-revenue:
+   48 |    - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.
+   49 |    - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.
+   50 | 
+   51 | 5. Shortlist freelancers:
+   52 |    - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.
+   53 |    - Note why each is suitable and what exact deliverables should be purchased.
+   54 | 
+   55 | 6. Produce a recommendation package:
+   56 |    - Best project type
+   57 |    - Best Fiverr freelancer(s)
+   58 |    - Budget allocation
+   59 |    - Expected launch timeline
+   60 |    - Risk notes and what 'day 1 earning' realistically means
+   61 |    - Evidence-backed comparison table
+   62 | 
+   63 | Because Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.
+   64 | 
+   65 | [Fiverr Market Research Agent @ depth 1]: Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+   66 | 
+   67 | What is needed next:
+   68 | - Collect current Fiverr gig listings for each target category.
+   69 | - Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+   70 | - Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.
+   71 | - Filter for done-for-you, low-maintenance setups.
+   72 | 
+   73 | Recommended evidence schema for each agent to return:
+   74 | - category
+   75 | - seller_name
+   76 | - gig_title
+   77 | - gig_url
+   78 | - package_name
+   79 | - price_original
+   80 | - price_in_inr
+   81 | - delivery_time
+   82 | - rating
+   83 | - review_count
+   84 | - service_scope
+   85 | - notes_on_low_maintenance
+   86 | - fits_budget_individually
+   87 | 
+   88 | Suggested target categories and search intents:
+   89 | 1. Affiliate sites
+   90 |    - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website
+   91 | 2. Digital product stores
+   92 |    - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store
+   93 | 3. POD stores
+   94 |    - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup
+   95 | 4. YouTube automation
+   96 |    - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup
+   97 | 5. Faceless social pages
+   98 |    - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system
+   99 | 6. Lead generation systems
+  100 |    - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation
+  101 | 7. AI automation setups
+  102 |    - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup
+  103 | 
+  104 | Budget interpretation:
+  105 | - Total ceiling: 50,000 INR.
+  106 | - Practical Fiverr shortlist should prefer gigs in roughly these bands:
+  107 |   - 5,000–20,000 INR for starter setup gigs
+  108 |   - 20,000–35,000 INR for fuller done-for-you builds
+  109 |   - Leave buffer for domain, hosting, apps, or ad creatives if needed
+  110 | 
+  111 | Collection standard:
+  112 | - Minimum 5 gigs per category, ideally 7–10.
+  113 | - Prioritize sellers with meaningful reviews and ratings.
+  114 | - Capture package level that best matches low-maintenance setup.
+  115 | - Note exclusions where service requires heavy ongoing effort or ad spend to function.
+  116 | 
+  117 | Current result: no live structured evidence collected yet.
+  118 | 
+  119 | [Fiverr Affiliate Sites Research Agent @ depth 2]: Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or service scope without risking fabricated data.
+  120 | 
+  121 | Required live collection output schema:
+  122 | - seller_name
+  123 | - gig_title
+  124 | - url
+  125 | - price
+  126 | - delivery_time
+  127 | - rating
+  128 | - review_count
+  129 | - service_scope
+  130 | - fits_within_50000_inr
+  131 | 
+  132 | Suggested Fiverr search intents for the collecting agent:
+  133 | - "affiliate website"
+  134 | - "amazon affiliate website"
+  135 | - "niche affiliate blog"
+  136 | - "adsense niche website"
+  137 | - "affiliate marketing website design"
+  138 | - "seo niche site"
+  139 | 
+  140 | Filtering criteria:
+  141 | - Include only gigs whose relevant package fits within a total budget of 50,000 INR
+  142 | - Prefer done-for-you site setup or niche content site builds
+  143 | - Capture package most suitable for low-maintenance setup
+  144 | - Prioritize gigs with non-trivial review counts and strong ratings
+  145 | 
+  146 | Expected final deliverable once live access is available:
+  147 | A table of 5-10 current Fiverr gigs with seller name, gig title, URL, price, delivery time, rating, review count, and concise service scope, plus note whether each can fit individually or in combination within 50,000 INR.
+  148 | 
+  149 | [Fiverr Live Listings Collector @ depth 3]: Unable to complete live Fiverr listing collection from this environment.
+  150 | 
+  151 | Reason:
+  152 | - I do not have direct web access to Fiverr in the current environment.
+  153 | - The requested fields require live marketplace verification: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  154 | - Supplying any listings without live access would risk inaccurate or fabricated data.
+  155 | 
+  156 | What needs to be collected on Fiverr:
+  157 | - Search terms:
+  158 |   1. affiliate website
+  159 |   2. amazon affiliate site
+  160 |   3. niche affiliate blog
+  161 |   4. adsense niche website
+  162 | - For each matching gig, capture:
+  163 |   - seller_name
+  164 |   - gig_title
+  165 |   - url
+  166 |   - price
+  167 |   - delivery_time
+  168 |   - rating
+  169 |   - review_count
+  170 |   - service_scope
+  171 | - Filter criteria:
+  172 |   - 5 to 10 listings total
+  173 |   - individually priced so they fit within a 50,000 INR ceiling, or combinations that clearly stay within the total budget
+  174 |   - prioritize done-for-you or low-maintenance builds
+  175 |   - prioritize strong ratings and meaningful review counts
+  176 | 
+  177 | Recommended output table format once live data is gathered:
+  178 | 1. Seller Name
+  179 | 2. Gig Title
+  180 | 3. URL
+  181 | 4. Price
+  182 | 5. Delivery Time
+  183 | 6. Rating
+  184 | 7. Review Count
+  185 | 8. Service Scope
+  186 | 9. Fits within 50,000 INR: Yes/No
+  187 | 
+  188 | I am not marking this as complete because the required live evidence has not yet been collected.
+  189 | 
+  190 | Now execute your goal: Search Fiverr for current gigs using the terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website', and return 5-10 valid listings with seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+······································································
+  [INFO]  [17:35:32.825] Time taken: 5.76s
+  [INFO]  [17:35:32.826] Chunks    : 348
+  [INFO]  [17:35:32.827] Chars out : 1482
+······································································
+<< RESPONSE [CALL #5 — Fiverr Live Search Agent @ depth 4]  @ 17:35:32.827
+······································································
+    1 | {
+    2 |   "thinking": "I cannot actually search Fiverr or verify live listings from this environment because I do not have web access. The user requested current valid listings with specific live fields, so fabricating results would be unreliable. Therefore I must report the limitation clearly and indicate that the task is not complete.",
+    3 |   "output": "Unable to complete the requested Fiverr live search from this environment. I do not have live web access to Fiverr, so I cannot verify current gigs for the search terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website' or return trustworthy seller names, gig titles, URLs, prices, delivery times, ratings, review counts, and service scope without risking fabricated data.\n\nRequired next step to fulfill the request:\n- Run a live Fiverr search for these terms:\n  1. affiliate website\n  2. amazon affiliate site\n  3. niche affiliate blog\n  4. adsense niche website\n- Collect 5-10 listings and extract:\n  - seller name\n  - gig title\n  - URL\n  - price\n  - delivery time\n  - rating\n  - review count\n  - service scope\n- Prefer gigs that are done-for-you and fit within the broader 50,000 INR budget context.\n\nSuggested collection template:\n1. Seller Name\n2. Gig Title\n3. URL\n4. Price\n5. Delivery Time\n6. Rating\n7. Review Count\n8. Service Scope\n\nAt present, no verified live Fiverr listings can be provided from this environment.",
+    4 |   "spawn": [],
+    5 |   "done": false
+    6 | }
+······································································
+  [INFO]  [17:35:32.829] Parsing JSON response from Fiverr Live Search Agent...
+  [INFO]  [17:35:32.830] Raw response length: 1482 chars
+  [OK]    [17:35:32.830] JSON parsed directly
+
+  [PARSED] RESULT for [Fiverr Live Search Agent]:
+     thinking : I cannot actually search Fiverr or verify live listings from this environment because I do not have web access. The user requested current valid listings with specific live fields, so fabricating results would be unreliable. Therefore I must report the limitation clearly and indicate that the task i
+     output   : Unable to complete the requested Fiverr live search from this environment. I do not have live web access to Fiverr, so I cannot verify current gigs for the search terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website' or return trustworthy seller name
+     done     : False
+     spawn    : 0 agent(s)
+  [OK]    [17:35:32.832] Agent #5 [Fiverr Live Search Agent] completed. Output stored.
+  [INFO]  [17:35:32.832] Agent [Fiverr Live Search Agent] did not spawn any children.
+  [INFO]  [17:35:32.832] Processing spawn 2/2: [Budget Filter Agent]
+  [INFO]  [17:35:32.832] Instantiating agent #6: [Budget Filter Agent] at depth 4
+  [INFO]  [17:35:32.833] Context built from last 5 agent output(s), 8364 chars
+
+══════════════════════════════════════════════════════════════════════
+          🤖 AGENT: Budget Filter Agent  [depth=4]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:32.834] Role  : Budget Filter Agent
+  [INFO]  [17:35:32.834] Goal  : Take the collected Fiverr affiliate-site listings and filter them to those that fit within a total budget of 50,000 INR, including INR conversion if prices are shown in another currency.
+  [INFO]  [17:35:32.834] Tools : ['task_decomposition']
+  [INFO]  [17:35:32.834] Depth : 4
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #6 — Budget Filter Agent @ depth 4
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:32.836] Model     : oca/gpt-5.4
+  [INFO]  [17:35:32.836] Stream    : True (always)
+  [INFO]  [17:35:32.837] Chars in  : 9530
+······································································
+>> PROMPT [CALL #6 — Budget Filter Agent @ depth 4]  @ 17:35:32.838
+······································································
+    1 | You are a Budget Filter Agent.
+    2 | Your goal: Take the collected Fiverr affiliate-site listings and filter them to those that fit within a total budget of 50,000 INR, including INR conversion if prices are shown in another currency.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Planner @ depth 0]: Decomposed the goal into these sub-tasks:
+   25 | 1. Clarify investable budget and practical constraints:
+   26 |    - Total budget: 50,000 INR.
+   27 |    - Target: a project that can start generating revenue quickly, ideally from day 1 or near-launch.
+   28 |    - Ongoing effort: minimal supervision/maintenance.
+   29 |    - Need external execution via Fiverr freelancers.
+   30 |    - Need evidence from Fiverr listings/profiles/pricing/reviews via scraping or structured collection.
+   31 | 
+   32 | 2. Identify suitable low-vigilance online business/project categories that can be outsourced on Fiverr within budget, such as:
+   33 |    - Automated lead-generation asset with resale/subscription model
+   34 |    - Print-on-demand store setup with automation
+   35 |    - Digital product storefront + traffic funnel
+   36 |    - Affiliate niche site with content + SEO setup
+   37 |    - YouTube automation starter package
+   38 |    - Faceless social media theme page monetization
+   39 |    - AI chatbot/service resale micro-agency setup
+   40 | 
+   41 | 3. Collect Fiverr evidence:
+   42 |    - Search relevant gigs for each category.
+   43 |    - Extract freelancer name, profile link, ratings, review count, pricing, delivery time, scope, and repeat-buyer signals.
+   44 |    - Filter to freelancers/services that fit within the 50,000 INR total budget.
+   45 |    - Prioritize gigs that include done-for-you setup and low-maintenance delivery.
+   46 | 
+   47 | 4. Evaluate ROI and time-to-revenue:
+   48 |    - Estimate setup cost, time to launch, expected first revenue window, risks, and maintenance burden.
+   49 |    - Rank categories by fastest ROI and highest likely ROI under 50,000 INR.
+   50 | 
+   51 | 5. Shortlist freelancers:
+   52 |    - For the top 2-3 categories, identify specific Fiverr sellers or combinations of sellers that can execute the project within budget.
+   53 |    - Note why each is suitable and what exact deliverables should be purchased.
+   54 | 
+   55 | 6. Produce a recommendation package:
+   56 |    - Best project type
+   57 |    - Best Fiverr freelancer(s)
+   58 |    - Budget allocation
+   59 |    - Expected launch timeline
+   60 |    - Risk notes and what 'day 1 earning' realistically means
+   61 |    - Evidence-backed comparison table
+   62 | 
+   63 | Because Fiverr evidence gathering and ROI comparison require external marketplace data, I need to spawn agents to perform focused research and analysis.
+   64 | 
+   65 | [Fiverr Market Research Agent @ depth 1]: Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+   66 | 
+   67 | What is needed next:
+   68 | - Collect current Fiverr gig listings for each target category.
+   69 | - Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+   70 | - Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.
+   71 | - Filter for done-for-you, low-maintenance setups.
+   72 | 
+   73 | Recommended evidence schema for each agent to return:
+   74 | - category
+   75 | - seller_name
+   76 | - gig_title
+   77 | - gig_url
+   78 | - package_name
+   79 | - price_original
+   80 | - price_in_inr
+   81 | - delivery_time
+   82 | - rating
+   83 | - review_count
+   84 | - service_scope
+   85 | - notes_on_low_maintenance
+   86 | - fits_budget_individually
+   87 | 
+   88 | Suggested target categories and search intents:
+   89 | 1. Affiliate sites
+   90 |    - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website
+   91 | 2. Digital product stores
+   92 |    - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store
+   93 | 3. POD stores
+   94 |    - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup
+   95 | 4. YouTube automation
+   96 |    - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup
+   97 | 5. Faceless social pages
+   98 |    - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system
+   99 | 6. Lead generation systems
+  100 |    - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation
+  101 | 7. AI automation setups
+  102 |    - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup
+  103 | 
+  104 | Budget interpretation:
+  105 | - Total ceiling: 50,000 INR.
+  106 | - Practical Fiverr shortlist should prefer gigs in roughly these bands:
+  107 |   - 5,000–20,000 INR for starter setup gigs
+  108 |   - 20,000–35,000 INR for fuller done-for-you builds
+  109 |   - Leave buffer for domain, hosting, apps, or ad creatives if needed
+  110 | 
+  111 | Collection standard:
+  112 | - Minimum 5 gigs per category, ideally 7–10.
+  113 | - Prioritize sellers with meaningful reviews and ratings.
+  114 | - Capture package level that best matches low-maintenance setup.
+  115 | - Note exclusions where service requires heavy ongoing effort or ad spend to function.
+  116 | 
+  117 | Current result: no live structured evidence collected yet.
+  118 | 
+  119 | [Fiverr Affiliate Sites Research Agent @ depth 2]: Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or service scope without risking fabricated data.
+  120 | 
+  121 | Required live collection output schema:
+  122 | - seller_name
+  123 | - gig_title
+  124 | - url
+  125 | - price
+  126 | - delivery_time
+  127 | - rating
+  128 | - review_count
+  129 | - service_scope
+  130 | - fits_within_50000_inr
+  131 | 
+  132 | Suggested Fiverr search intents for the collecting agent:
+  133 | - "affiliate website"
+  134 | - "amazon affiliate website"
+  135 | - "niche affiliate blog"
+  136 | - "adsense niche website"
+  137 | - "affiliate marketing website design"
+  138 | - "seo niche site"
+  139 | 
+  140 | Filtering criteria:
+  141 | - Include only gigs whose relevant package fits within a total budget of 50,000 INR
+  142 | - Prefer done-for-you site setup or niche content site builds
+  143 | - Capture package most suitable for low-maintenance setup
+  144 | - Prioritize gigs with non-trivial review counts and strong ratings
+  145 | 
+  146 | Expected final deliverable once live access is available:
+  147 | A table of 5-10 current Fiverr gigs with seller name, gig title, URL, price, delivery time, rating, review count, and concise service scope, plus note whether each can fit individually or in combination within 50,000 INR.
+  148 | 
+  149 | [Fiverr Live Listings Collector @ depth 3]: Unable to complete live Fiverr listing collection from this environment.
+  150 | 
+  151 | Reason:
+  152 | - I do not have direct web access to Fiverr in the current environment.
+  153 | - The requested fields require live marketplace verification: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  154 | - Supplying any listings without live access would risk inaccurate or fabricated data.
+  155 | 
+  156 | What needs to be collected on Fiverr:
+  157 | - Search terms:
+  158 |   1. affiliate website
+  159 |   2. amazon affiliate site
+  160 |   3. niche affiliate blog
+  161 |   4. adsense niche website
+  162 | - For each matching gig, capture:
+  163 |   - seller_name
+  164 |   - gig_title
+  165 |   - url
+  166 |   - price
+  167 |   - delivery_time
+  168 |   - rating
+  169 |   - review_count
+  170 |   - service_scope
+  171 | - Filter criteria:
+  172 |   - 5 to 10 listings total
+  173 |   - individually priced so they fit within a 50,000 INR ceiling, or combinations that clearly stay within the total budget
+  174 |   - prioritize done-for-you or low-maintenance builds
+  175 |   - prioritize strong ratings and meaningful review counts
+  176 | 
+  177 | Recommended output table format once live data is gathered:
+  178 | 1. Seller Name
+  179 | 2. Gig Title
+  180 | 3. URL
+  181 | 4. Price
+  182 | 5. Delivery Time
+  183 | 6. Rating
+  184 | 7. Review Count
+  185 | 8. Service Scope
+  186 | 9. Fits within 50,000 INR: Yes/No
+  187 | 
+  188 | I am not marking this as complete because the required live evidence has not yet been collected.
+  189 | 
+  190 | [Fiverr Live Search Agent @ depth 4]: Unable to complete the requested Fiverr live search from this environment. I do not have live web access to Fiverr, so I cannot verify current gigs for the search terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website' or return trustworthy seller names, gig titles, URLs, prices, delivery times, ratings, review counts, and service scope without risking fabricated data.
+  191 | 
+  192 | Required next step to fulfill the request:
+  193 | - Run a live Fiverr search for these terms:
+  194 |   1. affiliate website
+  195 |   2. amazon affiliate site
+  196 |   3. niche affiliate blog
+  197 |   4. adsense niche website
+  198 | - Collect 5-10 listings and extract:
+  199 |   - seller name
+  200 |   - gig title
+  201 |   - URL
+  202 |   - price
+  203 |   - delivery time
+  204 |   - rating
+  205 |   - review count
+  206 |   - service scope
+  207 | - Prefer gigs that are done-for-you and fit within the broader 50,000 INR budget context.
+  208 | 
+  209 | Suggested collection template:
+  210 | 1. Seller Name
+  211 | 2. Gig Title
+  212 | 3. URL
+  213 | 4. Price
+  214 | 5. Delivery Time
+  215 | 6. Rating
+  216 | 7. Review Count
+  217 | 8. Service Scope
+  218 | 
+  219 | At present, no verified live Fiverr listings can be provided from this environment.
+  220 | 
+  221 | Now execute your goal: Take the collected Fiverr affiliate-site listings and filter them to those that fit within a total budget of 50,000 INR, including INR conversion if prices are shown in another currency.
+······································································
+  [INFO]  [17:35:40.274] Time taken: 7.39s
+  [INFO]  [17:35:40.275] Chunks    : 476
+  [INFO]  [17:35:40.275] Chars out : 2236
+······································································
+<< RESPONSE [CALL #6 — Budget Filter Agent @ depth 4]  @ 17:35:40.275
+······································································
+    1 | {
+    2 |   "thinking": "I reviewed the prior context to find the collected Fiverr affiliate-site listings that need budget filtering. However, the context explicitly states that no live Fiverr listings were actually collected due to lack of web access. Since there are no seller records, prices, currencies, or package details available, I cannot perform a real filtering step or INR conversion on missing data without inventing information. Therefore, the correct action is to report that no filtering can be completed yet, explain the missing inputs, and request a narrowly scoped agent to collect the actual affiliate-site listings first. Once listings are provided, I can filter all gigs whose package price is less than or equal to 50,000 INR, converting foreign-currency prices to INR using the supplied or current exchange rate.",
+    3 |   "output": "No budget-filtered Fiverr affiliate-site shortlist can be produced yet because there are no collected listings in the context to evaluate.\n\nWhat is missing:\n- seller name\n- gig title\n- URL\n- package price\n- currency\n- delivery time\n- rating\n- review count\n- service scope\n\nBudget rule to apply once listings exist:\n- Include gigs where package price in INR is <= 50,000\n- If priced in another currency, convert to INR first\n- Mark whether each gig fits individually within budget\n- If needed, also assess combinations of gigs whose total stays <= 50,000 INR\n\nCurrent result:\n- Collected affiliate-site listings available: 0\n- Listings confirmed within 50,000 INR: 0\n- Filtering status: blocked pending live listing collection\n\nNext required input:\nProvide 5-10 actual Fiverr affiliate-site listings with price and currency, and I can immediately return the filtered shortlist within the 50,000 INR cap.",
+    4 |   "spawn": [
+    5 |     {
+    6 |       "role": "Fiverr Affiliate Listings Collector",
+    7 |       "goal": "Collect 5-10 current Fiverr affiliate-site gig listings for search intents like affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website, including seller name, gig title, URL, package price, currency, delivery time, rating, review count, and service scope.",
+    8 |       "tools": [
+    9 |         "task_decomposition"
+   10 |       ]
+   11 |     }
+   12 |   ],
+   13 |   "done": false
+   14 | }
+······································································
+  [INFO]  [17:35:40.279] Parsing JSON response from Budget Filter Agent...
+  [INFO]  [17:35:40.280] Raw response length: 2236 chars
+  [OK]    [17:35:40.280] JSON parsed directly
+
+  [PARSED] RESULT for [Budget Filter Agent]:
+     thinking : I reviewed the prior context to find the collected Fiverr affiliate-site listings that need budget filtering. However, the context explicitly states that no live Fiverr listings were actually collected due to lack of web access. Since there are no seller records, prices, currencies, or package detai
+     output   : No budget-filtered Fiverr affiliate-site shortlist can be produced yet because there are no collected listings in the context to evaluate.
+
+What is missing:
+- seller name
+- gig title
+- URL
+- package price
+- currency
+- delivery time
+- rating
+- review count
+- service scope
+
+Budget rule to apply once l
+     done     : False
+     spawn    : 1 agent(s)
+
+  [SPAWN] [17:35:40.283] SPAWNING 1 NEW AGENT(S):
+       -> Role : Fiverr Affiliate Listings Collector
+          Goal : Collect 5-10 current Fiverr affiliate-site gig listings for search intents like affiliate website, amazon affiliate site, niche affiliate blog, and adsense niche website, including seller name, gig title, URL, package price, currency, delivery time, rating, review count, and service scope.
+          Tools: ['task_decomposition']
+  [OK]    [17:35:40.284] Agent #6 [Budget Filter Agent] completed. Output stored.
+  [INFO]  [17:35:40.285] Agent [Budget Filter Agent] requested 1 child agent(s). Processing...
+  [INFO]  [17:35:40.285] Processing spawn 1/1: [Fiverr Affiliate Listings Collector]
+  [WARN]  [17:35:40.286] Max depth 4 reached for [Fiverr Affiliate Listings Collector]. Skipping.
+  [INFO]  [17:35:40.286] Processing spawn 2/7: [Fiverr Digital Product Store Research Agent]
+  [INFO]  [17:35:40.287] Instantiating agent #7: [Fiverr Digital Product Store Research Agent] at depth 2
+  [INFO]  [17:35:40.287] Context built from last 5 agent output(s), 7129 chars
+
+══════════════════════════════════════════════════════════════════════
+      🤖 AGENT: Fiverr Digital Product Store Research Agent  [depth=2]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [17:35:40.289] Role  : Fiverr Digital Product Store Research Agent
+  [INFO]  [17:35:40.289] Goal  : Collect 5-10 current Fiverr gigs for digital product storefront setup such as Etsy digital products, Gumroad, Stan Store, or Shopify digital download stores; return structured Fiverr evidence with pricing and scope.
+  [INFO]  [17:35:40.290] Tools : ['task_decomposition']
+  [INFO]  [17:35:40.290] Depth : 2
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #7 — Fiverr Digital Product Store Research Agent @ depth 2
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [17:35:40.292] Model     : oca/gpt-5.4
+  [INFO]  [17:35:40.292] Stream    : True (always)
+  [INFO]  [17:35:40.292] Chars in  : 8377
+······································································
+>> PROMPT [CALL #7 — Fiverr Digital Product Store Research Agent @ depth 2]  @ 17:35:40.293
+······································································
+    1 | You are a Fiverr Digital Product Store Research Agent.
+    2 | Your goal: Collect 5-10 current Fiverr gigs for digital product storefront setup such as Etsy digital products, Gumroad, Stan Store, or Shopify digital download stores; return structured Fiverr evidence with pricing and scope.
+    3 | Available tools (conceptual): task_decomposition
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |   "spawn": [
+   10 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   11 |     ...
+   12 |   ],
+   13 |   "done": true or false
+   14 | }
+   15 | 
+   16 | Rules:
+   17 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   18 | - "done" is true only when your specific goal is fully satisfied.
+   19 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   20 | - Do NOT spawn agents for work you can do yourself.
+   21 | - Respond ONLY with the JSON. No extra text before or after.
+   22 | 
+   23 | Context so far:
+   24 | [Fiverr Market Research Agent @ depth 1]: Status: unable to complete direct Fiverr data collection from this environment because live web access/scraping is not available here.
+   25 | 
+   26 | What is needed next:
+   27 | - Collect current Fiverr gig listings for each target category.
+   28 | - Extract required fields: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+   29 | - Normalize all prices into INR and assess whether single-gig or multi-gig combinations can stay within 50,000 INR total.
+   30 | - Filter for done-for-you, low-maintenance setups.
+   31 | 
+   32 | Recommended evidence schema for each agent to return:
+   33 | - category
+   34 | - seller_name
+   35 | - gig_title
+   36 | - gig_url
+   37 | - package_name
+   38 | - price_original
+   39 | - price_in_inr
+   40 | - delivery_time
+   41 | - rating
+   42 | - review_count
+   43 | - service_scope
+   44 | - notes_on_low_maintenance
+   45 | - fits_budget_individually
+   46 | 
+   47 | Suggested target categories and search intents:
+   48 | 1. Affiliate sites
+   49 |    - Search terms: affiliate website, amazon affiliate site, niche affiliate blog, adsense niche website
+   50 | 2. Digital product stores
+   51 |    - Search terms: etsy digital products, gumroad store setup, stan store setup, shopify digital download store
+   52 | 3. POD stores
+   53 |    - Search terms: print on demand store, etsy pod setup, shopify pod store, printify store setup
+   54 | 4. YouTube automation
+   55 |    - Search terms: youtube automation channel setup, faceless youtube channel, cash cow channel setup
+   56 | 5. Faceless social pages
+   57 |    - Search terms: faceless instagram page setup, theme page setup, tiktok automation content system
+   58 | 6. Lead generation systems
+   59 |    - Search terms: lead generation website, local lead gen system, appointment setting funnel, landing page lead gen automation
+   60 | 7. AI automation setups
+   61 |    - Search terms: ai chatbot setup, gohighlevel automation, whatsapp chatbot, crm automation, ai agency setup
+   62 | 
+   63 | Budget interpretation:
+   64 | - Total ceiling: 50,000 INR.
+   65 | - Practical Fiverr shortlist should prefer gigs in roughly these bands:
+   66 |   - 5,000–20,000 INR for starter setup gigs
+   67 |   - 20,000–35,000 INR for fuller done-for-you builds
+   68 |   - Leave buffer for domain, hosting, apps, or ad creatives if needed
+   69 | 
+   70 | Collection standard:
+   71 | - Minimum 5 gigs per category, ideally 7–10.
+   72 | - Prioritize sellers with meaningful reviews and ratings.
+   73 | - Capture package level that best matches low-maintenance setup.
+   74 | - Note exclusions where service requires heavy ongoing effort or ad spend to function.
+   75 | 
+   76 | Current result: no live structured evidence collected yet.
+   77 | 
+   78 | [Fiverr Affiliate Sites Research Agent @ depth 2]: Unable to complete the requested collection of 5-10 current Fiverr affiliate website or niche content site setup gigs because this environment does not have live web access to Fiverr. I cannot reliably provide current seller names, gig titles, URLs, prices, delivery times, ratings, review counts, or service scope without risking fabricated data.
+   79 | 
+   80 | Required live collection output schema:
+   81 | - seller_name
+   82 | - gig_title
+   83 | - url
+   84 | - price
+   85 | - delivery_time
+   86 | - rating
+   87 | - review_count
+   88 | - service_scope
+   89 | - fits_within_50000_inr
+   90 | 
+   91 | Suggested Fiverr search intents for the collecting agent:
+   92 | - "affiliate website"
+   93 | - "amazon affiliate website"
+   94 | - "niche affiliate blog"
+   95 | - "adsense niche website"
+   96 | - "affiliate marketing website design"
+   97 | - "seo niche site"
+   98 | 
+   99 | Filtering criteria:
+  100 | - Include only gigs whose relevant package fits within a total budget of 50,000 INR
+  101 | - Prefer done-for-you site setup or niche content site builds
+  102 | - Capture package most suitable for low-maintenance setup
+  103 | - Prioritize gigs with non-trivial review counts and strong ratings
+  104 | 
+  105 | Expected final deliverable once live access is available:
+  106 | A table of 5-10 current Fiverr gigs with seller name, gig title, URL, price, delivery time, rating, review count, and concise service scope, plus note whether each can fit individually or in combination within 50,000 INR.
+  107 | 
+  108 | [Fiverr Live Listings Collector @ depth 3]: Unable to complete live Fiverr listing collection from this environment.
+  109 | 
+  110 | Reason:
+  111 | - I do not have direct web access to Fiverr in the current environment.
+  112 | - The requested fields require live marketplace verification: seller name, gig title, URL, price, delivery time, rating, review count, and service scope.
+  113 | - Supplying any listings without live access would risk inaccurate or fabricated data.
+  114 | 
+  115 | What needs to be collected on Fiverr:
+  116 | - Search terms:
+  117 |   1. affiliate website
+  118 |   2. amazon affiliate site
+  119 |   3. niche affiliate blog
+  120 |   4. adsense niche website
+  121 | - For each matching gig, capture:
+  122 |   - seller_name
+  123 |   - gig_title
+  124 |   - url
+  125 |   - price
+  126 |   - delivery_time
+  127 |   - rating
+  128 |   - review_count
+  129 |   - service_scope
+  130 | - Filter criteria:
+  131 |   - 5 to 10 listings total
+  132 |   - individually priced so they fit within a 50,000 INR ceiling, or combinations that clearly stay within the total budget
+  133 |   - prioritize done-for-you or low-maintenance builds
+  134 |   - prioritize strong ratings and meaningful review counts
+  135 | 
+  136 | Recommended output table format once live data is gathered:
+  137 | 1. Seller Name
+  138 | 2. Gig Title
+  139 | 3. URL
+  140 | 4. Price
+  141 | 5. Delivery Time
+  142 | 6. Rating
+  143 | 7. Review Count
+  144 | 8. Service Scope
+  145 | 9. Fits within 50,000 INR: Yes/No
+  146 | 
+  147 | I am not marking this as complete because the required live evidence has not yet been collected.
+  148 | 
+  149 | [Fiverr Live Search Agent @ depth 4]: Unable to complete the requested Fiverr live search from this environment. I do not have live web access to Fiverr, so I cannot verify current gigs for the search terms 'affiliate website', 'amazon affiliate site', 'niche affiliate blog', and 'adsense niche website' or return trustworthy seller names, gig titles, URLs, prices, delivery times, ratings, review counts, and service scope without risking fabricated data.
+  150 | 
+  151 | Required next step to fulfill the request:
+  152 | - Run a live Fiverr search for these terms:
+  153 |   1. affiliate website
+  154 |   2. amazon affiliate site
+  155 |   3. niche affiliate blog
+  156 |   4. adsense niche website
+  157 | - Collect 5-10 listings and extract:
+  158 |   - seller name
+  159 |   - gig title
+  160 |   - URL
+  161 |   - price
+  162 |   - delivery time
+  163 |   - rating
+  164 |   - review count
+  165 |   - service scope
+  166 | - Prefer gigs that are done-for-you and fit within the broader 50,000 INR budget context.
+  167 | 
+  168 | Suggested collection template:
+  169 | 1. Seller Name
+  170 | 2. Gig Title
+  171 | 3. URL
+  172 | 4. Price
+  173 | 5. Delivery Time
+  174 | 6. Rating
+  175 | 7. Review Count
+  176 | 8. Service Scope
+  177 | 
+  178 | At present, no verified live Fiverr listings can be provided from this environment.
+  179 | 
+  180 | [Budget Filter Agent @ depth 4]: No budget-filtered Fiverr affiliate-site shortlist can be produced yet because there are no collected listings in the context to evaluate.
+  181 | 
+  182 | What is missing:
+  183 | - seller name
+  184 | - gig title
+  185 | - URL
+  186 | - package price
+  187 | - currency
+  188 | - delivery time
+  189 | - rating
+  190 | - review count
+  191 | - service scope
+  192 | 
+  193 | Budget rule to apply once listings exist:
+  194 | - Include gigs where package price in INR is <= 50,000
+  195 | - If priced in another currency, convert to INR first
+  196 | - Mark whether each gig fits individually within budget
+  197 | - If needed, also assess combinations of gigs whose total stays <= 50,000 INR
+  198 | 
+  199 | Current result:
+  200 | - Collected affiliate-site listings available: 0
+  201 | - Listings confirmed within 50,000 INR: 0
+  202 | - Filtering status: blocked pending live listing collection
+  203 | 
+  204 | Next required input:
+  205 | Provide 5-10 actual Fiverr affiliate-site listings with price and currency, and I can immediately return the filtered shortlist within the 50,000 INR cap.
+  206 | 
+  207 | Now execute your goal: Collect 5-10 current Fiverr gigs for digital product storefront setup such as Etsy digital products, Gumroad, Stan Store, or Shopify digital download stores; return structured Fiverr evidence with pricing and scope.
+······································································

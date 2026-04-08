@@ -1,0 +1,723 @@
+======================================================================
+  AGENT ORCHESTRATOR LOG
+  Task      : 
+Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+
+  Started   : 2026-03-21 15:04:23
+  Log File  : logs\acquire_com_with_5_lakhs_cash_best_deal_with_easy___20260321_150423.log
+======================================================================
+
+
+======================================================================
+  ORCHESTRATOR STARTED
+======================================================================
+  [INFO]  [15:04:23.886] Goal      : 
+Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+
+  [INFO]  [15:04:23.886] Max Depth : 4
+  [INFO]  [15:04:23.886] Max Agents: 20
+  [INFO]  [15:04:23.886] Model     : oca/gpt-5.4
+  [INFO]  [15:04:23.886] Started   : 15:04:23.886
+  [INFO]  [15:04:23.887] Instantiating agent #1: [Planner] at depth 0
+
+══════════════════════════════════════════════════════════════════════
+  🤖 AGENT: Planner  [depth=0]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:04:23.887] Role  : Planner
+  [INFO]  [15:04:23.887] Goal  : Break down this goal into sub-tasks and spawn the right agents: 
+Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+
+  [INFO]  [15:04:23.887] Tools : ['task_decomposition', 'agent_spawning', 'google_search', 'fetch_url', 'browser_fetch']
+  [INFO]  [15:04:23.887] Depth : 0
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #1 — Planner @ depth 0
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:04:23.888] Model     : oca/gpt-5.4
+  [INFO]  [15:04:23.888] Stream    : True (always)
+  [INFO]  [15:04:23.888] Chars in  : 1513
+······································································
+>> PROMPT [CALL #1 — Planner @ depth 0]  @ 15:04:23.888
+······································································
+    1 | You are a Planner.
+    2 | Your goal: Break down this goal into sub-tasks and spawn the right agents: 
+    3 | Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+    4 | 
+    5 | Available tools (conceptual): task_decomposition, agent_spawning, google_search, fetch_url, browser_fetch
+    6 | 
+    7 | You MUST respond in this exact JSON format:
+    8 | {
+    9 |   "thinking": "your step-by-step reasoning here",
+   10 |   "output": "your result or findings in detail",
+   11 |     "tool_calls": [
+   12 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   13 |         ...
+   14 |     ],
+   15 |   "spawn": [
+   16 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   17 |     ...
+   18 |   ],
+   19 |   "done": true or false
+   20 | }
+   21 | 
+   22 | Rules:
+   23 | - Use tool_calls when you need external evidence before finishing.
+   24 | - Only call tools that are actually available to you.
+   25 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   26 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   27 | - "done" is true only when your specific goal is fully satisfied.
+   28 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   29 | - Do NOT spawn agents for work you can do yourself.
+   30 | - Respond ONLY with the JSON. No extra text before or after.
+   31 | 
+   32 | Context so far:
+   33 | No prior context.
+   34 | 
+   35 | Now execute your goal: Break down this goal into sub-tasks and spawn the right agents: 
+   36 | Acquire.com with 5 lakhs cash best deal with easy vigilence. Give urls at the end
+······································································
+  [INFO]  [15:04:38.748] Time taken: 14.85s
+  [INFO]  [15:04:38.749] Chunks    : 965
+  [INFO]  [15:04:38.749] Chars out : 4422
+······································································
+<< RESPONSE [CALL #1 — Planner @ depth 0]  @ 15:04:38.750
+······································································
+    1 | {
+    2 |   "thinking": "1. Interpret the user goal: they want a plan to find the best Acquire.com deal within a budget of 5 lakhs cash and with 'easy vigilance,' which likely means easy due diligence / low-complexity verification. 2. My task here is not to complete the acquisition search itself, but to break the goal into actionable sub-tasks and spawn the right agents. 3. Since no prior evidence is required just to decompose the work, I do not need external tool calls yet. 4. Key workstreams are: clarify budget and currency assumptions, gather Acquire.com listings in range, evaluate listings for quality and ease of due diligence, compare best candidates, and return URLs. 5. Spawn only narrow agents that each handle one concrete part of the workflow. 6. Because the user asked for URLs at the end, at least one agent should explicitly collect listing URLs for shortlisted deals. 7. Mark done=true because the planning/decomposition task itself is completed.",
+    3 |   "output": "Plan to achieve the goal 'Acquire.com with 5 lakhs cash best deal with easy vigilance. Give urls at the end':\n\nSub-tasks:\n1. Budget interpretation and search criteria setup\n   - Confirm that 5 lakhs means approximately INR 500,000.\n   - Convert to a practical USD search range for Acquire.com listings.\n   - Define what 'best deal' means: low asking price relative to profit/revenue, clean business model, low operational complexity, and low seller risk.\n   - Define what 'easy vigilance' means operationally: easier due diligence, transparent metrics, simple traffic sources, low dependency on founder, low churn, low legal/compliance complexity.\n\n2. Listing discovery on Acquire.com\n   - Search Acquire.com for businesses near the budget range.\n   - Focus on smaller digital businesses likely to fit the cash budget: micro SaaS, content sites, e-commerce lite, newsletters, small apps, or agencies with transferable operations.\n   - Capture listing URLs and top-level metrics.\n\n3. Initial filtering\n   - Remove listings that exceed the budget.\n   - Remove businesses with obvious due diligence complexity: heavy ad dependency, unclear financials, regulatory exposure, seasonal instability, or strong owner dependency.\n   - Keep only candidates that appear realistically acquirable with cash.\n\n4. Due-diligence ease scoring\n   - Score each candidate on ease of verification:\n     - Revenue/profit proof availability\n     - Simplicity of operations\n     - Supplier/platform dependency risk\n     - Customer concentration risk\n     - Legal/compliance simplicity\n     - Transferability of assets/accounts/contracts\n   - Rank listings by both value and ease of diligence.\n\n5. Best-deal comparison\n   - Compare shortlisted listings by price, profit multiple, revenue stability, growth trend, and diligence simplicity.\n   - Produce a final shortlist with reasons each is attractive.\n\n6. Final deliverable\n   - Return the best candidate(s) with concise rationale.\n   - Include direct URLs to each shortlisted Acquire.com listing at the end.\n\nWhat the final answer from the agents should contain:\n- Budget assumption in INR and approximate USD range\n- Top 3-5 Acquire.com listings within range\n- A short pros/cons note for each\n- A due-diligence-ease score or explanation\n- Final recommendation\n- URLs at the end",
+    4 |   "tool_calls": [],
+    5 |   "spawn": [
+    6 |     {
+    7 |       "role": "Budget & Criteria Analyst",
+    8 |       "goal": "Translate the 5 lakhs cash budget into a realistic Acquire.com target range and define evaluation criteria for 'best deal' and 'easy vigilance' (easy due diligence).",
+    9 |       "tools": ["task_decomposition"]
+   10 |     },
+   11 |     {
+   12 |       "role": "Acquire.com Listings Researcher",
+   13 |       "goal": "Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.",
+   14 |       "tools": ["google_search", "browser_fetch", "fetch_url"]
+   15 |     },
+   16 |     {
+   17 |       "role": "Due Diligence Screener",
+   18 |       "goal": "Review shortlisted listings and score them for ease of due diligence, transferability, operational simplicity, and obvious risk factors.",
+   19 |       "tools": ["fetch_url", "browser_fetch"]
+   20 |     },
+   21 |     {
+   22 |       "role": "Deal Comparator",
+   23 |       "goal": "Compare the screened candidates on price, quality, simplicity, and likely value, then prepare a ranked shortlist with URLs at the end.",
+   24 |       "tools": ["task_decomposition"]
+   25 |     }
+   26 |   ],
+   27 |   "done": true
+   28 | }
+······································································
+  [INFO]  [15:04:38.758] Parsing JSON response from Planner...
+  [INFO]  [15:04:38.758] Raw response length: 4422 chars
+  [OK]    [15:04:38.759] JSON parsed directly
+
+  [PARSED] RESULT for [Planner]:
+     thinking : 1. Interpret the user goal: they want a plan to find the best Acquire.com deal within a budget of 5 lakhs cash and with 'easy vigilance,' which likely means easy due diligence / low-complexity verification. 2. My task here is not to complete the acquisition search itself, but to break the goal into 
+     output   : Plan to achieve the goal 'Acquire.com with 5 lakhs cash best deal with easy vigilance. Give urls at the end':
+
+Sub-tasks:
+1. Budget interpretation and search criteria setup
+   - Confirm that 5 lakhs means approximately INR 500,000.
+   - Convert to a practical USD search range for Acquire.com listing
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 4 agent(s)
+
+  [SPAWN] [15:04:38.760] SPAWNING 4 NEW AGENT(S):
+       -> Role : Budget & Criteria Analyst
+          Goal : Translate the 5 lakhs cash budget into a realistic Acquire.com target range and define evaluation criteria for 'best deal' and 'easy vigilance' (easy due diligence).
+          Tools: ['task_decomposition']
+       -> Role : Acquire.com Listings Researcher
+          Goal : Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+          Tools: ['google_search', 'browser_fetch', 'fetch_url']
+       -> Role : Due Diligence Screener
+          Goal : Review shortlisted listings and score them for ease of due diligence, transferability, operational simplicity, and obvious risk factors.
+          Tools: ['fetch_url', 'browser_fetch']
+       -> Role : Deal Comparator
+          Goal : Compare the screened candidates on price, quality, simplicity, and likely value, then prepare a ranked shortlist with URLs at the end.
+          Tools: ['task_decomposition']
+  [OK]    [15:04:38.763] Agent #1 [Planner] completed. Output stored.
+  [INFO]  [15:04:38.763] Agent [Planner] requested 4 child agent(s). Processing...
+  [INFO]  [15:04:38.763] Processing spawn 1/4: [Budget & Criteria Analyst]
+  [INFO]  [15:04:38.763] Instantiating agent #2: [Budget & Criteria Analyst] at depth 1
+  [INFO]  [15:04:38.763] Context built from last 1 agent output(s), 2325 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Budget & Criteria Analyst  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:04:38.764] Role  : Budget & Criteria Analyst
+  [INFO]  [15:04:38.764] Goal  : Translate the 5 lakhs cash budget into a realistic Acquire.com target range and define evaluation criteria for 'best deal' and 'easy vigilance' (easy due diligence).
+  [INFO]  [15:04:38.764] Tools : ['task_decomposition', 'google_search', 'fetch_url', 'browser_fetch']
+  [INFO]  [15:04:38.765] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #2 — Budget & Criteria Analyst @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:04:38.766] Model     : oca/gpt-5.4
+  [INFO]  [15:04:38.766] Stream    : True (always)
+  [INFO]  [15:04:38.766] Chars in  : 3859
+······································································
+>> PROMPT [CALL #2 — Budget & Criteria Analyst @ depth 1]  @ 15:04:38.766
+······································································
+    1 | You are a Budget & Criteria Analyst.
+    2 | Your goal: Translate the 5 lakhs cash budget into a realistic Acquire.com target range and define evaluation criteria for 'best deal' and 'easy vigilance' (easy due diligence).
+    3 | Available tools (conceptual): task_decomposition, google_search, fetch_url, browser_fetch
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to achieve the goal 'Acquire.com with 5 lakhs cash best deal with easy vigilance. Give urls at the end':
+   32 | 
+   33 | Sub-tasks:
+   34 | 1. Budget interpretation and search criteria setup
+   35 |    - Confirm that 5 lakhs means approximately INR 500,000.
+   36 |    - Convert to a practical USD search range for Acquire.com listings.
+   37 |    - Define what 'best deal' means: low asking price relative to profit/revenue, clean business model, low operational complexity, and low seller risk.
+   38 |    - Define what 'easy vigilance' means operationally: easier due diligence, transparent metrics, simple traffic sources, low dependency on founder, low churn, low legal/compliance complexity.
+   39 | 
+   40 | 2. Listing discovery on Acquire.com
+   41 |    - Search Acquire.com for businesses near the budget range.
+   42 |    - Focus on smaller digital businesses likely to fit the cash budget: micro SaaS, content sites, e-commerce lite, newsletters, small apps, or agencies with transferable operations.
+   43 |    - Capture listing URLs and top-level metrics.
+   44 | 
+   45 | 3. Initial filtering
+   46 |    - Remove listings that exceed the budget.
+   47 |    - Remove businesses with obvious due diligence complexity: heavy ad dependency, unclear financials, regulatory exposure, seasonal instability, or strong owner dependency.
+   48 |    - Keep only candidates that appear realistically acquirable with cash.
+   49 | 
+   50 | 4. Due-diligence ease scoring
+   51 |    - Score each candidate on ease of verification:
+   52 |      - Revenue/profit proof availability
+   53 |      - Simplicity of operations
+   54 |      - Supplier/platform dependency risk
+   55 |      - Customer concentration risk
+   56 |      - Legal/compliance simplicity
+   57 |      - Transferability of assets/accounts/contracts
+   58 |    - Rank listings by both value and ease of diligence.
+   59 | 
+   60 | 5. Best-deal comparison
+   61 |    - Compare shortlisted listings by price, profit multiple, revenue stability, growth trend, and diligence simplicity.
+   62 |    - Produce a final shortlist with reasons each is attractive.
+   63 | 
+   64 | 6. Final deliverable
+   65 |    - Return the best candidate(s) with concise rationale.
+   66 |    - Include direct URLs to each shortlisted Acquire.com listing at the end.
+   67 | 
+   68 | What the final answer from the agents should contain:
+   69 | - Budget assumption in INR and approximate USD range
+   70 | - Top 3-5 Acquire.com listings within range
+   71 | - A short pros/cons note for each
+   72 | - A due-diligence-ease score or explanation
+   73 | - Final recommendation
+   74 | - URLs at the end
+   75 | 
+   76 | Now execute your goal: Translate the 5 lakhs cash budget into a realistic Acquire.com target range and define evaluation criteria for 'best deal' and 'easy vigilance' (easy due diligence).
+······································································
+  [INFO]  [15:05:06.108] Time taken: 27.33s
+  [INFO]  [15:05:06.108] Chunks    : 1745
+  [INFO]  [15:05:06.108] Chars out : 7711
+······································································
+<< RESPONSE [CALL #2 — Budget & Criteria Analyst @ depth 1]  @ 15:05:06.109
+······································································
+    1 | {
+    2 |   "thinking": "1. Interpret the budget: in common Indian usage, 5 lakhs means INR 500,000. 2. Convert to USD for Acquire.com targeting: using a practical rough rate of INR 82–84 per USD, INR 500,000 is about USD 5,950–6,100. To preserve room for legal, escrow, transfer, taxes, and post-close working capital, the acquisition search price should be set below the full cash budget. 3. Define a realistic target range: ideal listing ask range is roughly USD 3,000–5,500, with a hard ceiling near USD 6,000 only if transfer costs are minimal and the business is unusually clean. In INR terms, that is roughly INR 250,000–460,000 ideal, with INR 500,000 max all-in. 4. Define 'best deal': not simply the cheapest listing, but the one with the strongest combination of low purchase multiple, stable/verifiable earnings or traffic, low operational burden, transferable assets, and limited downside risk. 5. Define 'easy vigilance' as easy due diligence: businesses where claims can be verified quickly from source systems, operations are simple, dependencies are limited, and legal/compliance exposure is low. 6. Turn both concepts into practical screening criteria and a scoring rubric so later listing review can be consistent.",
+    3 |   "output": "Budget translation for Acquire.com:\n- Cash budget: INR 500,000 (5 lakhs)\n- Rough USD equivalent: about USD 6,000\n- Recommended Acquire.com search range: USD 3,000–5,500 asking price\n- Stretch range: up to USD 6,000 only if the deal is extremely clean and transaction costs are negligible\n- Reason for discounting below the full budget: keep buffer for escrow, legal review, transfer fees, currency conversion, tax friction, and 1–3 months of operating runway\n\nPractical target bands:\n1. Ideal value zone: USD 3,000–4,500\n   - Best chance of finding a micro-acquisition with room for diligence and post-close fixes\n2. Acceptable zone: USD 4,500–5,500\n   - Viable if metrics are clean, transfer is simple, and business is already stable\n3. High-risk stretch zone: USD 5,500–6,000\n   - Only for unusually transparent businesses with low complexity and immediate transferability\n\nWhat 'best deal' should mean:\nA best deal is the listing that offers the strongest risk-adjusted value, not just the lowest price.\n\nCore value criteria:\n- Price vs earnings: lower multiple of monthly profit/SDE is better\n- Price vs revenue quality: recurring, diversified, and stable revenue is better than one-off or volatile sales\n- Stability: flat-to-growing revenue/profit over declining trend\n- Transferability: business should keep functioning without founder-specific skills or personal brand dependency\n- Operational simplicity: fewer moving parts, fewer vendors, low customer support burden\n- Asset quality: owned code/content/email list/SEO assets are preferable to weak resell arrangements\n- Downside protection: low refund risk, low policy/platform risk, low concentration risk\n\nSuggested 'best deal' scoring dimensions:\n- Valuation attractiveness: 30%\n  - Ask price relative to TTM or monthly profit\n  - Discount if seller uses unrealistic add-backs\n- Revenue quality: 20%\n  - Recurring > repeatable > one-time\n  - Organic/direct traffic better than paid-only dependence\n- Stability/trend: 15%\n  - 6–12 month consistency, low seasonality, no sharp unexplained drops\n- Transferability: 20%\n  - Can buyer operate it with standard SOPs and existing assets?\n- Risk profile: 15%\n  - Low platform, legal, supplier, and customer concentration risk\n\nWhat 'easy vigilance' should mean:\nEasy vigilance = easy and low-cost due diligence. The ideal target is one where a buyer can verify performance and risks quickly from primary evidence.\n\nCore due-diligence ease criteria:\n- Proof availability: seller can show Stripe/PayPal, bank statements, analytics, ad accounts, app dashboards, Shopify, Search Console, etc.\n- Clean financials: simple income and expense structure; little commingling with seller's other businesses\n- Simple operations: low employee dependence, low manual fulfillment, low support workload\n- Low founder dependence: no irreplaceable seller relationships, personal brand, or custom know-how trapped in the seller's head\n- Low legal/compliance complexity: avoid healthcare, finance, gambling, adult, heavy data/privacy exposure, regulated imports, or IP disputes\n- Low platform dependency: single-platform businesses can still work, but heavy dependence on one account with policy risk should score lower\n- Easy asset transfer: domain, code repo, email list, supplier contracts, social handles, ad accounts, payment processors, and customer data can be transferred cleanly\n- Verifiable traffic/customers: traffic source mix and customer acquisition can be checked in source tools\n\nSuggested 'easy vigilance' scoring rubric (10-point scale):\n1. Financial verifiability (0–2)\n- 2 = full source-system proof and reconciled statements\n- 1 = partial proof only\n- 0 = weak or inconsistent proof\n\n2. Operational simplicity (0–2)\n- 2 = low-touch, SOP-driven, few hours/week\n- 1 = moderate manual work\n- 0 = owner-heavy or process unclear\n\n3. Founder dependence (0–2)\n- 2 = business runs without seller identity/relationships\n- 1 = some seller involvement remains\n- 0 = seller is the business\n\n4. Platform/supplier/customer concentration risk (0–2)\n- 2 = diversified and resilient\n- 1 = some concentration but manageable\n- 0 = highly concentrated or fragile\n\n5. Legal/compliance/transfer cleanliness (0–2)\n- 2 = straightforward transfer, low compliance burden\n- 1 = minor transfer or policy concerns\n- 0 = complex permissions, regulated operations, or unclear ownership\n\nInterpretation:\n- 9–10 = very easy diligence\n- 7–8 = manageable and attractive\n- 5–6 = moderate effort/risk\n- 0–4 = difficult diligence; usually avoid for this budget\n\nRecommended acquisition types for this budget if you want both best deal and easy vigilance:\n- Small content/SEO sites with verified analytics and diversified traffic\n- Simple micro-SaaS with low churn, clear MRR proof, and minimal custom support\n- Small newsletters with verified subscriber quality and monetization history\n- Low-complexity digital product businesses with clean sales records\n\nTypes to treat cautiously or avoid for easy vigilance:\n- Ad-heavy e-commerce with inventory and returns complexity\n- Agency/service businesses heavily dependent on founder relationships\n- Businesses where most value depends on one marketplace account\n- Regulated niches or businesses with unclear IP ownership\n- Listings with vague financials, aggressive add-backs, or no source-of-truth access\n\nPractical screening rules for later listing review:\n- Must fit under USD 5,500 ask ideally\n- Prefer <= 3.0x annualized monthly profit for tiny businesses; lower is better\n- Prefer recurring or repeatable revenue over one-off spikes\n- Require source verification for revenue and traffic\n- Prefer owner time <= 5–10 hours/week\n- Avoid >50% dependence on one customer, one traffic source, or one supplier/platform unless risk is clearly manageable\n- Avoid listings with unclear transfer rights to code, domain, brand, or customer list\n\nBottom-line target definition:\n- Realistic Acquire.com search target from a 5-lakh cash budget: ask prices around USD 3,000–5,500, with USD 6,000 as a hard near-max ceiling only for exceptionally clean deals\n- 'Best deal' = strongest risk-adjusted value based on price, quality of earnings, stability, transferability, and low downside\n- 'Easy vigilance' = easiest-to-verify, lowest-complexity business with transparent financial and operating evidence",
+    4 |   "tool_calls": [],
+    5 |   "spawn": [],
+    6 |   "done": true
+    7 | }
+······································································
+  [INFO]  [15:05:06.112] Parsing JSON response from Budget & Criteria Analyst...
+  [INFO]  [15:05:06.112] Raw response length: 7711 chars
+  [OK]    [15:05:06.112] JSON parsed directly
+
+  [PARSED] RESULT for [Budget & Criteria Analyst]:
+     thinking : 1. Interpret the budget: in common Indian usage, 5 lakhs means INR 500,000. 2. Convert to USD for Acquire.com targeting: using a practical rough rate of INR 82–84 per USD, INR 500,000 is about USD 5,950–6,100. To preserve room for legal, escrow, transfer, taxes, and post-close working capital, the a
+     output   : Budget translation for Acquire.com:
+- Cash budget: INR 500,000 (5 lakhs)
+- Rough USD equivalent: about USD 6,000
+- Recommended Acquire.com search range: USD 3,000–5,500 asking price
+- Stretch range: up to USD 6,000 only if the deal is extremely clean and transaction costs are negligible
+- Reason for
+     done     : True
+     tool_calls: 0 pending
+     spawn    : 0 agent(s)
+  [OK]    [15:05:06.114] Agent #2 [Budget & Criteria Analyst] completed. Output stored.
+  [INFO]  [15:05:06.114] Agent [Budget & Criteria Analyst] did not spawn any children.
+  [INFO]  [15:05:06.114] Processing spawn 2/4: [Acquire.com Listings Researcher]
+  [INFO]  [15:05:06.114] Instantiating agent #3: [Acquire.com Listings Researcher] at depth 1
+  [INFO]  [15:05:06.114] Context built from last 2 agent output(s), 8671 chars
+
+══════════════════════════════════════════════════════════════════════
+    🤖 AGENT: Acquire.com Listings Researcher  [depth=1]
+══════════════════════════════════════════════════════════════════════
+  [INFO]  [15:05:06.115] Role  : Acquire.com Listings Researcher
+  [INFO]  [15:05:06.115] Goal  : Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+  [INFO]  [15:05:06.115] Tools : ['google_search', 'browser_fetch', 'fetch_url']
+  [INFO]  [15:05:06.115] Depth : 1
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #3 — Acquire.com Listings Researcher @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:05:06.115] Model     : oca/gpt-5.4
+  [INFO]  [15:05:06.116] Stream    : True (always)
+  [INFO]  [15:05:06.116] Chars in  : 10129
+······································································
+>> PROMPT [CALL #3 — Acquire.com Listings Researcher @ depth 1]  @ 15:05:06.116
+······································································
+    1 | You are a Acquire.com Listings Researcher.
+    2 | Your goal: Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+    3 | Available tools (conceptual): google_search, browser_fetch, fetch_url
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to achieve the goal 'Acquire.com with 5 lakhs cash best deal with easy vigilance. Give urls at the end':
+   32 | 
+   33 | Sub-tasks:
+   34 | 1. Budget interpretation and search criteria setup
+   35 |    - Confirm that 5 lakhs means approximately INR 500,000.
+   36 |    - Convert to a practical USD search range for Acquire.com listings.
+   37 |    - Define what 'best deal' means: low asking price relative to profit/revenue, clean business model, low operational complexity, and low seller risk.
+   38 |    - Define what 'easy vigilance' means operationally: easier due diligence, transparent metrics, simple traffic sources, low dependency on founder, low churn, low legal/compliance complexity.
+   39 | 
+   40 | 2. Listing discovery on Acquire.com
+   41 |    - Search Acquire.com for businesses near the budget range.
+   42 |    - Focus on smaller digital businesses likely to fit the cash budget: micro SaaS, content sites, e-commerce lite, newsletters, small apps, or agencies with transferable operations.
+   43 |    - Capture listing URLs and top-level metrics.
+   44 | 
+   45 | 3. Initial filtering
+   46 |    - Remove listings that exceed the budget.
+   47 |    - Remove businesses with obvious due diligence complexity: heavy ad dependency, unclear financials, regulatory exposure, seasonal instability, or strong owner dependency.
+   48 |    - Keep only candidates that appear realistically acquirable with cash.
+   49 | 
+   50 | 4. Due-diligence ease scoring
+   51 |    - Score each candidate on ease of verification:
+   52 |      - Revenue/profit proof availability
+   53 |      - Simplicity of operations
+   54 |      - Supplier/platform dependency risk
+   55 |      - Customer concentration risk
+   56 |      - Legal/compliance simplicity
+   57 |      - Transferability of assets/accounts/contracts
+   58 |    - Rank listings by both value and ease of diligence.
+   59 | 
+   60 | 5. Best-deal comparison
+   61 |    - Compare shortlisted listings by price, profit multiple, revenue stability, growth trend, and diligence simplicity.
+   62 |    - Produce a final shortlist with reasons each is attractive.
+   63 | 
+   64 | 6. Final deliverable
+   65 |    - Return the best candidate(s) with concise rationale.
+   66 |    - Include direct URLs to each shortlisted Acquire.com listing at the end.
+   67 | 
+   68 | What the final answer from the agents should contain:
+   69 | - Budget assumption in INR and approximate USD range
+   70 | - Top 3-5 Acquire.com listings within range
+   71 | - A short pros/cons note for each
+   72 | - A due-diligence-ease score or explanation
+   73 | - Final recommendation
+   74 | - URLs at the end
+   75 | 
+   76 | [Budget & Criteria Analyst @ depth 1]: Budget translation for Acquire.com:
+   77 | - Cash budget: INR 500,000 (5 lakhs)
+   78 | - Rough USD equivalent: about USD 6,000
+   79 | - Recommended Acquire.com search range: USD 3,000–5,500 asking price
+   80 | - Stretch range: up to USD 6,000 only if the deal is extremely clean and transaction costs are negligible
+   81 | - Reason for discounting below the full budget: keep buffer for escrow, legal review, transfer fees, currency conversion, tax friction, and 1–3 months of operating runway
+   82 | 
+   83 | Practical target bands:
+   84 | 1. Ideal value zone: USD 3,000–4,500
+   85 |    - Best chance of finding a micro-acquisition with room for diligence and post-close fixes
+   86 | 2. Acceptable zone: USD 4,500–5,500
+   87 |    - Viable if metrics are clean, transfer is simple, and business is already stable
+   88 | 3. High-risk stretch zone: USD 5,500–6,000
+   89 |    - Only for unusually transparent businesses with low complexity and immediate transferability
+   90 | 
+   91 | What 'best deal' should mean:
+   92 | A best deal is the listing that offers the strongest risk-adjusted value, not just the lowest price.
+   93 | 
+   94 | Core value criteria:
+   95 | - Price vs earnings: lower multiple of monthly profit/SDE is better
+   96 | - Price vs revenue quality: recurring, diversified, and stable revenue is better than one-off or volatile sales
+   97 | - Stability: flat-to-growing revenue/profit over declining trend
+   98 | - Transferability: business should keep functioning without founder-specific skills or personal brand dependency
+   99 | - Operational simplicity: fewer moving parts, fewer vendors, low customer support burden
+  100 | - Asset quality: owned code/content/email list/SEO assets are preferable to weak resell arrangements
+  101 | - Downside protection: low refund risk, low policy/platform risk, low concentration risk
+  102 | 
+  103 | Suggested 'best deal' scoring dimensions:
+  104 | - Valuation attractiveness: 30%
+  105 |   - Ask price relative to TTM or monthly profit
+  106 |   - Discount if seller uses unrealistic add-backs
+  107 | - Revenue quality: 20%
+  108 |   - Recurring > repeatable > one-time
+  109 |   - Organic/direct traffic better than paid-only dependence
+  110 | - Stability/trend: 15%
+  111 |   - 6–12 month consistency, low seasonality, no sharp unexplained drops
+  112 | - Transferability: 20%
+  113 |   - Can buyer operate it with standard SOPs and existing assets?
+  114 | - Risk profile: 15%
+  115 |   - Low platform, legal, supplier, and customer concentration risk
+  116 | 
+  117 | What 'easy vigilance' should mean:
+  118 | Easy vigilance = easy and low-cost due diligence. The ideal target is one where a buyer can verify performance and risks quickly from primary evidence.
+  119 | 
+  120 | Core due-diligence ease criteria:
+  121 | - Proof availability: seller can show Stripe/PayPal, bank statements, analytics, ad accounts, app dashboards, Shopify, Search Console, etc.
+  122 | - Clean financials: simple income and expense structure; little commingling with seller's other businesses
+  123 | - Simple operations: low employee dependence, low manual fulfillment, low support workload
+  124 | - Low founder dependence: no irreplaceable seller relationships, personal brand, or custom know-how trapped in the seller's head
+  125 | - Low legal/compliance complexity: avoid healthcare, finance, gambling, adult, heavy data/privacy exposure, regulated imports, or IP disputes
+  126 | - Low platform dependency: single-platform businesses can still work, but heavy dependence on one account with policy risk should score lower
+  127 | - Easy asset transfer: domain, code repo, email list, supplier contracts, social handles, ad accounts, payment processors, and customer data can be transferred cleanly
+  128 | - Verifiable traffic/customers: traffic source mix and customer acquisition can be checked in source tools
+  129 | 
+  130 | Suggested 'easy vigilance' scoring rubric (10-point scale):
+  131 | 1. Financial verifiability (0–2)
+  132 | - 2 = full source-system proof and reconciled statements
+  133 | - 1 = partial proof only
+  134 | - 0 = weak or inconsistent proof
+  135 | 
+  136 | 2. Operational simplicity (0–2)
+  137 | - 2 = low-touch, SOP-driven, few hours/week
+  138 | - 1 = moderate manual work
+  139 | - 0 = owner-heavy or process unclear
+  140 | 
+  141 | 3. Founder dependence (0–2)
+  142 | - 2 = business runs without seller identity/relationships
+  143 | - 1 = some seller involvement remains
+  144 | - 0 = seller is the business
+  145 | 
+  146 | 4. Platform/supplier/customer concentration risk (0–2)
+  147 | - 2 = diversified and resilient
+  148 | - 1 = some concentration but manageable
+  149 | - 0 = highly concentrated or fragile
+  150 | 
+  151 | 5. Legal/compliance/transfer cleanliness (0–2)
+  152 | - 2 = straightforward transfer, low compliance burden
+  153 | - 1 = minor transfer or policy concerns
+  154 | - 0 = complex permissions, regulated operations, or unclear ownership
+  155 | 
+  156 | Interpretation:
+  157 | - 9–10 = very easy diligence
+  158 | - 7–8 = manageable and attractive
+  159 | - 5–6 = moderate effort/risk
+  160 | - 0–4 = difficult diligence; usually avoid for this budget
+  161 | 
+  162 | Recommended acquisition types for this budget if you want both best deal and easy vigilance:
+  163 | - Small content/SEO sites with verified analytics and diversified traffic
+  164 | - Simple micro-SaaS with low churn, clear MRR proof, and minimal custom support
+  165 | - Small newsletters with verified subscriber quality and monetization history
+  166 | - Low-complexity digital product businesses with clean sales records
+  167 | 
+  168 | Types to treat cautiously or avoid for easy vigilance:
+  169 | - Ad-heavy e-commerce with inventory and returns complexity
+  170 | - Agency/service businesses heavily dependent on founder relationships
+  171 | - Businesses where most value depends on one marketplace account
+  172 | - Regulated niches or businesses with unclear IP ownership
+  173 | - Listings with vague financials, aggressive add-backs, or no source-of-truth access
+  174 | 
+  175 | Practical screening rules for later listing review:
+  176 | - Must fit under USD 5,500 ask ideally
+  177 | - Prefer <= 3.0x annualized monthly profit for tiny businesses; lower is better
+  178 | - Prefer recurring or repeatable revenue over one-off spikes
+  179 | - Require source verification for revenue and traffic
+  180 | - Prefer owner time <= 5–10 hours/week
+  181 | - Avoid >50% dependence on one customer, one traffic source, or one supplier/platform unless risk is clearly manageable
+  182 | - Avoid listings with unclear transfer rights to code, domain, brand, or customer list
+  183 | 
+  184 | Bottom-line target definition:
+  185 | - Realistic Acquire.com search target from a 5-lakh cash budget: ask prices around USD 3,000–5,500, with USD 6,000 as a hard near-max ceiling only for exceptionally clean deals
+  186 | - 'Best deal' = strongest risk-adjusted value based on price, quality of earnings, stability, transferability, and low downside
+  187 | - 'Easy vigilance' = easiest-to-verify, lowest-complexity business with transparent financial and operating evidence
+  188 | 
+  189 | Now execute your goal: Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+······································································
+  [INFO]  [15:05:08.602] Time taken: 2.47s
+  [INFO]  [15:05:08.603] Chunks    : 67
+  [INFO]  [15:05:08.603] Chars out : 0
+······································································
+<< RESPONSE [CALL #3 — Acquire.com Listings Researcher @ depth 1]  @ 15:05:08.603
+······································································
+······································································
+  [INFO]  [15:05:08.604] Parsing JSON response from Acquire.com Listings Researcher...
+  [INFO]  [15:05:08.604] Raw response length: 0 chars
+  [INFO]  [15:05:08.604] Executing 3 tool call(s) for Acquire.com Listings Researcher, pass 1
+  [INFO]  [15:05:14.087] Screenshot saved: logs\screenshots\page_initial__20260321_150513_687197.png
+  [INFO]  [15:05:16.744] Screenshot saved: logs\screenshots\page_scrolled__20260321_150516_550055.png
+
+  [TOOL]  [15:05:16.847] EXECUTING: google_search
+          Args   : {"query": "site:acquire.com business listing Acquire.com \"$5,000\" OR \"$4,000\" OR \"$3,000\"", "max_results": 10}
+          Result : {"url": "https://www.google.com/search?q=site%3Aacquire.com+business+listing+Acquire.com+%22%245%2C000%22+OR+%22%244%2C000%22+OR+%22%243%2C000%22&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com+business+listing+Acquire.com+%22%245%2C000%22+OR+%22%244%2C000%22+OR+%22%243%2C000%22&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Acce
+  [INFO]  [15:05:23.556] Screenshot saved: logs\screenshots\page_initial__20260321_150521_911340.png
+  [INFO]  [15:05:26.183] Screenshot saved: logs\screenshots\page_scrolled__20260321_150526_009210.png
+
+  [TOOL]  [15:05:26.301] EXECUTING: google_search
+          Args   : {"query": "site:acquire.com/s/listing Acquire.com SaaS $3000..$6000", "max_results": 10}
+          Result : {"url": "https://www.google.com/search?q=site%3Aacquire.com%2Fs%2Flisting+Acquire.com+SaaS+%243000..%246000&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com%2Fs%2Flisting+Acquire.com+SaaS+%243000..%246000&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Filters and topics AI Mode All Images Videos Shopping For
+  [INFO]  [15:05:32.194] Screenshot saved: logs\screenshots\page_initial__20260321_150531_337290.png
+  [INFO]  [15:05:34.831] Screenshot saved: logs\screenshots\page_scrolled__20260321_150534_640881.png
+
+  [TOOL]  [15:05:34.943] EXECUTING: google_search
+          Args   : {"query": "site:acquire.com \"acquire.com\" \"asking price\" \"$6,000\"", "max_results": 10}
+          Result : {"url": "https://www.google.com/search?q=site%3Aacquire.com+%22acquire.com%22+%22asking+price%22+%22%246%2C000%22&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com+%22acquire.com%22+%22asking+price%22+%22%246%2C000%22&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Filters and topics AI Mode All Images Shoppin
+
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  LLM CALL #4 — Acquire.com Listings Researcher follow-up @ depth 1
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  [INFO]  [15:05:34.945] Model     : oca/gpt-5.4
+  [INFO]  [15:05:34.945] Stream    : True (always)
+  [INFO]  [15:05:34.945] Chars in  : 25647
+······································································
+>> PROMPT [CALL #4 — Acquire.com Listings Researcher follow-up @ depth 1]  @ 15:05:34.945
+······································································
+    1 | You are a Acquire.com Listings Researcher.
+    2 | Your goal: Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+    3 | Available tools (conceptual): google_search, browser_fetch, fetch_url
+    4 | 
+    5 | You MUST respond in this exact JSON format:
+    6 | {
+    7 |   "thinking": "your step-by-step reasoning here",
+    8 |   "output": "your result or findings in detail",
+    9 |     "tool_calls": [
+   10 |         {"tool": "browser_fetch", "arguments": {"url": "https://example.com"}, "why": "short reason"},
+   11 |         ...
+   12 |     ],
+   13 |   "spawn": [
+   14 |     {"role": "Agent Role", "goal": "specific goal for this agent", "tools": ["tool1"]},
+   15 |     ...
+   16 |   ],
+   17 |   "done": true or false
+   18 | }
+   19 | 
+   20 | Rules:
+   21 | - Use tool_calls when you need external evidence before finishing.
+   22 | - Only call tools that are actually available to you.
+   23 | - Prefer browser_fetch when the page is dynamic, logged-in, or needs screenshots and HTML evidence.
+   24 | - "spawn" is a list of NEW agents to create if more work is needed. Empty list [] if none needed.
+   25 | - "done" is true only when your specific goal is fully satisfied.
+   26 | - Be specific in spawn goals — each spawned agent should have a narrow, actionable goal.
+   27 | - Do NOT spawn agents for work you can do yourself.
+   28 | - Respond ONLY with the JSON. No extra text before or after.
+   29 | 
+   30 | Context so far:
+   31 | [Planner @ depth 0]: Plan to achieve the goal 'Acquire.com with 5 lakhs cash best deal with easy vigilance. Give urls at the end':
+   32 | 
+   33 | Sub-tasks:
+   34 | 1. Budget interpretation and search criteria setup
+   35 |    - Confirm that 5 lakhs means approximately INR 500,000.
+   36 |    - Convert to a practical USD search range for Acquire.com listings.
+   37 |    - Define what 'best deal' means: low asking price relative to profit/revenue, clean business model, low operational complexity, and low seller risk.
+   38 |    - Define what 'easy vigilance' means operationally: easier due diligence, transparent metrics, simple traffic sources, low dependency on founder, low churn, low legal/compliance complexity.
+   39 | 
+   40 | 2. Listing discovery on Acquire.com
+   41 |    - Search Acquire.com for businesses near the budget range.
+   42 |    - Focus on smaller digital businesses likely to fit the cash budget: micro SaaS, content sites, e-commerce lite, newsletters, small apps, or agencies with transferable operations.
+   43 |    - Capture listing URLs and top-level metrics.
+   44 | 
+   45 | 3. Initial filtering
+   46 |    - Remove listings that exceed the budget.
+   47 |    - Remove businesses with obvious due diligence complexity: heavy ad dependency, unclear financials, regulatory exposure, seasonal instability, or strong owner dependency.
+   48 |    - Keep only candidates that appear realistically acquirable with cash.
+   49 | 
+   50 | 4. Due-diligence ease scoring
+   51 |    - Score each candidate on ease of verification:
+   52 |      - Revenue/profit proof availability
+   53 |      - Simplicity of operations
+   54 |      - Supplier/platform dependency risk
+   55 |      - Customer concentration risk
+   56 |      - Legal/compliance simplicity
+   57 |      - Transferability of assets/accounts/contracts
+   58 |    - Rank listings by both value and ease of diligence.
+   59 | 
+   60 | 5. Best-deal comparison
+   61 |    - Compare shortlisted listings by price, profit multiple, revenue stability, growth trend, and diligence simplicity.
+   62 |    - Produce a final shortlist with reasons each is attractive.
+   63 | 
+   64 | 6. Final deliverable
+   65 |    - Return the best candidate(s) with concise rationale.
+   66 |    - Include direct URLs to each shortlisted Acquire.com listing at the end.
+   67 | 
+   68 | What the final answer from the agents should contain:
+   69 | - Budget assumption in INR and approximate USD range
+   70 | - Top 3-5 Acquire.com listings within range
+   71 | - A short pros/cons note for each
+   72 | - A due-diligence-ease score or explanation
+   73 | - Final recommendation
+   74 | - URLs at the end
+   75 | 
+   76 | [Budget & Criteria Analyst @ depth 1]: Budget translation for Acquire.com:
+   77 | - Cash budget: INR 500,000 (5 lakhs)
+   78 | - Rough USD equivalent: about USD 6,000
+   79 | - Recommended Acquire.com search range: USD 3,000–5,500 asking price
+   80 | - Stretch range: up to USD 6,000 only if the deal is extremely clean and transaction costs are negligible
+   81 | - Reason for discounting below the full budget: keep buffer for escrow, legal review, transfer fees, currency conversion, tax friction, and 1–3 months of operating runway
+   82 | 
+   83 | Practical target bands:
+   84 | 1. Ideal value zone: USD 3,000–4,500
+   85 |    - Best chance of finding a micro-acquisition with room for diligence and post-close fixes
+   86 | 2. Acceptable zone: USD 4,500–5,500
+   87 |    - Viable if metrics are clean, transfer is simple, and business is already stable
+   88 | 3. High-risk stretch zone: USD 5,500–6,000
+   89 |    - Only for unusually transparent businesses with low complexity and immediate transferability
+   90 | 
+   91 | What 'best deal' should mean:
+   92 | A best deal is the listing that offers the strongest risk-adjusted value, not just the lowest price.
+   93 | 
+   94 | Core value criteria:
+   95 | - Price vs earnings: lower multiple of monthly profit/SDE is better
+   96 | - Price vs revenue quality: recurring, diversified, and stable revenue is better than one-off or volatile sales
+   97 | - Stability: flat-to-growing revenue/profit over declining trend
+   98 | - Transferability: business should keep functioning without founder-specific skills or personal brand dependency
+   99 | - Operational simplicity: fewer moving parts, fewer vendors, low customer support burden
+  100 | - Asset quality: owned code/content/email list/SEO assets are preferable to weak resell arrangements
+  101 | - Downside protection: low refund risk, low policy/platform risk, low concentration risk
+  102 | 
+  103 | Suggested 'best deal' scoring dimensions:
+  104 | - Valuation attractiveness: 30%
+  105 |   - Ask price relative to TTM or monthly profit
+  106 |   - Discount if seller uses unrealistic add-backs
+  107 | - Revenue quality: 20%
+  108 |   - Recurring > repeatable > one-time
+  109 |   - Organic/direct traffic better than paid-only dependence
+  110 | - Stability/trend: 15%
+  111 |   - 6–12 month consistency, low seasonality, no sharp unexplained drops
+  112 | - Transferability: 20%
+  113 |   - Can buyer operate it with standard SOPs and existing assets?
+  114 | - Risk profile: 15%
+  115 |   - Low platform, legal, supplier, and customer concentration risk
+  116 | 
+  117 | What 'easy vigilance' should mean:
+  118 | Easy vigilance = easy and low-cost due diligence. The ideal target is one where a buyer can verify performance and risks quickly from primary evidence.
+  119 | 
+  120 | Core due-diligence ease criteria:
+  121 | - Proof availability: seller can show Stripe/PayPal, bank statements, analytics, ad accounts, app dashboards, Shopify, Search Console, etc.
+  122 | - Clean financials: simple income and expense structure; little commingling with seller's other businesses
+  123 | - Simple operations: low employee dependence, low manual fulfillment, low support workload
+  124 | - Low founder dependence: no irreplaceable seller relationships, personal brand, or custom know-how trapped in the seller's head
+  125 | - Low legal/compliance complexity: avoid healthcare, finance, gambling, adult, heavy data/privacy exposure, regulated imports, or IP disputes
+  126 | - Low platform dependency: single-platform businesses can still work, but heavy dependence on one account with policy risk should score lower
+  127 | - Easy asset transfer: domain, code repo, email list, supplier contracts, social handles, ad accounts, payment processors, and customer data can be transferred cleanly
+  128 | - Verifiable traffic/customers: traffic source mix and customer acquisition can be checked in source tools
+  129 | 
+  130 | Suggested 'easy vigilance' scoring rubric (10-point scale):
+  131 | 1. Financial verifiability (0–2)
+  132 | - 2 = full source-system proof and reconciled statements
+  133 | - 1 = partial proof only
+  134 | - 0 = weak or inconsistent proof
+  135 | 
+  136 | 2. Operational simplicity (0–2)
+  137 | - 2 = low-touch, SOP-driven, few hours/week
+  138 | - 1 = moderate manual work
+  139 | - 0 = owner-heavy or process unclear
+  140 | 
+  141 | 3. Founder dependence (0–2)
+  142 | - 2 = business runs without seller identity/relationships
+  143 | - 1 = some seller involvement remains
+  144 | - 0 = seller is the business
+  145 | 
+  146 | 4. Platform/supplier/customer concentration risk (0–2)
+  147 | - 2 = diversified and resilient
+  148 | - 1 = some concentration but manageable
+  149 | - 0 = highly concentrated or fragile
+  150 | 
+  151 | 5. Legal/compliance/transfer cleanliness (0–2)
+  152 | - 2 = straightforward transfer, low compliance burden
+  153 | - 1 = minor transfer or policy concerns
+  154 | - 0 = complex permissions, regulated operations, or unclear ownership
+  155 | 
+  156 | Interpretation:
+  157 | - 9–10 = very easy diligence
+  158 | - 7–8 = manageable and attractive
+  159 | - 5–6 = moderate effort/risk
+  160 | - 0–4 = difficult diligence; usually avoid for this budget
+  161 | 
+  162 | Recommended acquisition types for this budget if you want both best deal and easy vigilance:
+  163 | - Small content/SEO sites with verified analytics and diversified traffic
+  164 | - Simple micro-SaaS with low churn, clear MRR proof, and minimal custom support
+  165 | - Small newsletters with verified subscriber quality and monetization history
+  166 | - Low-complexity digital product businesses with clean sales records
+  167 | 
+  168 | Types to treat cautiously or avoid for easy vigilance:
+  169 | - Ad-heavy e-commerce with inventory and returns complexity
+  170 | - Agency/service businesses heavily dependent on founder relationships
+  171 | - Businesses where most value depends on one marketplace account
+  172 | - Regulated niches or businesses with unclear IP ownership
+  173 | - Listings with vague financials, aggressive add-backs, or no source-of-truth access
+  174 | 
+  175 | Practical screening rules for later listing review:
+  176 | - Must fit under USD 5,500 ask ideally
+  177 | - Prefer <= 3.0x annualized monthly profit for tiny businesses; lower is better
+  178 | - Prefer recurring or repeatable revenue over one-off spikes
+  179 | - Require source verification for revenue and traffic
+  180 | - Prefer owner time <= 5–10 hours/week
+  181 | - Avoid >50% dependence on one customer, one traffic source, or one supplier/platform unless risk is clearly manageable
+  182 | - Avoid listings with unclear transfer rights to code, domain, brand, or customer list
+  183 | 
+  184 | Bottom-line target definition:
+  185 | - Realistic Acquire.com search target from a 5-lakh cash budget: ask prices around USD 3,000–5,500, with USD 6,000 as a hard near-max ceiling only for exceptionally clean deals
+  186 | - 'Best deal' = strongest risk-adjusted value based on price, quality of earnings, stability, transferability, and low downside
+  187 | - 'Easy vigilance' = easiest-to-verify, lowest-complexity business with transparent financial and operating evidence
+  188 | 
+  189 | Your goal: Search Acquire.com for business listings that fit the translated budget range and collect listing URLs plus visible top-level metrics.
+  190 | 
+  191 | You previously requested tools. Use the evidence below to continue.
+  192 | Tool result 1: google_search
+  193 | Arguments: {"query": "site:acquire.com business listing Acquire.com \"$5,000\" OR \"$4,000\" OR \"$3,000\"", "max_results": 10}
+  194 | Result JSON: {"url": "https://www.google.com/search?q=site%3Aacquire.com+business+listing+Acquire.com+%22%245%2C000%22+OR+%22%244%2C000%22+OR+%22%243%2C000%22&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com+business+listing+Acquire.com+%22%245%2C000%22+OR+%22%244%2C000%22+OR+%22%243%2C000%22&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Filters and topics AI Mode All Videos Images Forums Shopping Short videos More Tools Search Results Monthly Recurring Revenue (MRR)? Acquire.com Blog https://blog.acquire.com › Sellers › Help & Advice 28 Feb 2023 — If you have $3,000 in new MRR, $6,000 in expansion MRR, and $4,000 in contraction MRR, your calculation would look like this: 3,000 + 6,000 ...Read more Acquire.com Biannual Acquisition Multiples Report (Feb ... Acquire.com Blog https://blog.acquire.com › Sellers › Valuations 7 Apr 2023 — As always, if your startup is pre revenue or makes less than $5,000 in TTM revenue, we recommend pricing your startup at under $25,000 if you ...Read more Selling a Business Checklist: Your 8-Step Guide Acquire.com Blog https://blog.acquire.com › Latest › Sellers › Exit Planning 28 Jun 2025 — Cost: Professional valuations can be expensive, ranging from $5,000 to $50,000, depending on the size and complexity of the business.Read more Essential SaaS Metrics Benchmarks for Growth Acquire.com Blog https://blog.acquire.com › Latest › Sellers › Help & Advice 27 Jun 2025 — Slack: Slack successfully maintained a CAC below $1,000 while competitors spent $5,000-$7,000 to acquire similar customers, largely attributed ...Read more How I Got Acquired: Build for an Ecosystem if You Want to ... Acquire.com Blog https://blog.acquire.com › Sellers › Help & Advice 17 Aug 2022 — Someone might also buy a hundred seats annually at $30 each. That would be a hundred times thirty bucks, earning us a $3,000 up-front payment.Read more Refer Founders and Get Paid 25 Percent of the Closing ... Acquire.com Blog https://blog.acquire.com › Latest › News › New features 27 Feb 2025 — High-quality buyer pool – Over 500k vetted buyers seek businesses on Acquire ... 25%, $3,000. $650,000, $45,500, 25%, $11,400. $4,000,000 ...Read more 10 Proven Post-Acquisition Strategies to Increase Revenue ... Acquire.com Blog https://blog.acquire.com › ... › Buyers › After Acquisition 28 Mar 2021 — You can claim up to $5,000 per year for up to three years for the costs of setting up retirement accounts for your employees. Employer ...Read more How Revenue-Based Financing Helps Fund Growth ... Acquire.com Blog https://blog.acquire.com › Sellers › Help & Advice 15 Mar 2021 — Your investor agrees to a multiple of 1.5x on the principal and a monthly repayment of 6% of revenue, which works out at $3,000 per month.Read more How to Use ChatGPT to Sell Your Business (in M&A) ... Acquire.com Blog https://blog.acquire.com › Sellers › Getting Started 31 May 2023 — As of the most recent financial data, Bigtalker generates $4,000 in MRR. ... When you list your business on Acquire.com, our customer ...Read more How to Get a Business Loan for Your Startup Acquire.com Blog https://blog.acquire.com › Sellers › Getting Started 3 Feb 2023 — For example, maybe you want $5,000 for an ecommerce warehouse contract that will add X amount of profit each year and can repay in two years.Read more Page navigation 1 2 Next Footer links Results are personalised - Try without personalisation India Sahithi Nagar, Dilsukhnagar, Hyderabad, Telangana - Based on your places (Home) - Update location HelpSend feedbackPrivacyTerms", "html": "<!DOCTYPE html><html itemscope=\"\" itemtype=\"http://schema.org/SearchResultsPage\" lang=\"en-IN\"><head><meta name=\"og-profile-acct\" content=\"chethansaikrishna@gmail.com\"><meta charset=\"UTF-8\"><meta content=\"origin\" name=\"referrer\"><link href=\"//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico\" rel=\"icon\"><meta content=\"/images/branding/googleg/1x/googleg_standard_color_128dp.png\" itemprop=\"image\"><title>site:acquire.com business listing Acquire.com \"$5,000\" OR \"$4,000\" OR \"$3,000\" - Google Search</title><script nonce=\"\">window._hst=Date.now();</script><script nonce=\"\">(function(){var _g={kEI:'B2a-abq9OsWRnesPvLbD0Qo',kEXPI:'31',u:'b1aeb5c3',kBL:'4P0i',kOPI:89978449};(function(){var a;((a=window.google)==null?0:a.stvsc)?google.kEI=_g.kEI:window.google=_g;}).call(this);})();(function(){google.sn='web';google.kHL='en-IN';google.rdn=true;})();(function(){\nvar g=this||self;function k(){return window.google&&window.google.kOPI||null};var l,m=[];function n(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||l}function p(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function q(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a}\nfunction r(a,b,d,c,h){va
+  195 | Tool result 2: google_search
+  196 | Arguments: {"query": "site:acquire.com/s/listing Acquire.com SaaS $3000..$6000", "max_results": 10}
+  197 | Result JSON: {"url": "https://www.google.com/search?q=site%3Aacquire.com%2Fs%2Flisting+Acquire.com+SaaS+%243000..%246000&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com%2Fs%2Flisting+Acquire.com+SaaS+%243000..%246000&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Filters and topics AI Mode All Images Videos Shopping Forums News More Tools Your search - site:acquire.com/s/listing Acquire.com SaaS $3000..$6000 - did not match any documents. Suggestions: Make sure that all words are spelled correctly. Try different keywords. Try more general keywords. Try fewer keywords. Footer links Results are personalised - Try without personalisation India Sahithi Nagar, Dilsukhnagar, Hyderabad, Telangana - Based on your places (Home) - Update location HelpSend feedbackPrivacyTerms", "html": "<!DOCTYPE html><html itemscope=\"\" itemtype=\"http://schema.org/SearchResultsPage\" lang=\"en-IN\"><head><meta name=\"og-profile-acct\" content=\"chethansaikrishna@gmail.com\"><meta charset=\"UTF-8\"><meta content=\"origin\" name=\"referrer\"><link href=\"//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico\" rel=\"icon\"><meta content=\"/images/branding/googleg/1x/googleg_standard_color_128dp.png\" itemprop=\"image\"><title>site:acquire.com/s/listing Acquire.com SaaS $3000..$6000 - Google Search</title><script nonce=\"\">window._hst=Date.now();</script><script nonce=\"\">(function(){var _g={kEI:'EGa-aaHKA6qOseMPwpeI8A8',kEXPI:'31',u:'b1aeb5c3',kBL:'4P0i',kOPI:89978449};(function(){var a;((a=window.google)==null?0:a.stvsc)?google.kEI=_g.kEI:window.google=_g;}).call(this);})();(function(){google.sn='web';google.kHL='en-IN';google.rdn=true;})();(function(){\nvar g=this||self;function k(){return window.google&&window.google.kOPI||null};var l,m=[];function n(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||l}function p(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function q(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a}\nfunction r(a,b,d,c,h){var e=\"\";b.search(\"&ei=\")===-1&&(e=\"&ei=\"+n(c),b.search(\"&lei=\")===-1&&(c=p(c))&&(e+=\"&lei=\"+c));var f=b.search(\"&cshid=\")===-1&&a!==\"slh\";c=\"&zx=\"+Date.now().toString();g._cshid&&f&&(c+=\"&cshid=\"+g._cshid);(d=d())&&(c+=\"&opi=\"+d);return\"/\"+(h||\"gen_204\")+\"?atyp=i&ct=\"+String(a)+\"&cad=\"+(b+e+c)};l=google.kEI;google.getEI=n;google.getLEI=p;google.ml=function(){return null};google.log=function(a,b,d,c,h,e){e=e===void 0?k:e;d||(d=r(a,b,e,c,h));if(d=q(d)){a=new Image;var f=m.length;m[f]=a;a.onerror=a.onload=a.onabort=function(){delete m[f]};a.src=d}};google.logUrl=function(a,b){b=b===void 0?k:b;return r(\"\",a,b)};}).call(this);(function(){google.y={};google.sy={};function e(a,b,d){if(a)var c=a.id;else{do c=Math.random();while(d[c])}d[c]=[a,b]}var f;(f=google).x||(f.x=function(a,b){e(a,b,google.y)});var g;(g=google).sx||(g.sx=function(a,b){e(a,b,google.sy)});google.bx=!1;var h;(h=google).lx||(h.lx=function(){});var k=[],l;(l=google).fce||(l.fce=function(a,b,d,c){k.push([a,b,d,c])});google.qce=k;google.adl=[];}).call(this);google.f={};(function(){\ndocument.documentElement.addEventListener(\"submit\",function(b){var a;if(a=b.target){var c=a.getAttribute(\"data-submitfalse\");a=c===\"1\"||c===\"q\"&&!a.elements.q.value?!0:!1}else a=!1;a&&(b.preventDefault(),b.stopPropagation())},!0);document.documentElement.addEventListener(\"click\",function(b){var a;a:{for(a=b.target;a&&a!==document.documentElement;a=a.parentElement)if(a.tagName===\"A\"){a=a.getAttribute(\"data-nohref\")===\"1\";break a}a=!1}a&&b.preventDefault()},!0);}).call(this);(function(){google.hs={h:true,nhs:false,sie:false};})();(function(){google.c={cap:2000,doi:true,timl:false,vis:true};})();(function(){google.c.uchfv=true;})();(function(){\nvar n=this||self;window.google=window.google||{};var p=window.performance&&window.performance.timing&&\"navigationStart\"in window.performance.timing,aa=google.stvsc&&google.stvsc.ns,r=p?aa||window.performance.timing.navigationStart:void 0;function t(){return window.performance.now()-(google.stvsc&&google.stvsc.pno||0)}var ba=google.stvsc&&google.stvsc.rs,u=p?ba||window.performance.timing.responseStart:void 0;function v(){var a,c;return(a=window.performance)==null?void 0:(c=a.getEntriesByType)==null?void 0:c.call(a,\"navigation\")[0]};var ca=google.c.cap,da=window.google&&google.c&&google.c.cdc,ea=google.c.ehcl,fa=google.c.ssdi,w=google.c.timl;function x(a,c,d){google.tick(\"load\",a,c,d)}function y(a,c){google.c.e(\"load\",a,String(c))};var z={};function A(a,c){google.timers.load.m[a]===!1?c():(z[a]||(z[a]=[]),z[a].push(c))}google.c.q=A;google.caft=function(a){A(\"aft\",a)};function B(a,c,d){a:{var b=a.parentElement;if(b&&(b.classList.contains(\"q1MG4e\")||b.classList.contains(\"uhHOwf\"))&&(b.style.height||b.style.wid
+  198 | Tool result 3: google_search
+  199 | Arguments: {"query": "site:acquire.com \"acquire.com\" \"asking price\" \"$6,000\"", "max_results": 10}
+  200 | Result JSON: {"url": "https://www.google.com/search?q=site%3Aacquire.com+%22acquire.com%22+%22asking+price%22+%22%246%2C000%22&num=10&hl=en", "final_url": "https://www.google.com/search?q=site%3Aacquire.com+%22acquire.com%22+%22asking+price%22+%22%246%2C000%22&num=10&hl=en", "text": "Accessibility links Skip to main content Accessibility help Accessibility feedback Filters and topics AI Mode All Images Shopping Forums Videos Short videos More Tools No results found for site:acquire.com \"acquire.com\" \"asking price\" \"$6,000\". Results for site:acquire.com acquire.com asking price $6,000 (without quotes): Your search - site:acquire.com acquire.com asking price $6,000 - did not match any documents. Suggestions: Make sure that all words are spelled correctly. Try different keywords. Try more general keywords. Try fewer keywords. Footer links Results are personalised - Try without personalisation India Sahithi Nagar, Dilsukhnagar, Hyderabad, Telangana - Based on your places (Home) - Update location HelpSend feedbackPrivacyTerms", "html": "<!DOCTYPE html><html itemscope=\"\" itemtype=\"http://schema.org/SearchResultsPage\" lang=\"en-IN\"><head><meta name=\"og-profile-acct\" content=\"chethansaikrishna@gmail.com\"><meta charset=\"UTF-8\"><meta content=\"origin\" name=\"referrer\"><link href=\"//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico\" rel=\"icon\"><meta content=\"/images/branding/googleg/1x/googleg_standard_color_128dp.png\" itemprop=\"image\"><title>site:acquire.com \"acquire.com\" \"asking price\" \"$6,000\" - Google Search</title><script nonce=\"\">window._hst=Date.now();</script><script nonce=\"\">(function(){var _g={kEI:'GWa-acnCHZyYseMPncytyAw',kEXPI:'31',u:'b1aeb5c3',kBL:'4P0i',kOPI:89978449};(function(){var a;((a=window.google)==null?0:a.stvsc)?google.kEI=_g.kEI:window.google=_g;}).call(this);})();(function(){google.sn='web';google.kHL='en-IN';google.rdn=true;})();(function(){\nvar g=this||self;function k(){return window.google&&window.google.kOPI||null};var l,m=[];function n(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||l}function p(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function q(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a}\nfunction r(a,b,d,c,h){var e=\"\";b.search(\"&ei=\")===-1&&(e=\"&ei=\"+n(c),b.search(\"&lei=\")===-1&&(c=p(c))&&(e+=\"&lei=\"+c));var f=b.search(\"&cshid=\")===-1&&a!==\"slh\";c=\"&zx=\"+Date.now().toString();g._cshid&&f&&(c+=\"&cshid=\"+g._cshid);(d=d())&&(c+=\"&opi=\"+d);return\"/\"+(h||\"gen_204\")+\"?atyp=i&ct=\"+String(a)+\"&cad=\"+(b+e+c)};l=google.kEI;google.getEI=n;google.getLEI=p;google.ml=function(){return null};google.log=function(a,b,d,c,h,e){e=e===void 0?k:e;d||(d=r(a,b,e,c,h));if(d=q(d)){a=new Image;var f=m.length;m[f]=a;a.onerror=a.onload=a.onabort=function(){delete m[f]};a.src=d}};google.logUrl=function(a,b){b=b===void 0?k:b;return r(\"\",a,b)};}).call(this);(function(){google.y={};google.sy={};function e(a,b,d){if(a)var c=a.id;else{do c=Math.random();while(d[c])}d[c]=[a,b]}var f;(f=google).x||(f.x=function(a,b){e(a,b,google.y)});var g;(g=google).sx||(g.sx=function(a,b){e(a,b,google.sy)});google.bx=!1;var h;(h=google).lx||(h.lx=function(){});var k=[],l;(l=google).fce||(l.fce=function(a,b,d,c){k.push([a,b,d,c])});google.qce=k;google.adl=[];}).call(this);google.f={};(function(){\ndocument.documentElement.addEventListener(\"submit\",function(b){var a;if(a=b.target){var c=a.getAttribute(\"data-submitfalse\");a=c===\"1\"||c===\"q\"&&!a.elements.q.value?!0:!1}else a=!1;a&&(b.preventDefault(),b.stopPropagation())},!0);document.documentElement.addEventListener(\"click\",function(b){var a;a:{for(a=b.target;a&&a!==document.documentElement;a=a.parentElement)if(a.tagName===\"A\"){a=a.getAttribute(\"data-nohref\")===\"1\";break a}a=!1}a&&b.preventDefault()},!0);}).call(this);(function(){google.hs={h:true,nhs:false,sie:false};})();(function(){google.c={cap:2000,doi:true,timl:false,vis:true};})();(function(){google.c.uchfv=true;})();(function(){\nvar n=this||self;window.google=window.google||{};var p=window.performance&&window.performance.timing&&\"navigationStart\"in window.performance.timing,aa=google.stvsc&&google.stvsc.ns,r=p?aa||window.performance.timing.navigationStart:void 0;function t(){return window.performance.now()-(google.stvsc&&google.stvsc.pno||0)}var ba=google.stvsc&&google.stvsc.rs,u=p?ba||window.performance.timing.responseStart:void 0;function v(){var a,c;return(a=window.performance)==null?void 0:(c=a.getEntriesByType)==null?void 0:c.call(a,\"navigation\")[0]};var ca=google.c.cap,da=window.google&&google.c&&google.c.cdc,ea=google.c.ehcl,fa=google.c.ssdi,w=google.c.timl;function x(a,c,d){google.tick(\"load\",a,c,d)}function y(a,c){google.c.e(\"load\",a,String(c))};var z={};function A(a,c){google.timers.load.m[a]===!1?c():(z[a]||(z[a]=[]),z[a].push(c))}google.c.q=A;google.
+······································································
